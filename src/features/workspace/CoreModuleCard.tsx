@@ -10,12 +10,13 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
+import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { AdvisorRepository } from '../../services/advisorRepository';
 import { loadSchoolCourseDialog, preloadSchoolDetail } from '../../services/prefetchManager';
 import { InfoTooltip } from '../../components/InfoTooltip';
-import { CARD_CONTENT_SX } from '../../theme/layout';
+import { CARD_CONTENT_SX, useCompactViewport } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
 import {
   computeCoreCredits,
@@ -31,6 +32,8 @@ const SchoolCourseDialog = lazy(() =>
 /** Major core course selector including fixed completed courses and PDF core electives. */
 export const CoreModuleCard: React.FC = React.memo(() => {
   const { state, dispatch } = useAdvisor();
+  const isCompact = useCompactViewport();
+  const [expanded, setExpanded] = useState(false);
   const [detailCode, setDetailCode] = useState<string | null>(null);
 
   const cores = AdvisorRepository.getImCoreCourses();
@@ -38,6 +41,21 @@ export const CoreModuleCard: React.FC = React.memo(() => {
     () => new Set(normalizeSelectedCoreIds(state.plan.selectedCoreIds)),
     [state.plan.selectedCoreIds],
   );
+  const visibleCores = useMemo(() => {
+    if (expanded) return cores;
+    const minSlots = isCompact ? 1 : 3;
+    const selectedIds = new Set(cores.filter((c) => normalizedSelected.has(c.id)).map((c) => c.id));
+    const targetCount = Math.max(minSlots, selectedIds.size);
+    let remainingUnselectedSlots = Math.max(0, targetCount - selectedIds.size);
+    return cores.filter((core) => {
+      if (selectedIds.has(core.id)) return true;
+      if (remainingUnselectedSlots > 0) {
+        remainingUnselectedSlots -= 1;
+        return true;
+      }
+      return false;
+    });
+  }, [cores, expanded, isCompact, normalizedSelected]);
   const selectedSchoolCodes = useMemo(
     () => new Set(state.plan.schoolCourseCodes),
     [state.plan.schoolCourseCodes],
@@ -156,7 +174,7 @@ export const CoreModuleCard: React.FC = React.memo(() => {
             </Box>
           ))}
 
-          {cores.map((core) => {
+          {visibleCores.map((core) => {
             const selected = normalizedSelected.has(core.id);
             const inSchoolPlan = !selected && selectedSchoolCodes.has(core.code);
             const wouldExceed =
@@ -272,6 +290,28 @@ export const CoreModuleCard: React.FC = React.memo(() => {
             );
           })}
         </Box>
+
+        {(cores.length > visibleCores.length || expanded) && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 0.75 }}>
+            <Tooltip title={expanded ? '收起' : '展开全部'}>
+              <IconButton
+                size="small"
+                aria-label={expanded ? '收起核心课列表' : '展开全部核心课'}
+                aria-expanded={expanded}
+                onClick={() => setExpanded((prev) => !prev)}
+                sx={{ color: 'text.secondary' }}
+              >
+                <ExpandMoreRoundedIcon
+                  fontSize="small"
+                  sx={{
+                    transition: 'transform 0.18s ease',
+                    transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                  }}
+                />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        )}
 
         {detailCode && (
           <Suspense fallback={null}>

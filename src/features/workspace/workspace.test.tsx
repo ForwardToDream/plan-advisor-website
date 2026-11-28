@@ -244,10 +244,15 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.queryByLabelText('加载详细资料')).not.toBeInTheDocument();
   }, 15000);
 
-  it('uses explicit checkbox & detail icon on CoreModuleCard, keeps 理论力学C fixed in core, and removes 已完成 row from school table', async () => {
+  it('collapses CoreModuleCard to 2 rows by default, expands all 16 core courses on toggle, keeps 理论力学C fixed, and removes 已完成 row from school table', async () => {
     const user = userEvent.setup();
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
+
+    // Default collapsed state shows 2 rows (fixed 理论力学C + 3 optional = 4 checkboxes) and hides trailing items
+    const expandBtn = screen.getByRole('button', { name: '展开全部核心课' });
+    expect(expandBtn).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('高端工业母机设计理论与技术')).not.toBeInTheDocument();
 
     // 理论力学C is fixed inside CoreModuleCard (checked + disabled) and absent from SchoolSemesterTable
     const fixedCheckbox = screen.getByRole('checkbox', { name: '已完成 理论力学C（固定计入）' });
@@ -258,6 +263,13 @@ describe('MinimalAdvisorPage integration workflows', () => {
     const rowHeaders = Array.from(schoolTable.querySelectorAll('tbody th')).map((th) => th.textContent);
     expect(rowHeaders[0]).toBe('大二下');
     expect(rowHeaders).not.toContain('已完成');
+
+    // Expand full 16 core courses via bottom chevron icon
+    await user.click(expandBtn);
+    const collapseBtn = screen.getByRole('button', { name: '收起核心课列表' });
+    expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('高端工业母机设计理论与技术')).toBeInTheDocument();
+    expect(screen.getByText('智能机器人实验（未）')).toBeInTheDocument();
 
     // Clicking fixed core detail icon opens read-only detail dialog without add/remove buttons
     await user.click(screen.getByRole('button', { name: '查看 理论力学C 详情' }));
@@ -291,7 +303,13 @@ describe('MinimalAdvisorPage integration workflows', () => {
     await user.click(screen.getByRole('button', { name: '查看 智能测控系统(未) 详情' }));
     expect(await screen.findByRole('heading', { name: '智能测控系统(未)' })).toBeInTheDocument();
     expect(screen.queryByText(/对应原课：|合修替代：/)).not.toBeInTheDocument();
-  }, 15000);
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+
+    // Collapse back to 2 rows
+    await user.click(collapseBtn);
+    expect(screen.getByRole('button', { name: '展开全部核心课' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('高端工业母机设计理论与技术')).not.toBeInTheDocument();
+  }, 25000);
 
   it('unlocks Settings rebalance card only after holding the lock button for 5 seconds', async () => {
     const user = userEvent.setup();
