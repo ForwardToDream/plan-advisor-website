@@ -1,0 +1,526 @@
+{
+  "profile": {
+    "name": "具身智能方向个人偏好配置",
+    "interests": [
+      "具身智能",
+      "机器人",
+      "计算机视觉 (CV)",
+      "人工智能与系统实践"
+    ],
+    "dislikes": [
+      "材料力学",
+      "流体力学",
+      "电子技术",
+      "车辆工程",
+      "传统重加工与企管"
+    ]
+  },
+  "goals": {
+    "targetMajorCredits": 60,
+    "thesisCredits": 10,
+    "projects": [
+      {
+        "title": "专项课题1",
+        "credits": 6
+      },
+      {
+        "title": "专项课题2",
+        "credits": 6
+      }
+    ],
+    "coreSelection": {
+      "maxCredits": 10,
+      "minWeightToConsider": 60,
+      "preferPracticeCore": false
+    },
+    "foreignSelection": {
+      "targetCount": 2
+    },
+    "seniorYearAvoidance": {
+      "semesters": [
+        "4-1",
+        "4-2"
+      ],
+      "perCoursePenalty": 220,
+      "perCreditPenalty": 60
+    },
+    "summerFill": {
+      "targetCredits": {
+        "2-3": 6,
+        "3-3": 5
+      },
+      "creditBonus": 35
+    },
+    "mainSemesterBalance": {
+      "semesters": [
+        "2-2",
+        "3-1",
+        "3-2"
+      ],
+      "includeFixedNonMajor": true,
+      "variancePenalty": 28,
+      "spanPenalty": 20
+    },
+    "policyGoals": {
+      "minPracticeCredits": 37.5,
+      "practiceShortfallPenalty": 600,
+      "targetImOverlapCredits": 90,
+      "overlapShortfallPenalty": 120
+    }
+  },
+  "nonGeneralDefaultWeight": 0,
+  "coreCourseWeights": {
+    "im_core_ctrl": {
+      "name": "智能控制系统",
+      "weight": 90,
+      "reason": "机器人与运动控制核心基础"
+    },
+    "im_core_sens": {
+      "name": "智能检测技术",
+      "weight": 88,
+      "reason": "具身感知与传感器基础"
+    },
+    "im_core_dig": {
+      "name": "数字化设计",
+      "weight": 72,
+      "reason": "数字化建模"
+    },
+    "im_core_mfg": {
+      "name": "智能制造技术",
+      "weight": 52,
+      "reason": "常规制造工艺基础"
+    },
+    "im_core_om": {
+      "name": "智能运维与健康管理",
+      "weight": 48,
+      "reason": "偏工业设备运维"
+    },
+    "im_core_eq": {
+      "name": "智能制造工艺与装备",
+      "weight": 45,
+      "reason": "传统工艺装备方向"
+    },
+    "im_core_form": {
+      "name": "智能成形技术",
+      "weight": 35,
+      "reason": "偏传统材料成形"
+    },
+    "im_core_fluid": {
+      "name": "流体力学与热工学",
+      "weight": 5,
+      "reason": "明确回避的流体/热工课程"
+    }
+  },
+  "foreignCourseWeights": {
+    "FC-MIT-64210": {
+      "name": "机器人操作",
+      "category": "具身智能",
+      "weight": 99,
+      "reason": "具身操作核心代表课"
+    },
+    "FC-CMU-16831": {
+      "name": "机器人学习导论",
+      "category": "具身智能",
+      "weight": 98,
+      "reason": "机器人学习与VLA前沿核心"
+    },
+    "FC-ISAAC-SIM2REAL": {
+      "name": "仿真与实机迁移",
+      "category": "具身智能",
+      "weight": 97,
+      "reason": "具身仿真与Sim2Real关键链路"
+    },
+    "FC-STAN-CS224R": {
+      "name": "机器人强化学习",
+      "category": "具身智能",
+      "weight": 95,
+      "reason": "具身智能/机器人学习核心"
+    },
+    "FC-UCB-CS285": {
+      "name": "深度强化学习",
+      "category": "具身智能",
+      "weight": 94,
+      "reason": "具身策略学习核心课程"
+    },
+    "FC-ETH-ROBDYN": {
+      "name": "机器人动力学",
+      "category": "具身智能",
+      "weight": 92,
+      "reason": "足式与移动操作具身动力学"
+    },
+    "FC-STAN-CS231N": {
+      "name": "视觉深度学习",
+      "category": "计算机视觉",
+      "weight": 91,
+      "reason": "CV深度学习核心基础"
+    },
+    "FC-ETH-3DVISION": {
+      "name": "三维视觉",
+      "category": "计算机视觉",
+      "weight": 90,
+      "reason": "具身三维空间感知核心"
+    },
+    "FC-MIT-65940": {
+      "name": "端侧深度学习",
+      "category": "人工智能",
+      "weight": 88,
+      "reason": "机载端侧高效AI部署"
+    },
+    "FC-STAN-CS336": {
+      "name": "大语言模型",
+      "category": "人工智能",
+      "weight": 86,
+      "reason": "大模型/VLA语言底座基础"
+    },
+    "FC-TUM-MVG": {
+      "name": "多视角几何",
+      "category": "计算机视觉",
+      "weight": 84,
+      "reason": "三维几何视觉数学基础"
+    },
+    "FC-ETH-AMR": {
+      "name": "自主移动机器人",
+      "category": "机器人与控制",
+      "weight": 81,
+      "reason": "移动机器人导航工程全栈"
+    },
+    "FC-CMU-16745": {
+      "name": "最优控制与强化学习",
+      "category": "机器人与控制",
+      "weight": 80,
+      "reason": "MPC与数值轨迹优化"
+    },
+    "FC-MIT-68210": {
+      "name": "欠驱动机器人",
+      "category": "机器人与控制",
+      "weight": 79,
+      "reason": "欠驱动与运控核心理论"
+    },
+    "FC-STAN-CS225A": {
+      "name": "实验机器人学",
+      "category": "机器人与控制",
+      "weight": 76,
+      "reason": "机械臂底层力控实验"
+    },
+    "FC-NW-MODROB": {
+      "name": "现代机器人学",
+      "category": "机器人与控制",
+      "weight": 74,
+      "reason": "机器人数学基础课"
+    },
+    "FC-ETH-PBS": {
+      "name": "图形学物理仿真",
+      "category": "仿真与物理",
+      "weight": 72,
+      "reason": "可微与柔体物理仿真"
+    },
+    "FC-GAMES201": {
+      "name": "高级物理引擎",
+      "category": "仿真与物理",
+      "weight": 70,
+      "reason": "并行物理仿真引擎实战"
+    },
+    "FC-STAN-EE364A": {
+      "name": "凸优化",
+      "category": "数理与系统",
+      "weight": 69,
+      "reason": "规划与学习底层优化数学"
+    },
+    "FC-CALTECH-CDS110": {
+      "name": "反馈控制理论",
+      "category": "机器人与控制",
+      "weight": 66,
+      "reason": "经典与现代反馈控制基础"
+    },
+    "FC-UCB-EECS149": {
+      "name": "嵌入式与 CPS",
+      "category": "数理与系统",
+      "weight": 64,
+      "reason": "嵌入式CPS系统基础"
+    },
+    "FC-GT-MFG": {
+      "name": "数字化制造",
+      "category": "传统制造",
+      "weight": 32,
+      "reason": "偏传统数字化制造概论"
+    },
+    "FC-MIT-2008": {
+      "name": "设计与制造",
+      "category": "传统制造",
+      "weight": 30,
+      "reason": "偏传统制造工艺"
+    },
+    "FC-MIT-2830J": {
+      "name": "制造过程控制",
+      "category": "传统制造",
+      "weight": 28,
+      "reason": "偏传统制造过程控制"
+    }
+  },
+  "futureImCourseWeights": {
+    "2050130033": {
+      "name": "精密与特种加工",
+      "type": "elective",
+      "weight": 35,
+      "reason": "传统加工工艺"
+    },
+    "2050130073": {
+      "name": "微制造与微机械电子系统",
+      "type": "elective",
+      "weight": 52,
+      "reason": "MEMS微纳系统，多学期且计智造重合"
+    },
+    "2050130102": {
+      "name": "实验技术与工具知识",
+      "type": "elective",
+      "weight": 72,
+      "reason": "科研工具课，1学分易配平"
+    },
+    "2050130121": {
+      "name": "基础科研技能：演讲报告、科技论文写作、个性培养与职业规划",
+      "type": "elective",
+      "weight": 76,
+      "reason": "科研入门实用且1学分易配平"
+    },
+    "2050130201": {
+      "name": "高端工业母机设计理论与技术",
+      "type": "elective",
+      "weight": 48,
+      "reason": "偏工业母机传统装备"
+    },
+    "2050130211": {
+      "name": "智能机电技术",
+      "type": "elective",
+      "weight": 86,
+      "reason": "机电与智能系统衔接，计智造重合"
+    },
+    "2050130221": {
+      "name": "高性能切削加工力学",
+      "type": "elective",
+      "weight": 22,
+      "reason": "重力学与传统切削加工"
+    },
+    "2050140073": {
+      "name": "机器人设计与应用",
+      "type": "elective",
+      "weight": 95,
+      "reason": "本研衔接机器人课且计智造重合"
+    },
+    "2050140821": {
+      "name": "碳纤维复合材料结构制造技术",
+      "type": "elective",
+      "weight": 30,
+      "reason": "复合材料工艺"
+    },
+    "2070110041": {
+      "name": "工程伦理",
+      "type": "required",
+      "weight": 70,
+      "reason": "研究生必选衔接课，1学分"
+    },
+    "3050130010": {
+      "name": "现代机械工程",
+      "type": "elective",
+      "weight": 56,
+      "reason": "博士衔接通识机械课"
+    },
+    "3050130020": {
+      "name": "特种加工与微细加工（英文授课）",
+      "type": "elective",
+      "weight": 42,
+      "reason": "传统特种加工，但属英文博士衔接"
+    },
+    "3050130061": {
+      "name": "机械工程前沿",
+      "type": "elective",
+      "weight": 74,
+      "reason": "博士衔接前沿课，1学分且计智造重合"
+    },
+    "1000305420200": {
+      "name": "智能机器人实验（未）",
+      "type": "required",
+      "weight": 98,
+      "reason": "具身智能/机器人核心实验"
+    },
+    "1000305450280": {
+      "name": "智能制造实习与项目实践(未)",
+      "type": "required",
+      "weight": 88,
+      "reason": "大三暑期纯实践，契合暑期拉满目标"
+    },
+    "1000305460220": {
+      "name": "智能测控系统课程设计(未)",
+      "type": "required",
+      "weight": 85,
+      "reason": "测控系统实践，贴近机器人软硬件闭环"
+    },
+    "1000305420190": {
+      "name": "智能制造产线实验（未）",
+      "type": "required",
+      "weight": 84,
+      "reason": "产线与自动化系统综合实验"
+    },
+    "1000305450310": {
+      "name": "工业物联网实践（未）",
+      "type": "required",
+      "weight": 82,
+      "reason": "具身联网与系统通信实践，且计智造重合"
+    },
+    "1001504420020": {
+      "name": "电子技术实验",
+      "type": "required",
+      "weight": 15,
+      "reason": "明确不喜欢的电子技术类"
+    },
+    "1001504410080": {
+      "name": "电子技术",
+      "type": "required",
+      "weight": 10,
+      "reason": "明确不喜欢的电子技术课"
+    },
+    "1000326411000": {
+      "name": "材料力学C",
+      "type": "required",
+      "weight": 5,
+      "reason": "明确回避的材料力学课"
+    },
+    "1001504410130": {
+      "name": "计算机视觉基础",
+      "type": "elective",
+      "weight": 97,
+      "reason": "CV核心最爱"
+    },
+    "1001504410010": {
+      "name": "智能机器人",
+      "type": "elective",
+      "weight": 96,
+      "reason": "机器人核心最爱"
+    },
+    "1000305410640": {
+      "name": "机器人技术",
+      "type": "elective",
+      "weight": 93,
+      "reason": "机器人专业选修（大四上开设）"
+    },
+    "1001504410140": {
+      "name": "自然语言处理",
+      "type": "elective",
+      "weight": 89,
+      "reason": "VLA与多模态语言基础"
+    },
+    "1000305410670": {
+      "name": "数字图像处理",
+      "type": "elective",
+      "weight": 88,
+      "reason": "视觉与图像处理相关（大四上开设）"
+    },
+    "1001504410150": {
+      "name": "知识工程",
+      "type": "elective",
+      "weight": 84,
+      "reason": "AI推理与知识表示"
+    },
+    "1000305410700": {
+      "name": "智能控制接口技术",
+      "type": "elective",
+      "weight": 83,
+      "reason": "控制接口相关（大四上开设）"
+    },
+    "1000335410190": {
+      "name": "大数据分析技术",
+      "type": "elective",
+      "weight": 78,
+      "reason": "AI与数据挖掘交叉"
+    },
+    "1000335410080": {
+      "name": "计算机网络",
+      "type": "elective",
+      "weight": 74,
+      "reason": "计算机底层基础"
+    },
+    "1000305410660": {
+      "name": "机电传动与控制",
+      "type": "elective",
+      "weight": 72,
+      "reason": "机电控制（大四上开设）"
+    },
+    "1000305410580": {
+      "name": "多学科系统建模与优化",
+      "type": "elective",
+      "weight": 70,
+      "reason": "优化与建模（大四上开设）"
+    },
+    "1000305410570": {
+      "name": "创新设计理论与方法",
+      "type": "elective",
+      "weight": 66,
+      "reason": "设计方法论（大四上开设）"
+    },
+    "1000305410730": {
+      "name": "智能工厂集成系统",
+      "type": "elective",
+      "weight": 64,
+      "reason": "系统集成（大四上开设）"
+    },
+    "1000305410680": {
+      "name": "数据库技术与应用",
+      "type": "elective",
+      "weight": 60,
+      "reason": "软件工具类（大四上开设）"
+    },
+    "1000305410650": {
+      "name": "信息化制造技术",
+      "type": "elective",
+      "weight": 56,
+      "reason": "制造信息化（大四上开设）"
+    },
+    "1000305410630": {
+      "name": "增材制造技术及其智能化",
+      "type": "elective",
+      "weight": 54,
+      "reason": "3D打印与智能制造"
+    },
+    "1000305410610": {
+      "name": "微纳米技术与系统",
+      "type": "elective",
+      "weight": 46,
+      "reason": "微纳方向（大四上开设）"
+    },
+    "1000305410590": {
+      "name": "智能材料与结构",
+      "type": "elective",
+      "weight": 42,
+      "reason": "偏材料方向（大四上开设）"
+    },
+    "1000305410600": {
+      "name": "特种加工",
+      "type": "elective",
+      "weight": 36,
+      "reason": "传统加工工艺（大四上开设）"
+    },
+    "1000305410620": {
+      "name": "复合材料结构制造技术",
+      "type": "elective",
+      "weight": 30,
+      "reason": "复合材料工艺（大四上开设）"
+    },
+    "1000305410720": {
+      "name": "数字化制造企业管理",
+      "type": "elective",
+      "weight": 26,
+      "reason": "企业管理类（大四上开设）"
+    },
+    "1000305410710": {
+      "name": "供应链管理",
+      "type": "elective",
+      "weight": 24,
+      "reason": "管理类（大四上开设）"
+    },
+    "1000305410690": {
+      "name": "流体传动及控制实践",
+      "type": "elective",
+      "weight": 20,
+      "reason": "流体传动方向（大四上开设）"
+    }
+  }
+}

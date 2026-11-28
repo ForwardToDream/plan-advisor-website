@@ -1,0 +1,86 @@
+{
+  "cohort": "2025级",
+  "homeClass": "人工智能（新工科大师班）",
+  "targetMajor": "智能制造工程（新工科大师班）",
+  "clearedHighlights": [
+    "数理基础已修完（数学类 21.5cr · 大学物理 9cr）",
+    "计算与编程基础已修完（计算思维 6.5cr · 数据结构与程序设计）",
+    "通识与素质模块已修完（通识 4cr · 外语 2cr · 人文素质 2cr）"
+  ],
+  "remainingFixedNonMajor": [
+    {
+      "name": "毛概",
+      "code": "1000325210040",
+      "sem": "2-2",
+      "credits": 3.0,
+      "lecHrs": 48,
+      "pracCr": 0.0
+    },
+    {
+      "name": "深度学习",
+      "code": "1001504410070",
+      "sem": "2-2",
+      "credits": 2.0,
+      "lecHrs": 32,
+      "pracCr": 0.0
+    },
+    {
+      "name": "深度学习实验",
+      "code": "1001504420030",
+      "sem": "2-2",
+      "credits": 1.0,
+      "lecHrs": 0,
+      "pracCr": 1.0
+    },
+    {
+      "name": "工程训练F2（基础必修）",
+      "code": "1000305430090",
+      "sem": "2-2",
+      "credits": 2.0,
+      "lecHrs": 0,
+      "pracCr": 2.0
+    },
+    {
+      "name": "体育4（未来）",
+      "code": "1000321590220",
+      "sem": "2-2",
+      "credits": 0.5,
+      "lecHrs": 16,
+      "pracCr": 0.0
+    },
+    {
+      "name": "形势与政策（累计）",
+      "code": "1000325210060",
+      "sem": "3-1",
+      "credits": 2.0,
+      "lecHrs": 8,
+      "pracCr": 0.0
+    },
+    {
+      "name": "体育3（未来）",
+      "code": "1000321590210",
+      "sem": "3-1",
+      "credits": 0.5,
+      "lecHrs": 16,
+      "pracCr": 0.0
+    },
+    {
+      "name": "习概",
+      "code": "1000325210050",
+      "sem": "3-2",
+      "credits": 3.0,
+      "lecHrs": 48,
+      "pracCr": 0.0
+    },
+    {
+      "name": "体育6（未来）",
+      "code": "1000321590240",
+      "sem": "3-2",
+      "credits": 0.5,
+      "lecHrs": 16,
+      "pracCr": 0.0
+    }
+  ],
+  "basePracticeCredits": 7.0,
+  "baseStrictImOverlapCredits": 78.0
+}

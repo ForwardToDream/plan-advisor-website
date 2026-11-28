@@ -1,0 +1,20 @@
+/node_modules/
+/dist/
+*.tsbuildinfo
+*.local
+.DS_Store
+npm-debug.log*
+.local-cloud-state.json
+.wrangler/
+
+# Cloudflare & local secrets
+AGENTS.md
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+wrangler.*.jsonc
+wrangler.*.toml
+.dev.vars
+.dev.vars.*
+.env
+.env.*

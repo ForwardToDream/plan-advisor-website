@@ -1,0 +1,911 @@
+[
+  {
+    "id": "FC-UCB-CS285",
+    "name": "深度强化学习",
+    "originalTitle": "CS 285: Deep Reinforcement Learning",
+    "university": "UC Berkeley",
+    "organization": "UC Berkeley RAIL",
+    "category": "具身智能",
+    "instructor": "Sergey Levine",
+    "credits": 3,
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+    "platform": "UCB 课程主页 / YouTube / GitHub",
+    "summary": "系统讲授策略梯度、Actor-Critic、Q学习与基于模型的深度强化学习，结合仿真连续控制完成策略训练。",
+    "topics": [
+      "策略梯度",
+      "Offline RL",
+      "连续控制",
+      "仿真训练"
+    ],
+    "assessmentNote": "在线学习与开源作业复现 30% + 仿真控制实践 40% + 组会口头展示与技术笔记 30%（无大论文）",
+    "officialSyllabus": {
+      "sourceUrl": "https://rail.eecs.berkeley.edu/deeprlcourse/syllabus/",
+      "term": "2026 春",
+      "instructor": "Sergey Levine",
+      "summary": "以深度学习方法求解决策与控制问题，作业要求实现和实验比较强化学习算法。",
+      "topics": [
+        "模仿学习",
+        "策略梯度",
+        "价值函数",
+        "基于模型的强化学习",
+        "离线强化学习"
+      ],
+      "hours": "每周讲课 3 小时，课外学习 6 小时",
+      "assessment": "编程作业 50%，期末项目 20%，考试 20%，小测 10%",
+      "references": [
+        "https://classes.berkeley.edu/content/2026-spring-compsci-285-001-lec-001",
+        "https://rail.eecs.berkeley.edu/deeprlcourse/staff/"
+      ]
+    }
+  },
+  {
+    "id": "FC-MIT-64210",
+    "name": "机器人操作",
+    "originalTitle": "6.4210: Robotic Manipulation",
+    "university": "MIT",
+    "organization": "MIT CSAIL",
+    "category": "具身智能",
+    "instructor": "Tomas Lozano-Perez / Leslie Kaelbling / Russ Tedrake",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://manipulation.csail.mit.edu/Fall2026/",
+    "platform": "MIT 课程资料 / Drake",
+    "summary": "聚焦机械臂灵巧操作，涵盖几何感知、抓取规划、Drake 动力学仿真与视觉反馈控制。",
+    "topics": [
+      "机械臂操作",
+      "抓取规划",
+      "Drake仿真",
+      "力位控制"
+    ],
+    "assessmentNote": "章节交互实验 30% + Drake/MuJoCo 操作项目 40% + 演示汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://manipulation.csail.mit.edu/Fall2026/",
+      "term": "2026 秋",
+      "instructor": "Tomas Lozano-Perez / Leslie Kaelbling / Russ Tedrake",
+      "summary": "在非结构化环境里构建自主机器人操作系统。作业和项目使用动态仿真，练习把感知、规划和控制接成完整软件系统。",
+      "topics": [
+        "物体感知",
+        "模仿与强化学习",
+        "运动规划",
+        "任务与运动规划",
+        "动力学与控制"
+      ],
+      "hours": "每周讲课 2 次，每次 90 分钟；本科版另有每周 1 小时讨论课",
+      "assessment": "作业 5%，两次期中考试合计 35%，论文讨论与同行评阅 5%，交流训练 5%，项目提案 10%，项目报告与摘要 30%，项目视频 10%"
+    }
+  },
+  {
+    "id": "FC-STAN-CS224R",
+    "name": "机器人强化学习",
+    "originalTitle": "CS 224R: Deep Reinforcement Learning",
+    "university": "Stanford",
+    "organization": "Stanford SAIL",
+    "category": "具身智能",
+    "instructor": "Chelsea Finn",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cs224r.stanford.edu/",
+    "platform": "Stanford Online / YouTube",
+    "summary": "面向机器人系统的深度强化学习与模仿学习，重点覆盖离线RL、目标条件策略与多任务泛化。",
+    "topics": [
+      "模仿学习",
+      "离线RL",
+      "多任务策略",
+      "真机迁移"
+    ],
+    "assessmentNote": "算法复现 30% + 具身策略小项目 40% + 组会汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cs224r.stanford.edu/",
+      "term": "2026 春",
+      "instructor": "Chelsea Finn",
+      "summary": "讲授深度强化学习的基本方法，结合机器人与语言建模应用，并安排编程作业和期末项目。",
+      "topics": [
+        "模仿学习",
+        "策略梯度",
+        "演员–评论家方法",
+        "基于模型的强化学习",
+        "机器人与语言模型应用"
+      ],
+      "hours": "每周讲课 2 次，每次 90 分钟",
+      "assessment": "作业 40%，项目 35%，期中考试 25%"
+    }
+  },
+  {
+    "id": "FC-CMU-16831",
+    "name": "机器人学习导论",
+    "originalTitle": "16-831: Introduction to Robot Learning",
+    "university": "CMU",
+    "organization": "CMU Robotics Institute",
+    "category": "具身智能",
+    "instructor": "Deepak Pathak",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cmu16831.github.io/26fall/",
+    "platform": "CMU 课程资料",
+    "summary": "围绕行为克隆、DAgger、逆强化学习与视觉动作策略（VLA），训练面向真实环境的具身智能体。",
+    "topics": [
+      "机器人学习",
+      "行为克隆",
+      "视觉动作策略",
+      "IRL"
+    ],
+    "assessmentNote": "论文精读汇报 30% + 策略复现实验 40% + 技术总结 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cmu16831.github.io/26fall/",
+      "term": "2026 秋",
+      "instructor": "Guanya Shi",
+      "summary": "学习如何把机器学习、视觉感知、模仿和强化学习用于机器人决策，以及如何将仿真中学到的策略迁移到现实。",
+      "topics": [
+        "强化学习",
+        "模仿学习",
+        "面向决策的视觉学习",
+        "仿真到现实迁移",
+        "安全与多任务机器人学习"
+      ],
+      "hours": "每周讲课 2 次，每次 80 分钟"
+    }
+  },
+  {
+    "id": "FC-STAN-CS336",
+    "name": "大语言模型",
+    "originalTitle": "CS 336: Language Modeling from Scratch",
+    "university": "Stanford",
+    "organization": "Stanford CRFM",
+    "category": "人工智能",
+    "instructor": "Percy Liang & Tatsunori Hashimoto",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://stanford-cs336.github.io/",
+    "platform": "Stanford GitHub / YouTube",
+    "summary": "从底层实现现代大语言模型，涵盖 Transformer 架构、分词器、分布式训练与对齐调优。",
+    "topics": [
+      "LLM从零构建",
+      "Transformer",
+      "分布式训练",
+      "对齐微调"
+    ],
+    "assessmentNote": "手写模块作业 40% + 实验日志 30% + 技术汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cs336.stanford.edu/",
+      "term": "2026 春",
+      "instructor": "Tatsunori Hashimoto / Percy Liang",
+      "summary": "从数据收集和清洗开始，动手实现语言模型的架构、训练系统和评估流程。",
+      "topics": [
+        "分词与 Transformer",
+        "GPU 性能分析",
+        "分布式训练",
+        "语料处理",
+        "对齐和评估"
+      ],
+      "hours": "每周讲课 2 次，每次 80 分钟",
+      "assessment": "官网列出 5 次实现作业，通过 Gradescope 提交；作业包含语言模型、系统优化、规模规律、数据和对齐。"
+    }
+  },
+  {
+    "id": "FC-STAN-CS225A",
+    "name": "实验机器人学",
+    "originalTitle": "CS 225A: Experimental Robotics",
+    "university": "Stanford",
+    "organization": "Stanford Robotics Lab",
+    "category": "机器人与控制",
+    "instructor": "Oussama Khatib",
+    "credits": 2,
+    "recommendedSem": "3-2",
+    "videoHours": 16,
+    "practiceHours": 16,
+    "url": "https://cs.stanford.edu/groups/manips/teaching/cs225a/index.html",
+    "platform": "Stanford CS225A 课程主页",
+    "summary": "系统讲解操作空间动力学控制（OSC）、力控与柔性体交互实验，巩固机械臂底层控制能力。",
+    "topics": [
+      "操作空间控制",
+      "阻抗力控",
+      "动力学仿真",
+      "交互实验"
+    ],
+    "assessmentNote": "作业 30% + 仿真力控实验 40% + 报告 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cs.stanford.edu/groups/manips/teaching/cs225a/index.html",
+      "term": "2026 春",
+      "instructor": "Oussama Khatib / Xiyang Yeh",
+      "summary": "以编程作业和期末项目实践机械臂建模、仿真与控制方法。",
+      "topics": [
+        "操作空间控制",
+        "冗余与零空间",
+        "多任务控制",
+        "柔顺控制",
+        "机器人项目"
+      ],
+      "hours": "每周讲课 2 次，每次 80 分钟",
+      "assessment": "作业 40%，期末项目进度、更新和演示 50%，期末项目报告 10%"
+    }
+  },
+  {
+    "id": "FC-MIT-68210",
+    "name": "欠驱动机器人",
+    "originalTitle": "6.8210: Underactuated Robotics",
+    "university": "MIT",
+    "organization": "MIT CSAIL",
+    "category": "机器人与控制",
+    "instructor": "Russ Tedrake",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://underactuated.csail.mit.edu/",
+    "platform": "MIT OCW / 开源电子书",
+    "summary": "研究非完全驱动系统的非线性动力学、轨迹优化（LQR/iLQR）与极限状态反馈稳定控制。",
+    "topics": [
+      "轨迹优化",
+      "非线性控制",
+      "Lyapunov",
+      "LQR"
+    ],
+    "assessmentNote": "在线视频笔记 30% + 控制仿真实验 40% + 期末案例展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://underactuated.csail.mit.edu/",
+      "instructor": "Russ Tedrake",
+      "summary": "用动力学、优化和控制方法研究欠驱动机器人如何规划和稳定运动。",
+      "topics": [
+        "非线性动力学",
+        "轨迹优化",
+        "稳定性与鲁棒性",
+        "步行机器人",
+        "操控和飞行"
+      ],
+      "references": [
+        "https://catalog.mit.edu/schools/engineering/electrical-engineering-computer-science/"
+      ]
+    }
+  },
+  {
+    "id": "FC-CMU-16745",
+    "name": "最优控制与强化学习",
+    "originalTitle": "16-745: Optimal Control and Reinforcement Learning",
+    "university": "CMU",
+    "organization": "CMU Robotics Institute",
+    "category": "机器人与控制",
+    "instructor": "Zac Manchester",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://optimalcontrol.ri.cmu.edu/",
+    "platform": "CMU RI / YouTube / Julia&Python",
+    "summary": "结合数值最优控制与模型预测控制（MPC），实现足式与复杂机构的高实时性运动规划。",
+    "topics": [
+      "最优控制",
+      "MPC",
+      "凸二次规划",
+      "足式规划"
+    ],
+    "assessmentNote": "数值控制作业 30% + MPC 仿真项目 40% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://optimalcontrol.ri.cmu.edu/",
+      "term": "2025 春",
+      "instructor": "Zachary Manchester",
+      "summary": "用数值优化和反馈控制让机器人可靠地移动和交互，课程结合非线性系统、估计与强化学习。",
+      "topics": [
+        "线性二次调节",
+        "轨迹优化",
+        "模型预测控制",
+        "状态估计与系统辨识",
+        "强化学习"
+      ],
+      "hours": "每周讲课 2 次，每次 80 分钟",
+      "assessment": "项目 50%，作业 40%，小测 5%，参与 5%",
+      "references": [
+        "https://raw.githubusercontent.com/Optimal-Control-16-745/syllabus/main/syllabus.pdf"
+      ]
+    }
+  },
+  {
+    "id": "FC-ETH-ROBDYN",
+    "name": "机器人动力学",
+    "originalTitle": "Robot Dynamics",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich RSL",
+    "category": "具身智能",
+    "instructor": "Marco Hutter",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://rsl.ethz.ch/education-students/lectures/robotdynamics.html",
+    "platform": "ETH RSL 课程与讲义",
+    "summary": "讲授浮基刚体动力学、正逆动力学推导及足式/移动操作机器人的全身控制算法。",
+    "topics": [
+      "刚体动力学",
+      "全身控制",
+      "足式机器人",
+      "状态估计"
+    ],
+    "assessmentNote": "讲义习题 30% + 浮基仿真控制实践 40% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://rsl.ethz.ch/education-students/lectures/robotdynamics.html",
+      "term": "2024 秋",
+      "instructor": "Marco Hutter / Roland Siegwart",
+      "summary": "从多刚体运动学与动力学出发，分析机械臂、腿式机器人和多种飞行平台。",
+      "topics": [
+        "多体动力学与旋转",
+        "机械臂",
+        "腿式机器人与接触力",
+        "固定翼与旋翼建模"
+      ],
+      "hours": "每周 1 次讲课和 1 次 MATLAB 习题课，各 105 分钟",
+      "assessment": "期末笔试 2 小时。若阶段考试提高总评，每场达标的阶段考试按 15% 计入，余下为期末考试。",
+      "references": [
+        "https://www.vorlesungen.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?abschnittId=111307&lang=de&semkez=2024W"
+      ]
+    }
+  },
+  {
+    "id": "FC-NW-MODROB",
+    "name": "现代机器人学",
+    "originalTitle": "Modern Robotics: Mechanics, Planning, and Control",
+    "university": "Northwestern",
+    "organization": "Northwestern Center for Robotics",
+    "category": "机器人与控制",
+    "instructor": "Kevin Lynch & Frank Park",
+    "credits": 3,
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+    "platform": "Coursera 专项 / 开源教材与代码库",
+    "summary": "以李群/李代数和旋量理论为主线，覆盖机器人运动学、动力学与运动规划核心数学体系。",
+    "topics": [
+      "旋量理论",
+      "李群运动学",
+      "轨迹规划",
+      "机构控制"
+    ],
+    "assessmentNote": "Coursera 测验 30% + 机器人运动学/控制代码实践 40% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
+      "instructor": "Kevin Lynch",
+      "summary": "Northwestern 的六门在线课程系列，按教材体系讲解机器人运动、动力学、规划、控制和移动操作。",
+      "topics": [
+        "刚体运动",
+        "运动学",
+        "动力学",
+        "运动规划与控制",
+        "移动操作"
+      ],
+      "hours": "六门短课，原课程资料估计每门约 4 周，每周约 5 小时",
+      "references": [
+        "https://www.robotics.northwestern.edu/education-and-outreach/index.html",
+        "https://www.coursera.org/specializations/modernrobotics/"
+      ]
+    }
+  },
+  {
+    "id": "FC-CALTECH-CDS110",
+    "name": "反馈控制理论",
+    "originalTitle": "CDS 110: Introduction to Control Theory (Feedback Systems)",
+    "university": "Caltech",
+    "organization": "Caltech CDS",
+    "category": "机器人与控制",
+    "instructor": "Richard Murray & Karl Åström",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://www.cds.caltech.edu/~murray/courses/cds110/fa02/",
+    "platform": "Caltech 开源电子书 / Python Control",
+    "summary": "从传递函数、状态空间到频域鲁棒性分析，构建系统的现代反馈控制理论框架。",
+    "topics": [
+      "状态空间",
+      "频域响应",
+      "PID与LQG",
+      "鲁棒控制"
+    ],
+    "assessmentNote": "Python 控制仿真作业 40% + 测验 30% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.cds.caltech.edu/~murray/courses/cds110/fa02/",
+      "term": "2002 秋",
+      "instructor": "Richard M. Murray",
+      "summary": "介绍反馈系统的分析与设计，结合状态空间方法和经典频域控制。",
+      "topics": [
+        "动态系统建模",
+        "稳定性",
+        "状态反馈",
+        "频率响应与环路设计"
+      ],
+      "hours": "每周两次讲课，分别为 1 小时和 2 小时；另有选听的辅导课"
+    }
+  },
+  {
+    "id": "FC-STAN-EE364A",
+    "name": "凸优化",
+    "originalTitle": "EE 364A: Convex Optimization I",
+    "university": "Stanford",
+    "organization": "Stanford EE",
+    "category": "数理与系统",
+    "instructor": "Stephen Boyd",
+    "credits": 3,
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://web.stanford.edu/class/ee364a/",
+    "platform": "Stanford / CVXPY / YouTube",
+    "summary": "讲授凸集、凸函数、拉格朗日对偶与半正定规划，是运动优化与机器学习的关键数学工具。",
+    "topics": [
+      "凸优化",
+      "拉格朗日对偶",
+      "CVXPY",
+      "内点法"
+    ],
+    "assessmentNote": "CVXPY 编程练习 40% + 习题 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://web.stanford.edu/class/ee364a/",
+      "term": "2026 夏",
+      "instructor": "Logan Bell / Nikhil Devanathan",
+      "summary": "学习识别、构造和求解凸优化问题，通过实例和 CVXPY 练习建模。",
+      "topics": [
+        "凸集与凸函数",
+        "凸优化建模",
+        "拉格朗日对偶",
+        "数值求解",
+        "CVXPY"
+      ],
+      "hours": "每周讲课 2 次，每次 2 小时"
+    }
+  },
+  {
+    "id": "FC-ISAAC-SIM2REAL",
+    "name": "仿真与实机迁移",
+    "originalTitle": "GPU-Accelerated Physics Simulation & Sim2Real (Isaac Lab / MuJoCo)",
+    "university": "NVIDIA / MIT / ETH",
+    "organization": "NVIDIA / MIT / ETH",
+    "category": "具身智能",
+    "instructor": "Isaac Lab & MuJoCo Open Curriculum",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 16,
+    "practiceHours": 32,
+    "url": "https://isaac-sim.github.io/IsaacLab/",
+    "platform": "Isaac Lab / MuJoCo 官方文档与教程",
+    "summary": "基于 GPU 并行物理引擎（Isaac Lab / MuJoCo），实践域随机化与策略从仿真向真机的高效迁移。",
+    "topics": [
+      "Isaac Lab",
+      "MuJoCo",
+      "域随机化",
+      "Sim2Real"
+    ],
+    "assessmentNote": "仿真环境搭建 50% + 策略迁移实验 20% + 组会展示 30%"
+  },
+  {
+    "id": "FC-ETH-3DVISION",
+    "name": "三维视觉",
+    "originalTitle": "252-0579-00L: 3D Vision",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich CVG",
+    "category": "计算机视觉",
+    "instructor": "Marc Pollefeys / Daniel Barath",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cvg.ethz.ch/lectures/3D-vision/",
+    "platform": "ETH CVG 课程与项目资料",
+    "summary": "深入三维点云配准、SLAM、神经辐射场（NeRF/3DGS）与三维场景理解。",
+    "topics": [
+      "3D重建",
+      "SLAM",
+      "点云处理",
+      "三维感知"
+    ],
+    "assessmentNote": "3D重建代码作业 40% + 笔记 30% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cvg.ethz.ch/lectures/3D-vision/",
+      "term": "2026 春",
+      "instructor": "Marc Pollefeys / Daniel Baráth",
+      "summary": "使用图像恢复相机运动与三维几何，面向机器人视觉和增强现实中的实际问题。",
+      "topics": [
+        "相机模型与标定",
+        "特征跟踪与匹配",
+        "多视几何",
+        "运动恢复结构",
+        "立体视觉"
+      ],
+      "hours": "课程目录列每周 3 小时课程与 1 小时自主学习环节",
+      "references": [
+        "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?abschnittId=120343&ansicht=1&lang=en&seite=0&semkez=2026S"
+      ]
+    }
+  },
+  {
+    "id": "FC-STAN-CS231N",
+    "name": "视觉深度学习",
+    "originalTitle": "CS 231n: Deep Learning for Computer Vision",
+    "university": "Stanford",
+    "organization": "Stanford Vision Lab",
+    "category": "计算机视觉",
+    "instructor": "Fei-Fei Li / Justin Johnson",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cs231n.stanford.edu/",
+    "platform": "Stanford 课程主页与公开讲义",
+    "summary": "面向图像识别、目标检测、分割与视觉 Transformer 的深度学习计算机视觉经典课程。",
+    "topics": [
+      "视觉骨干网络",
+      "目标检测",
+      "语义分割",
+      "ViT"
+    ],
+    "assessmentNote": "PyTorch 作业 40% + 平时笔记 30% + 视觉小项目汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cs231n.stanford.edu/",
+      "term": "2026 春",
+      "instructor": "Fei-Fei Li / Ehsan Adeli / Justin Johnson / Zane Durante / Tiange Xiang",
+      "summary": "通过作业与期末项目掌握计算机视觉中的深度神经网络，从分类扩展到检测、分割、视觉序列与生成。",
+      "topics": [
+        "卷积网络",
+        "检测与分割",
+        "注意力与 Transformer",
+        "自监督学习",
+        "生成模型"
+      ],
+      "hours": "每周讲课 2 次，每次 80 分钟；另有讨论课",
+      "assessment": "作业 45%，期中考试 20%，期末项目 35%；课堂参与可获额外加分",
+      "references": [
+        "https://cs231n.stanford.edu/2026/schedule.html"
+      ]
+    }
+  },
+  {
+    "id": "FC-ETH-PBS",
+    "name": "图形学物理仿真",
+    "originalTitle": "Physically-Based Simulation in Computer Graphics",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich CRL",
+    "category": "仿真与物理",
+    "instructor": "Bernhard Thomaszewski",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://crl.ethz.ch/teaching/PBS24/index.html",
+    "platform": "ETH CRL 开源讲义与代码",
+    "summary": "从连续介质力学出发实现刚体、弹性体与可变形材料的实时物理仿真引擎。",
+    "topics": [
+      "有限元仿真",
+      "柔体动力学",
+      "时间积分",
+      "物理引擎"
+    ],
+    "assessmentNote": "仿真器编码作业 40% + 笔记 30% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://crl.ethz.ch/teaching/PBS24/index.html",
+      "term": "2024 秋",
+      "instructor": "Stelian Coros / Bernhard Thomaszewski",
+      "summary": "介绍图形学中的物理仿真模型，结合 C++ 编程练习实现数值积分和多类仿真器。",
+      "topics": [
+        "时间积分",
+        "刚体与可变形体",
+        "有限元",
+        "流体仿真",
+        "碰撞与可微仿真"
+      ],
+      "hours": "每周 1 次讲课和 1 次习题课，各 105 分钟",
+      "assessment": "期末考试 70%，课程项目 30%；习题不计分"
+    }
+  },
+  {
+    "id": "FC-GAMES201",
+    "name": "高级物理引擎",
+    "originalTitle": "GAMES 201: Advanced Physics Engines",
+    "university": "GAMES",
+    "organization": "GAMES 图形学社区",
+    "category": "仿真与物理",
+    "instructor": "Yuanming Hu (胡渊鸣)",
+    "credits": 2,
+    "recommendedSem": "3-1",
+    "videoHours": 16,
+    "practiceHours": 16,
+    "url": "https://games-cn.org/games201/",
+    "platform": "GAMES / Bilibili / GitHub",
+    "summary": "基于 Taichi 并行编程实现 MPM 物质点法、流体、布料与软体机器人高并发仿真。",
+    "topics": [
+      "Taichi",
+      "MPM仿真",
+      "GPU并行",
+      "物理求解器"
+    ],
+    "assessmentNote": "Taichi 仿真代码 50% + 笔记 20% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://games-cn.org/games201/",
+      "term": "2020 年公开课",
+      "instructor": "胡渊鸣",
+      "summary": "通过 Taichi 及编程示例练习现代物理引擎的设计和实现。",
+      "topics": [
+        "Taichi 编程",
+        "弹簧质点系统与积分",
+        "刚体和软体",
+        "流体",
+        "材料点法"
+      ],
+      "hours": "10 节课，每周 1 节，每节 1 小时"
+    }
+  },
+  {
+    "id": "FC-TUM-MVG",
+    "name": "多视角几何",
+    "originalTitle": "Multiple View Geometry",
+    "university": "TU Munich",
+    "organization": "TU Munich CVG",
+    "category": "计算机视觉",
+    "instructor": "Daniel Cremers",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://www.vision.in.tum.de/teaching/ss2025/mvg",
+    "platform": "TUM CVG / YouTube",
+    "summary": "推导极线几何、PnP、Bundle Adjustment 与直接法视觉里程计，夯实几何视觉基础。",
+    "topics": [
+      "多视角几何",
+      "Bundle Adjustment",
+      "特征匹配",
+      "视觉SLAM"
+    ],
+    "assessmentNote": "数学推导与编程 40% + 笔记 30% + 展示 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.vision.in.tum.de/teaching/ss2025/mvg",
+      "term": "2025 夏",
+      "instructor": "Daniel Cremers",
+      "summary": "使用相机模型、多视图约束和数值优化估计相机运动与三维场景。",
+      "topics": [
+        "投影几何",
+        "相机运动估计",
+        "极线几何",
+        "多视图重建",
+        "数值优化"
+      ],
+      "hours": "每周两次讲课，分别为 105 分钟和 45 分钟；另有习题课",
+      "assessment": "期末考试 2 小时，官网另列有补考安排。"
+    }
+  },
+  {
+    "id": "FC-MIT-2008",
+    "name": "设计与制造",
+    "originalTitle": "2.008: Design and Manufacturing II",
+    "university": "MIT OCW",
+    "organization": "MIT Mechanical Engineering (OCW)",
+    "category": "传统制造",
+    "instructor": "David Hardt & Jung-Hoon Chun",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/",
+    "platform": "MIT OpenCourseWare",
+    "summary": "围绕注射成型、热成型与产线工艺设计，探讨大规模制造中的质量与成本权衡。",
+    "topics": [
+      "成型工艺",
+      "产线设计",
+      "公差分析",
+      "制造质量"
+    ],
+    "assessmentNote": "制造系统案例分析 40% + 讲义学习 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2025/pages/syllabus/",
+      "term": "2025 春",
+      "instructor": "Jung-Hoon Chun / Josh Ramos",
+      "summary": "结合实验与设计项目学习制造工艺、装备控制和制造系统，比较产量、成本、质量和灵活性。",
+      "topics": [
+        "制造工艺",
+        "制造装备与控制",
+        "面向制造的设计",
+        "质量与生产系统"
+      ],
+      "hours": "平均每周讲课 3 小时，实验及组会等 5 小时，学习与作业 4 小时",
+      "assessment": "两次测验各 20%，实验表现、报告及展示 40%，作业 15%，课堂参与 5%"
+    }
+  },
+  {
+    "id": "FC-MIT-2830J",
+    "name": "制造过程控制",
+    "originalTitle": "2.830J: Control of Manufacturing Processes",
+    "university": "MIT OCW",
+    "organization": "MIT Mechanical Engineering (OCW)",
+    "category": "传统制造",
+    "instructor": "David Hardt & Duane Boning",
+    "credits": 2,
+    "recommendedSem": "4-1",
+    "videoHours": 16,
+    "practiceHours": 16,
+    "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/",
+    "platform": "MIT OpenCourseWare",
+    "summary": "运用统计过程控制（SPC）与实验设计（DOE）监控半导体及离散制造环节波动。",
+    "topics": [
+      "统计过程控制",
+      "DOE实验设计",
+      "良率监控",
+      "工艺稳健性"
+    ],
+    "assessmentNote": "数据分析实践 40% + 测验 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/syllabus/",
+      "term": "2008 春",
+      "instructor": "David Hardt / Duane Boning",
+      "summary": "对制造过程进行测量和建模，使用统计与反馈方法分析工艺波动并改进过程。",
+      "topics": [
+        "过程建模",
+        "统计过程控制",
+        "实验设计",
+        "反馈调节"
+      ],
+      "hours": "每周讲课 2 次，每次 90 分钟",
+      "assessment": "习题 50%，测验 40%，课堂参与 10%"
+    }
+  },
+  {
+    "id": "FC-UCB-EECS149",
+    "name": "嵌入式与 CPS",
+    "originalTitle": "EECS 149: Introduction to Embedded and Cyber Physical Systems",
+    "university": "UC Berkeley",
+    "organization": "UC Berkeley EECS",
+    "category": "数理与系统",
+    "instructor": "Edward Lee & Sanjit Seshia",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1245421",
+    "platform": "UCB 开源教材与实验",
+    "summary": "讲解实时调度、状态机建模、传感器接口与嵌入式信息物理系统（CPS）安全验证。",
+    "topics": [
+      "嵌入式实时系统",
+      "状态机建模",
+      "传感器闭环",
+      "形式化验证"
+    ],
+    "assessmentNote": "嵌入式实验 40% + 习题 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://undergraduate.catalog.berkeley.edu/courses/1245421",
+      "term": "2026 秋（主讲）",
+      "instructor": "Prabal Dutta",
+      "summary": "学习如何对嵌入式和信息物理系统建模、分析和设计，并贯穿一个学期的实验项目。",
+      "topics": [
+        "实时计算",
+        "控制与验证",
+        "软硬件接口",
+        "分布式嵌入式系统"
+      ],
+      "assessment": "学校课程目录列为替代性期末考核，具体比例以当期大纲为准。",
+      "references": [
+        "https://www2.eecs.berkeley.edu/Scheduling/EE/schedule-f.html"
+      ]
+    }
+  },
+  {
+    "id": "FC-MIT-65940",
+    "name": "端侧深度学习",
+    "originalTitle": "6.5940: TinyML and Efficient Deep Learning Computing",
+    "university": "MIT",
+    "organization": "MIT HAN Lab",
+    "category": "人工智能",
+    "instructor": "Song Han (韩松)",
+    "credits": 3,
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://hanlab.mit.edu/courses/2024-fall-65940",
+    "platform": "MIT HAN Lab / YouTube",
+    "summary": "针对端侧芯片与机载算力，系统学习剪枝、量化、蒸馏及轻量级视觉/VLA模型推理加速。",
+    "topics": [
+      "模型量化",
+      "网络剪枝",
+      "端侧部署",
+      "推理加速"
+    ],
+    "assessmentNote": "模型压缩加速实验 40% + 作业 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://hanlab.mit.edu/courses/2024-fall-65940",
+      "term": "2024 秋",
+      "instructor": "Song Han",
+      "summary": "实现高效机器学习系统，练习压缩神经网络并将模型部署到资源受限设备。",
+      "topics": [
+        "剪枝与量化",
+        "模型压缩",
+        "神经架构搜索",
+        "分布式训练",
+        "端侧部署"
+      ],
+      "assessment": "5 次实验合计 75%，期末项目 25%，参与额外加分；课程不设笔试。"
+    }
+  },
+  {
+    "id": "FC-ETH-AMR",
+    "name": "自主移动机器人",
+    "originalTitle": "Autonomous Mobile Robots",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich ASL",
+    "category": "机器人与控制",
+    "instructor": "Roland Siegwart",
+    "credits": 3,
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://asl.ethz.ch/education/lectures/autonomous_mobile_robots.html",
+    "platform": "ETH ASL / edX",
+    "summary": "聚焦移动机器人的传感融合、局部避障、建图与自主导航完整工程栈。",
+    "topics": [
+      "移动机器人",
+      "自主导航",
+      "粒子滤波",
+      "建图避障"
+    ],
+    "assessmentNote": "测验 30% + ROS/仿真建图导航实践 40% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://asl.ethz.ch/education/lectures/autonomous_mobile_robots/spring-2021.html",
+      "term": "2021 春",
+      "instructor": "Roland Siegwart / Margarita Chli / Nick Lawrance",
+      "summary": "通过在线单元和仿真练习学习移动机器人的运动、感知及自主导航。",
+      "topics": [
+        "移动机器人运动学",
+        "传感与环境建模",
+        "定位",
+        "建图",
+        "路径规划与导航"
+      ],
+      "hours": "每周 105 分钟讲课，另有约每两周 105 分钟的选做仿真练习",
+      "assessment": "课程复习资料列有期末考试，范围涵盖在线单元、教材和补充讲义。",
+      "references": [
+        "https://ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/asl-dam/documents/lectures/autonomous_mobile_robots/spring-2021/Summary%202021.pdf"
+      ]
+    }
+  },
+  {
+    "id": "FC-GT-MFG",
+    "name": "数字化制造",
+    "originalTitle": "Digital Manufacturing & Design Technology",
+    "university": "SUNY / Georgia Tech",
+    "organization": "SUNY / Georgia Tech (Coursera)",
+    "category": "传统制造",
+    "instructor": "Coursera Industry Specialization",
+    "credits": 2,
+    "recommendedSem": "3-2",
+    "videoHours": 16,
+    "practiceHours": 16,
+    "url": "https://www.coursera.org/specializations/digital-manufacturing-design-technology",
+    "platform": "Coursera",
+    "summary": "梳理数字化工厂CAD/CAM协同、工业数据流转与智能制造供应链集成概论。",
+    "topics": [
+      "CAD/CAM协同",
+      "数字化工厂",
+      "工艺数字化",
+      "工业流程"
+    ],
+    "assessmentNote": "Coursera 证书测验 40% + 案例分析 30% + 汇报 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.coursera.org/specializations/digital-manufacturing-design-technology",
+      "instructor": "Ken English 等",
+      "summary": "SUNY 与 University at Buffalo 的在线专项系列，共 9 门短课，涵盖生产数字化和设计技术。",
+      "topics": [
+        "数字线程",
+        "数字化设计与制造",
+        "工业物联网",
+        "制造数据与安全"
+      ],
+      "hours": "平台估计整个系列约 4 个月，每周约 10 小时",
+      "references": [
+        "https://engineering.buffalo.edu/home/academics/beyond/online/courses/digital-manufacturing.html"
+      ]
+    }
+  }
+]

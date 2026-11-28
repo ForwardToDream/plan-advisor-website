@@ -1,0 +1,1561 @@
+[
+  {
+    "code": "1000305420200",
+    "name": "智能机器人实验（未）",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504490020",
+    "name": "人工智能创新实践I",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "I本科必修"
+  },
+  {
+    "code": "1001504490010",
+    "name": "人工智能创新实践II",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "II本科必修"
+  },
+  {
+    "code": "1001504430010",
+    "name": "人工智能综合训练",
+    "level": "本科",
+    "credits": 3,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504440010",
+    "name": "人工智能专业实习",
+    "level": "本科",
+    "credits": 3,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-3",
+    "isSummerOnly": true,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305450310",
+    "name": "工业物联网实践（未）",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305460220",
+    "name": "智能测控系统课程设计(未)",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305420190",
+    "name": "智能制造产线实验（未）",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305450280",
+    "name": "智能制造实习与项目实践(未)",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-3",
+    "isSummerOnly": true,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "10003261480060",
+    "name": "空间智能机器人设计与实践",
+    "level": "本科",
+    "credits": 3,
+    "lecHrs": null,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-3",
+    "isSummerOnly": true,
+    "colleges": [
+      "力学与航空航天学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000305410960",
+    "name": "智能车辆环境感知技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410130",
+    "name": "计算机视觉基础",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "生物工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410010",
+    "name": "智能机器人",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "化工学院",
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305411310",
+    "name": "人形机器人",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000305410780",
+    "name": "机器视觉技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1001504410200",
+    "name": "前沿机器人学导论",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305411370",
+    "name": "群体智能",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1001504410210",
+    "name": "人工智能与机器人系统",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410160",
+    "name": "智能感知原理与技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410170",
+    "name": "机器人运动学与动力学",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504410180",
+    "name": "机器人智能控制",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504410190",
+    "name": "机电一体化系统设计",
+    "level": "本科",
+    "credits": 2.5,
+    "lecHrs": 40,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504410140",
+    "name": "自然语言处理",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410150",
+    "name": "知识工程",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "sems": [
+      "3-1",
+      "3-2"
+    ],
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410640",
+    "name": "机器人技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410700",
+    "name": "智能控制接口技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410730",
+    "name": "智能工厂集成系统",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410630",
+    "name": "增材制造技术及其智能化",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410580",
+    "name": "多学科系统建模与优化",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410670",
+    "name": "数字图像处理",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410660",
+    "name": "机电传动与控制",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410570",
+    "name": "创新设计理论与方法",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305411330",
+    "name": "仿生机器人",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000305410970",
+    "name": "智能车辆决策与规划",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 28,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410980",
+    "name": "智能车辆动力系统与控制",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 28,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000334410020",
+    "name": "无人系统与自主导航",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000334410260",
+    "name": "智能优化算法及应用",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000335410030",
+    "name": "智能机器人系统设计",
+    "level": "本科",
+    "credits": 2.5,
+    "lecHrs": 24,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "计算机科学与技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1001504410090",
+    "name": "计算机组成原理",
+    "level": "本科",
+    "credits": 2.5,
+    "lecHrs": 40,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504410110",
+    "name": "操作系统",
+    "level": "本科",
+    "credits": 2.5,
+    "lecHrs": 40,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "2050140073",
+    "name": "机器人设计与应用",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130211",
+    "name": "智能机电技术",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2020640001",
+    "name": "大模型技术及其应用",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "计算机科学与技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "硕士、博士必修"
+  },
+  {
+    "code": "2020540040",
+    "name": "智能机器人与智能系统",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "硕士、博士必修"
+  },
+  {
+    "code": "2020440050",
+    "name": "计算机视觉",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "信息与通信工程学院",
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "硕士、博士必修"
+  },
+  {
+    "code": "2040330079",
+    "name": "智能车辆环境感知技术",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "2050140931",
+    "name": "计算机图形学与智能",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "courseAttr": "CAD选修"
+  },
+  {
+    "code": "2060141131",
+    "name": "高级机器学习（全英文）",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": true,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "硕士、博士必修"
+  },
+  {
+    "code": "2020540010",
+    "name": "最优控制",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "3050130061",
+    "name": "机械工程前沿",
+    "level": "博士",
+    "credits": 1,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2070110059",
+    "name": "论文写作与学术规范",
+    "level": "研究生/本研衔接",
+    "credits": 1,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "力学与航空航天学院",
+      "化学学院",
+      "化工学院",
+      "建设工程学院",
+      "控制科学与工程学院",
+      "数学科学学院",
+      "未来技术学院",
+      "材料科学与工程学院",
+      "物理学院",
+      "生物工程学院",
+      "电气工程学院",
+      "经济管理学院",
+      "能源与动力学院",
+      "船舶工程学院",
+      "计算机科学与技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "硕士、博士必修"
+  },
+  {
+    "code": "1000307410670",
+    "name": "交互式虚拟空间设计",
+    "level": "本科",
+    "credits": 1.5,
+    "lecHrs": 24,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "建筑与艺术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1001504420050",
+    "name": "计算机视觉基础实验",
+    "level": "本科",
+    "credits": 1,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000334420110",
+    "name": "智能系统创新设计实践",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "必修"
+  },
+  {
+    "code": "1000334460020",
+    "name": "智能机器人课程设计",
+    "level": "本科",
+    "credits": 1,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000334410170",
+    "name": "控制系统仿真与设计",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000308420060",
+    "name": "高级人工智能实验",
+    "level": "本科",
+    "credits": 1,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "软件学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305480060",
+    "name": "机器人设计与可视化仿真（专）",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": null,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000308420130",
+    "name": "机器人智能检测实践",
+    "level": "本科",
+    "credits": 1,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "软件学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000334460060",
+    "name": "计算机控制技术课程设计",
+    "level": "本科",
+    "credits": 0.5,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "控制科学与工程学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "选修"
+  },
+  {
+    "code": "1000308420120",
+    "name": "智能无人系统网络通信实验",
+    "level": "本科",
+    "credits": 1.5,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "软件学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "必修"
+  },
+  {
+    "code": "1000326411000",
+    "name": "材料力学C",
+    "level": "本科",
+    "credits": 3,
+    "lecHrs": 48,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504410080",
+    "name": "电子技术",
+    "level": "本科",
+    "credits": 3,
+    "lecHrs": 48,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1001504420020",
+    "name": "电子技术实验",
+    "level": "本科",
+    "credits": 1,
+    "lecHrs": null,
+    "zeroLec": true,
+    "isEnglish": false,
+    "sem": "2-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科必修"
+  },
+  {
+    "code": "1000305410590",
+    "name": "智能材料与结构",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410600",
+    "name": "特种加工",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410610",
+    "name": "微纳米技术与系统",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410620",
+    "name": "复合材料结构制造技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410650",
+    "name": "信息化制造技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410680",
+    "name": "数据库技术与应用",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410690",
+    "name": "流体传动及控制实践",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410710",
+    "name": "供应链管理",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000305410720",
+    "name": "数字化制造企业管理",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "4-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000335410190",
+    "name": "大数据分析技术",
+    "level": "本科",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "isSummerOnly": false,
+    "colleges": [
+      "信息与通信工程学院",
+      "化学学院",
+      "未来技术学院",
+      "计算机科学与技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "1000335410080",
+    "name": "计算机网络",
+    "level": "本科",
+    "credits": 2.5,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-2",
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "计算机科学与技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": false,
+    "courseAttr": "本科选修"
+  },
+  {
+    "code": "2070110041",
+    "name": "工程伦理",
+    "level": "研究生/本研衔接",
+    "credits": 1,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接（必选）"
+  },
+  {
+    "code": "2050140821",
+    "name": "碳纤维复合材料结构制造技术",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130033",
+    "name": "精密与特种加工",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130221",
+    "name": "高性能切削加工力学",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130073",
+    "name": "微制造与微机械电子系统",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-1",
+      "3-2",
+      "4-1"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130201",
+    "name": "高端工业母机设计理论与技术",
+    "level": "研究生/本研衔接",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院",
+      "机械工程学院"
+    ],
+    "countsAsImOverlap": true,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130102",
+    "name": "实验技术与工具知识",
+    "level": "研究生/本研衔接",
+    "credits": 1,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "3-1",
+    "sems": [
+      "3-1",
+      "4-1"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "2050130121",
+    "name": "基础科研技能：演讲报告、科技论文写作、个性培养与职业规划",
+    "level": "研究生/本研衔接",
+    "credits": 1,
+    "lecHrs": 16,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接"
+  },
+  {
+    "code": "3050130010",
+    "name": "现代机械工程",
+    "level": "博士",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": false,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接（博士）"
+  },
+  {
+    "code": "3050130020",
+    "name": "特种加工与微细加工（英文授课）",
+    "level": "博士",
+    "credits": 2,
+    "lecHrs": 32,
+    "zeroLec": false,
+    "isEnglish": true,
+    "sem": "2-2",
+    "sems": [
+      "2-2",
+      "3-2"
+    ],
+    "isSummerOnly": false,
+    "colleges": [
+      "未来技术学院"
+    ],
+    "countsAsImOverlap": false,
+    "isGradBridging": true,
+    "courseAttr": "本研衔接（博士）"
+  }
+]

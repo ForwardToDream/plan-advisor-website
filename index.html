@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <title>选课配置</title>
+    <script>
+      try {
+        var raw = localStorage.getItem('dut_masterclass_advisor_minimal_v2');
+        var dark = raw ? JSON.parse(raw).themeMode === 'dark' : false;
+        if (dark || (!raw && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --shell-bg: #f3f5f9;
+        --shell-paper: #ffffff;
+        --shell-border: #e2e8f0;
+        --shell-text: #0f172a;
+        --shell-muted: #e2e8f0;
+        --shell-accent: #1e3a8a;
+      }
+      html[data-theme='dark'] {
+        --shell-bg: #0b1120;
+        --shell-paper: #162032;
+        --shell-border: #263449;
+        --shell-text: #f8fafc;
+        --shell-muted: #243247;
+        --shell-accent: #60a5fa;
+      }
+      body {
+        margin: 0;
+        background: var(--shell-bg);
+        color: var(--shell-text);
+        font-family: "Inter", "SF Pro Display", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .boot-bar {
+        position: sticky;
+        top: 0;
+        background: var(--shell-paper);
+        border-bottom: 1px solid var(--shell-border);
+      }
+      .boot-wrap {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1840px;
+        margin: 0 auto;
+        padding: 0 12px;
+      }
+      .boot-bar-inner {
+        height: 54px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .boot-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--shell-accent);
+        flex-shrink: 0;
+      }
+      .boot-title {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .boot-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding-top: 14px;
+        padding-bottom: 32px;
+      }
+      .boot-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .boot-card {
+        background: var(--shell-paper);
+        border: 1px solid var(--shell-border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .boot-line {
+        height: 14px;
+        border-radius: 6px;
+        background: var(--shell-muted);
+        animation: boot-pulse 1.3s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 0.9; }
+      }
+      @media (min-width: 600px) {
+        .boot-wrap { padding: 0 24px; }
+        .boot-bar-inner { height: 60px; }
+        .boot-title { font-size: 16px; }
+      }
+      @media (min-width: 900px) {
+        .boot-grid {
+          grid-template-columns: minmax(0, 1.45fr) minmax(320px, 390px);
+          gap: 20px;
+          padding-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-bar">
+        <div class="boot-wrap boot-bar-inner">
+          <div class="boot-logo"></div>
+          <div class="boot-title">选课配置</div>
+        </div>
+      </div>
+      <div class="boot-wrap boot-grid" aria-busy="true">
+        <div class="boot-col">
+          <div class="boot-card">
+            <div class="boot-line" style="width: 32%; margin-bottom: 14px;"></div>
+            <div class="boot-line" style="height: 76px;"></div>
+          </div>
+          <div class="boot-card">
+            <div class="boot-line" style="width: 28%; margin-bottom: 14px;"></div>
+            <div class="boot-line" style="height: 112px;"></div>
+          </div>
+          <div class="boot-card">
+            <div class="boot-line" style="width: 36%; margin-bottom: 14px;"></div>
+            <div class="boot-line" style="height: 140px;"></div>
+          </div>
+        </div>
+        <div class="boot-card">
+          <div class="boot-line" style="width: 45%; margin-bottom: 14px;"></div>
+          <div class="boot-line" style="height: 150px;"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
