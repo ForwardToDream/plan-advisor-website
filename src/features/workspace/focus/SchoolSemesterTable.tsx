@@ -15,8 +15,8 @@ import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import { preloadSchoolCatalog, preloadSchoolDetail } from '../../../services/prefetchManager';
 import { getFutureImTagStyles } from '../../../theme/advisorTheme';
-import { CrownIcon } from '../../../components/CrownIcon';
-import type { CuratedSchoolCourse, SemesterCode, SolvedCourse } from '../../../types/advisor';
+import { CORE_RAINBOW_GRADIENT } from '../../../components/CrownIcon';
+import type { SemesterCode, SolvedCourse } from '../../../types/advisor';
 
 export interface SchoolSemesterGroup {
   semester: SemesterCode;
@@ -27,14 +27,12 @@ export interface SchoolSemesterGroup {
 export const SchoolSemesterTable: React.FC<{
   groups: SchoolSemesterGroup[];
   themeMode: 'light' | 'dark';
-  customSchoolCourses?: Record<string, CuratedSchoolCourse>;
   onOpenCourse: (course: SolvedCourse, semester: SemesterCode) => void;
   onAddCourse: (semester: SemesterCode) => void;
   onRemoveCourse: (course: SolvedCourse) => void;
 }> = React.memo(({
   groups,
   themeMode,
-  customSchoolCourses,
   onOpenCourse,
   onAddCourse,
   onRemoveCourse,
@@ -77,12 +75,6 @@ export const SchoolSemesterTable: React.FC<{
                     const isForeign = course.bucket === 'foreign_new';
                     const isCore = course.bucket === 'core';
                     const isFixed = Boolean(course.fixedCompleted);
-                    const college = isForeign
-                      ? undefined
-                      : AdvisorRepository.getSchoolCourseCollege(
-                          course.code,
-                          customSchoolCourses?.[course.code]?.colleges,
-                        );
                     const imTagStyle = isForeign
                       ? null
                       : getFutureImTagStyles(
@@ -96,6 +88,7 @@ export const SchoolSemesterTable: React.FC<{
                         key={course.id}
                         size="small"
                         variant="outlined"
+                        data-course-bucket={course.bucket}
                         title={
                           isForeign
                             ? `${course.name}（${course.foreignMeta?.university ?? '国外课程'}）`
@@ -104,33 +97,27 @@ export const SchoolSemesterTable: React.FC<{
                             : undefined
                         }
                         label={
-                          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5, maxWidth: '100%' }}>
+                          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6, maxWidth: '100%' }}>
+                            {isCore && (
+                              <Box
+                                component="span"
+                                aria-label="核心课"
+                                title="核心课"
+                                sx={{
+                                  width: 5,
+                                  height: 14,
+                                  borderRadius: '3px',
+                                  background: CORE_RAINBOW_GRADIENT,
+                                  flexShrink: 0,
+                                }}
+                              />
+                            )}
                             <Box component="span" sx={{ minWidth: 0 }}>
                               {course.name} ·{' '}
                               <Box component="span" sx={{ whiteSpace: 'nowrap' }}>
-                                {course.credits} cr{' '}
-                                <Box
-                                  component="abbr"
-                                  title={
-                                    isForeign
-                                      ? course.foreignMeta?.university ?? '国外课程'
-                                      : college?.name ?? '授课学院待确认'
-                                  }
-                                  sx={{
-                                    color: isForeign
-                                      ? 'secondary.main'
-                                      : imTagStyle
-                                      ? imTagStyle.textColor
-                                      : 'text.secondary',
-                                    opacity: imTagStyle ? 0.85 : 1,
-                                    textDecoration: 'none',
-                                  }}
-                                >
-                                  {isForeign ? '外' : (college?.abbreviation ?? '待')}
-                                </Box>
+                                {course.credits}
                               </Box>
                             </Box>
-                            {isCore && <CrownIcon filled size={13} title="核心课" />}
                           </Box>
                         }
                         onClick={() => onOpenCourse(course, semester)}

@@ -101,7 +101,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
       expect(screen.getAllByText('60 / 60').length).toBeGreaterThan(0);
       expect(screen.getAllByRole('button', { name: '删除项目' })).toHaveLength(3);
       const courseTable = screen.getByRole('table', { name: '按学期排列的课程模块' });
-      expect(courseTable.textContent?.match(/cr 外/g)?.length).toBe(3);
+      expect(courseTable.querySelectorAll('[data-course-bucket="foreign_new"]')).toHaveLength(3);
     });
 
     // Tap policy gate card to verify InfoTooltip works on single tap/click
@@ -268,9 +268,15 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(rowHeaders[1]).toBe('大二下');
 
     const completedRow = courseTable.querySelector('tbody tr')!;
-    expect(completedRow.textContent).toContain('理论力学C');
+    expect(completedRow.textContent).toContain('理论力学C · 3');
+    expect(completedRow.textContent).not.toContain('cr');
+    expect(completedRow.textContent).not.toContain(' · 3 力');
     expect(completedRow.querySelector('.MuiChip-deleteIcon')).toBeNull();
     expect(completedRow.querySelector('button[aria-label*="添加"]')).toBeNull();
+    expect(screen.getByText('通用必修')).toBeInTheDocument();
+    expect(screen.getByText('通用选修')).toBeInTheDocument();
+    expect(screen.getByText('国外课')).toBeInTheDocument();
+    expect(screen.getByText('核心课')).toBeInTheDocument();
 
     // Fixed 理论力学C detail shows crown toggle in header and NO remove button
     await user.click(screen.getByText(/理论力学C/));

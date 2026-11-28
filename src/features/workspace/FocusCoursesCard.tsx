@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
+  Box,
   Card,
   CardContent,
   Chip,
@@ -20,6 +21,7 @@ import { getFutureImTagStyles } from '../../theme/advisorTheme';
 import { CARD_CONTENT_SX, useCompactViewport } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
 import type { ForeignEntry, SemesterCode, SolvedCourse } from '../../types/advisor';
+import { CORE_RAINBOW_GRADIENT } from '../../components/CrownIcon';
 import { SchoolSemesterTable } from './focus/SchoolSemesterTable';
 
 const SchoolCourseDialog = lazy(() =>
@@ -127,62 +129,83 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
             />
           </Stack>
 
-          <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap>
-            {(['required', 'elective'] as const).map((tag) => {
-              const st = getFutureImTagStyles(tag, state.themeMode)!;
-              return (
-                <Chip
-                  key={tag}
-                  size="small"
-                  variant="outlined"
-                  label={st.fullLabel}
-                  sx={{
-                    height: 20,
-                    fontSize: 10.5,
-                    bgcolor: st.bgcolor,
-                    borderColor: st.borderColor,
-                    color: st.textColor,
-                  }}
-                />
-              );
-            })}
-            <Chip
+          <Tooltip title="补齐 60 学分">
+            <IconButton
               size="small"
-              variant="outlined"
-              color="secondary"
-              label="国外课"
-              sx={{ height: 20, fontSize: 10.5 }}
-            />
-            <Tooltip title="补齐 60 学分">
-              <IconButton
-                size="small"
-                aria-label="补齐 60 学分"
-                onClick={() => dispatch({ type: 'AUTO_BALANCE_60' })}
-                sx={{
-                  border: 1,
-                  borderColor: evaluated.isExact60 ? 'primary.main' : 'warning.main',
-                  bgcolor: evaluated.isExact60 ? 'transparent' : 'warning.main',
-                  color: evaluated.isExact60 ? 'primary.main' : 'warning.contrastText',
-                  borderRadius: 2,
-                  '&:hover': {
-                    bgcolor: evaluated.isExact60 ? 'action.hover' : 'warning.dark',
-                  },
-                }}
-              >
-                <AutoFixHighRoundedIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </Stack>
+              aria-label="补齐 60 学分"
+              onClick={() => dispatch({ type: 'AUTO_BALANCE_60' })}
+              sx={{
+                border: 1,
+                borderColor: evaluated.isExact60 ? 'primary.main' : 'warning.main',
+                bgcolor: evaluated.isExact60 ? 'transparent' : 'warning.main',
+                color: evaluated.isExact60 ? 'primary.main' : 'warning.contrastText',
+                borderRadius: 2,
+                '&:hover': {
+                  bgcolor: evaluated.isExact60 ? 'action.hover' : 'warning.dark',
+                },
+              }}
+            >
+              <AutoFixHighRoundedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Stack>
 
         <SchoolSemesterTable
           groups={courseSemesterGroups}
           themeMode={state.themeMode}
-          customSchoolCourses={state.plan.customSchoolCourses}
           onOpenCourse={handleOpenCourse}
           onAddCourse={(semester) => setCourseDialog({ semester })}
           onRemoveCourse={handleRemoveCourse}
         />
+
+        <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap sx={{ mt: 1.25 }}>
+          {(['required', 'elective'] as const).map((tag) => {
+            const st = getFutureImTagStyles(tag, state.themeMode)!;
+            return (
+              <Chip
+                key={tag}
+                size="small"
+                variant="outlined"
+                label={st.fullLabel}
+                sx={{
+                  height: 20,
+                  fontSize: 10.5,
+                  bgcolor: st.bgcolor,
+                  borderColor: st.borderColor,
+                  color: st.textColor,
+                }}
+              />
+            );
+          })}
+          <Chip
+            size="small"
+            variant="outlined"
+            color="secondary"
+            label="国外课"
+            sx={{ height: 20, fontSize: 10.5 }}
+          />
+          <Chip
+            size="small"
+            variant="outlined"
+            label={
+              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.55 }}>
+                <Box
+                  component="span"
+                  aria-hidden="true"
+                  sx={{
+                    width: 4,
+                    height: 11,
+                    borderRadius: '2px',
+                    background: CORE_RAINBOW_GRADIENT,
+                    flexShrink: 0,
+                  }}
+                />
+                核心课
+              </Box>
+            }
+            sx={{ height: 20, fontSize: 10.5, '& .MuiChip-label': { px: 0.85 } }}
+          />
+        </Stack>
 
         {courseDialog && (
           <Suspense
