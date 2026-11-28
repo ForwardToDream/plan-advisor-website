@@ -263,8 +263,8 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
           width: '100%',
         }}
       >
-        <Stack direction="row" alignItems="flex-start" spacing={0.75}>
-          <InfoOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary', mt: '2px', flexShrink: 0 }} />
+        <Stack direction="row" alignItems="center" spacing={0.85}>
+          <InfoOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary', flexShrink: 0 }} />
           <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.55 }}>
             <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
               免责声明：

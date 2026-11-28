@@ -58,6 +58,15 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.getByText('Google Gemini · Antigravity')).toBeInTheDocument();
     expect(screen.getByText('OpenAI ChatGPT · CodeX')).toBeInTheDocument();
 
+    // Open thesis 10 / 13 cr explanation dialog via the exclamation icon
+    await user.click(screen.getByRole('button', { name: '毕业设计学分说明' }));
+    expect(await screen.findByText('分流专业标准')).toBeInTheDocument();
+    expect(screen.getByText('大师班原模板')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+    await waitFor(() => {
+      expect(screen.queryByText('分流专业标准')).not.toBeInTheDocument();
+    });
+
     // Toggle thesis 10 cr -> 13 cr: with default auto-balance OFF, badge updates to 63 / 60
     await user.click(screen.getByRole('button', { name: '13 cr' }));
     await waitFor(() => {
