@@ -133,7 +133,7 @@ export const ProjectModuleCard: React.FC = React.memo(() => {
         <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1} sx={{ mb: 1.5 }}>
           <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
             <Typography variant="subtitle1" sx={{ fontSize: { xs: 15, sm: 16 } }}>
-              科研项目
+              项目制训练
             </Typography>
             <Chip
               size="small"

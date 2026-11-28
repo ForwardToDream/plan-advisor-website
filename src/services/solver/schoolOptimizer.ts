@@ -7,9 +7,10 @@ import {
 import { AdvisorRepository, getSchoolCourseWeight } from '../advisorRepository';
 import {
   getCourseOptions,
+  getFixedMajorSchoolCodes,
   getFixedNonMajorLoad,
   getSchoolConflictCodes,
-  getSelectedCoreCodes,
+  sanitizeUserCoreCodes,
   SCHOOL_MUTUAL_EXCLUSION_GROUPS,
 } from './constants';
 import { evaluateAdvisorPlan } from './planEvaluator';
@@ -347,7 +348,7 @@ export function autoBalanceSchoolPlan(
     };
   }
 
-  const occupied = getSelectedCoreCodes(plan.selectedCoreIds);
+  const occupied = new Set(getFixedMajorSchoolCodes());
   for (const code of plan.schoolCourseCodes) occupied.add(code);
   for (const conflictCode of getSchoolConflictCodes(plan.schoolCourseCodes)) {
     occupied.add(conflictCode);
@@ -397,6 +398,7 @@ export function rebalanceSchoolCoursesForPlan(
   const priorityOnlyPlan: AdvisorPlanState = {
     ...plan,
     activePresetId: null,
+    selectedCoreIds: sanitizeUserCoreCodes(plan.selectedCoreIds, []),
     schoolCourseCodes: [],
     schoolCourseSemesters: undefined,
     customSchoolCourses: undefined,
@@ -420,7 +422,7 @@ export function rebalanceSchoolCoursesForPlan(
     };
   }
 
-  const occupied = getSelectedCoreCodes(plan.selectedCoreIds);
+  const occupied = new Set(getFixedMajorSchoolCodes());
   const schoolPool = AdvisorRepository.getCuratedSchoolPool();
   const schoolPoolByCode = new Map(schoolPool.map((c) => [c.code, c]));
   const candidates = schoolPool.filter((c) => !occupied.has(c.code));
@@ -449,11 +451,13 @@ export function rebalanceSchoolCoursesForPlan(
     prefs,
   );
 
+  const nextSchoolCodes = Array.from(chosen.keys());
   return {
     plan: {
       ...plan,
       activePresetId: null,
-      schoolCourseCodes: Array.from(chosen.keys()),
+      selectedCoreIds: sanitizeUserCoreCodes(plan.selectedCoreIds, nextSchoolCodes),
+      schoolCourseCodes: nextSchoolCodes,
       schoolCourseSemesters: buildOverriddenSemesters(chosen, schoolPoolByCode),
       customSchoolCourses: undefined,
     },

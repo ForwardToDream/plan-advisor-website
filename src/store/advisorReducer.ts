@@ -11,15 +11,12 @@ import { AdvisorRepository } from '../services/advisorRepository';
 import {
   autoBalanceSchoolPlan,
   buildDefaultPresetPlan,
-  computeCoreCredits,
-  CORE_CREDIT_CAP,
   defaultProjectTitle,
   evaluateAdvisorPlan,
   getConflictingSchoolCode,
-  getSelectedCoreCodes,
-  isFixedCoreCourseCode,
-  normalizeSelectedCoreIds,
+  isFixedMajorSchoolCourseCode,
   rebalanceSchoolCoursesForPlan,
+  sanitizeUserCoreCodes,
 } from '../services/smartSolver';
 import {
   CloudSyncStatus,
@@ -62,7 +59,7 @@ export type AdvisorAction =
   | { type: 'ADD_FOREIGN'; entry: Omit<ForeignEntry, 'id'> }
   | { type: 'UPDATE_FOREIGN'; id: string; patch: Partial<ForeignEntry> }
   | { type: 'REMOVE_FOREIGN'; id: string }
-  | { type: 'TOGGLE_SCHOOL_COURSE'; code: string; semester?: SemesterCode; course?: CuratedSchoolCourse }
+  | { type: 'TOGGLE_SCHOOL_COURSE'; code: string; semester?: SemesterCode; course?: CuratedSchoolCourse; asCore?: boolean }
   | { type: 'AUTO_BALANCE_60' }
   | { type: 'REBALANCE_SCHOOL_BY_PREFERENCE' }
   | { type: 'UPDATE_SETTINGS'; patch: Partial<AdvisorSettings> }
@@ -171,31 +168,26 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
       };
 
     case 'TOGGLE_CORE': {
-      if (isFixedCoreCourseCode(action.coreId)) {
-        return warningState(state, '该课程为已完成核心课，不可增删');
-      }
-      if (state.plan.selectedCoreIds.includes(action.coreId)) {
-        return applyPriorityPlanChange(state, {
+      const canMarkAsCore =
+        isFixedMajorSchoolCourseCode(action.coreId) ||
+        state.plan.schoolCourseCodes.includes(action.coreId);
+      if (!canMarkAsCore) return state;
+
+      const exists = state.plan.selectedCoreIds.includes(action.coreId);
+      const nextCoreIds = exists
+        ? state.plan.selectedCoreIds.filter((id) => id !== action.coreId)
+        : sanitizeUserCoreCodes(
+            [...state.plan.selectedCoreIds, action.coreId],
+            state.plan.schoolCourseCodes,
+          );
+      return {
+        ...state,
+        plan: {
           ...state.plan,
           activePresetId: null,
-          selectedCoreIds: state.plan.selectedCoreIds.filter((id) => id !== action.coreId),
-        });
-      }
-      if (state.plan.schoolCourseCodes.includes(action.coreId)) {
-        return warningState(state, '该课程已在校内课中选中，请先从校内课移出');
-      }
-      const core = AdvisorRepository.getImCoreCourses().find((c) => c.id === action.coreId);
-      if (!core) return state;
-      const curCr = computeCoreCredits(state.plan.selectedCoreIds);
-      if (Number((curCr + core.credits).toFixed(2)) > CORE_CREDIT_CAP) {
-        return warningState(state, `核心课上限 ${CORE_CREDIT_CAP} cr`);
-      }
-      const nextSelectedCoreIds = normalizeSelectedCoreIds([...state.plan.selectedCoreIds, action.coreId]);
-      return applyPriorityPlanChange(state, {
-        ...state.plan,
-        activePresetId: null,
-        selectedCoreIds: nextSelectedCoreIds,
-      });
+          selectedCoreIds: nextCoreIds,
+        },
+      };
     }
 
     case 'ADD_PROJECT': {
@@ -265,8 +257,8 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
       });
 
     case 'TOGGLE_SCHOOL_COURSE': {
-      if (isFixedCoreCourseCode(action.code)) {
-        return warningState(state, '该课程为已完成核心课，不可增删');
+      if (isFixedMajorSchoolCourseCode(action.code)) {
+        return warningState(state, '该课程为已完成固定课，不可增删');
       }
       if (state.plan.schoolCourseCodes.includes(action.code)) {
         return {
@@ -274,6 +266,7 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
           plan: {
             ...state.plan,
             activePresetId: null,
+            selectedCoreIds: state.plan.selectedCoreIds.filter((c) => c !== action.code),
             schoolCourseCodes: state.plan.schoolCourseCodes.filter((c) => c !== action.code),
             schoolCourseSemesters: filterRecordByKey(
               state.plan.schoolCourseSemesters,
@@ -286,25 +279,27 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
           },
         };
       }
-      if (getSelectedCoreCodes(state.plan.selectedCoreIds).has(action.code)) {
-        return warningState(state, '该课程已在核心课中选中，请先在核心课取消');
-      }
       if (getConflictingSchoolCode(action.code, state.plan.schoolCourseCodes)) {
         return warningState(state, '已选同名互斥课程，请先移出另一版本');
       }
 
+      const nextSchoolCodes = [...state.plan.schoolCourseCodes, action.code];
       const nextSemesters = action.semester
         ? { ...(state.plan.schoolCourseSemesters ?? {}), [action.code]: action.semester }
         : state.plan.schoolCourseSemesters;
       const nextCustom = action.course
         ? { ...(state.plan.customSchoolCourses ?? {}), [action.code]: action.course }
         : state.plan.customSchoolCourses;
+      const nextCoreIds = action.asCore
+        ? sanitizeUserCoreCodes([...state.plan.selectedCoreIds, action.code], nextSchoolCodes)
+        : state.plan.selectedCoreIds;
       return {
         ...state,
         plan: {
           ...state.plan,
           activePresetId: null,
-          schoolCourseCodes: [...state.plan.schoolCourseCodes, action.code],
+          selectedCoreIds: nextCoreIds,
+          schoolCourseCodes: nextSchoolCodes,
           schoolCourseSemesters: nextSemesters,
           customSchoolCourses: nextCustom,
         },

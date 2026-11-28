@@ -3,10 +3,8 @@ import { AdvisorRepository } from '../advisorRepository';
 import {
   autoBalanceSchoolPlan,
   buildDefaultPresetPlan,
-  CORE_CREDIT_CAP,
   evaluateAdvisorPlan,
-  FIXED_CORE_CREDITS,
-  getSelectedCoreCodes,
+  FIXED_MAJOR_SCHOOL_CREDITS,
   IM_OVERLAP_RANKING_MIN_CREDITS,
   rebalanceSchoolCoursesForPlan,
 } from '../smartSolver';
@@ -32,17 +30,21 @@ describe('smartSolver', () => {
     expect(evaluated.isExact60).toBe(true);
     expect(evaluated.totalMajorCredits).toBe(60);
     expect(evaluated.bucketCounts.foreign_new).toBe(prefs.goals.foreignSelection.targetCount);
-    expect(evaluated.bucketCredits.core).toBeGreaterThanOrEqual(FIXED_CORE_CREDITS);
-    expect(evaluated.bucketCredits.core).toBeLessThanOrEqual(CORE_CREDIT_CAP);
+    expect(evaluated.gates.map((g) => g.id)).toEqual([
+      'exact-60',
+      'practice-25',
+      'mech-overlap',
+      'english-foreign',
+    ]);
     expect(evaluated.practiceCredits).toBeGreaterThanOrEqual(37.5);
     expect(evaluated.strictImOverlapCredits).toBeGreaterThanOrEqual(IM_OVERLAP_RANKING_MIN_CREDITS);
 
-    // 理论力学C (3cr) is fixed inside core bucket, occupying 3cr of the 10cr cap and leaving 57cr for balancing
+    // 理论力学C (3cr) defaults to school_focus unless marked as core by user, leaving 57cr for balancing
     const fixedMechanics = evaluated.courses.find((c) => c.code === '1000326411010');
     expect(fixedMechanics).toMatchObject({
-      bucket: 'core',
+      bucket: 'school_focus',
       name: '理论力学C',
-      credits: FIXED_CORE_CREDITS,
+      credits: FIXED_MAJOR_SCHOOL_CREDITS,
       sem: '1-1~2-1',
       practiceCredits: 0,
       countsAsImOverlap: true,
@@ -186,12 +188,13 @@ describe('smartSolver', () => {
     const overloaded: AdvisorPlanState = {
       ...basePlan,
       thesisCredits: 13,
-      selectedCoreIds: ['1000305411250', '1000326411000'], // 3cr fixed + 4cr + 3cr = 10 cr
+      selectedCoreIds: [],
       projects: [
         { id: 'p1', title: '1', credits: 6 },
         { id: 'p2', title: '2', credits: 6 },
         { id: 'p3', title: '3', credits: 6 },
-      ],
+        { id: 'p4', title: '4', credits: 6 },
+      ], // 24 + 24 + 13 + 3 fixed = 64 > 60
       foreignCourses: [
         { id: 'f1', name: 'A', university: 'MIT', credits: 3 },
         { id: 'f2', name: 'B', university: 'CMU', credits: 3 },
@@ -241,29 +244,21 @@ describe('smartSolver', () => {
     expect(evaluated.courses.find((c) => c.id === updated.foreignCourses[0].id)?.sem).toBe('3-3');
   });
 
-  it('enforces core/school bidirectional mutual exclusion while allowing unselected core courses in school_focus', () => {
+  it('allows user-designated core crowns > 10cr without caps and keeps vehicle perception mutual exclusion', () => {
     const base = AdvisorRepository.getUserPreferences();
     const defaultPlan = buildDefaultPresetPlan(base);
-    const selectedCoreCodes = getSelectedCoreCodes(defaultPlan.selectedCoreIds);
+    expect(evaluateAdvisorPlan(defaultPlan).isExact60).toBe(true);
 
-    // Same course never appears in both core and schoolCourseCodes
-    expect(defaultPlan.schoolCourseCodes.some((code) => selectedCoreCodes.has(code))).toBe(false);
-    const evaluated = evaluateAdvisorPlan(defaultPlan);
-    expect(evaluated.isExact60).toBe(true);
-
-    // An unselected core course can be placed into school_focus directly
-    const unselectedCore = AdvisorRepository.getImCoreCourses().find(
-      (core) => !selectedCoreCodes.has(core.code) && !defaultPlan.schoolCourseCodes.includes(core.code),
-    )!;
-    const withCoreAsSchool = evaluateAdvisorPlan({
+    // Mark fixed 理论力学C (3cr) + first few selected school courses (>10cr total) as core without error
+    const bigSchoolCourses = ['1000305411250', '1000305450320', '1000305450340']; // 4 + 4 + 4 = 12cr
+    const crownPlan: AdvisorPlanState = {
       ...defaultPlan,
-      schoolCourseCodes: [...defaultPlan.schoolCourseCodes, unselectedCore.code],
-    });
-    expect(withCoreAsSchool.courses).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({ bucket: 'school_focus', code: unselectedCore.code }),
-      ]),
-    );
+      selectedCoreIds: ['1000326411010', ...bigSchoolCourses],
+      schoolCourseCodes: Array.from(new Set([...defaultPlan.schoolCourseCodes, ...bigSchoolCourses])),
+    };
+    const evaluatedCrown = evaluateAdvisorPlan(crownPlan);
+    expect(evaluatedCrown.bucketCredits.core).toBe(15);
+    expect(evaluatedCrown.gates.some((g) => g.id === 'core-cap' || g.id === 'personal-cap')).toBe(false);
 
     // Even if both 1000305410960 and 2040330079 are strongly boosted, solver never selects both
     const boosted = clonePrefs(base);

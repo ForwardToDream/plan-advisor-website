@@ -6,7 +6,6 @@ export interface CompactPreferences {
     targetMajorCredits: number;
     thesisCredits: 10 | 13;
     projects: { title: string; credits: number }[];
-    coreSelection: Partial<UserPreferences['goals']['coreSelection']>;
     foreignSelection: Partial<UserPreferences['goals']['foreignSelection']>;
     seniorYearAvoidance: Partial<UserPreferences['goals']['seniorYearAvoidance']>;
     summerFill: {
@@ -17,7 +16,6 @@ export interface CompactPreferences {
     policyGoals: Partial<UserPreferences['goals']['policyGoals']>;
   }>;
   nonGeneralDefaultWeight?: number;
-  coreCourseWeights?: Record<string, number | Partial<PreferenceCourseWeight>>;
   foreignCourseWeights?: Record<string, number | Partial<PreferenceCourseWeight>>;
   futureImCourseWeights?: Record<string, number | Partial<PreferenceCourseWeight>>;
 }
@@ -80,9 +78,6 @@ export function compactPreferencesForSync(prefs: UserPreferences): CompactPrefer
     goalsDiff.projects = prefs.goals.projects;
   }
 
-  const coreDiff = diffScalarFields(prefs.goals.coreSelection, defaults.goals.coreSelection);
-  if (coreDiff) goalsDiff.coreSelection = coreDiff;
-
   const foreignDiff = diffScalarFields(prefs.goals.foreignSelection, defaults.goals.foreignSelection);
   if (foreignDiff) goalsDiff.foreignSelection = foreignDiff;
 
@@ -112,9 +107,6 @@ export function compactPreferencesForSync(prefs: UserPreferences): CompactPrefer
   if (prefs.nonGeneralDefaultWeight !== defaults.nonGeneralDefaultWeight) {
     out.nonGeneralDefaultWeight = prefs.nonGeneralDefaultWeight;
   }
-
-  const coreWeights = compactWeightMap(prefs.coreCourseWeights, defaults.coreCourseWeights);
-  if (coreWeights) out.coreCourseWeights = coreWeights;
 
   const foreignWeights = compactWeightMap(prefs.foreignCourseWeights, defaults.foreignCourseWeights);
   if (foreignWeights) out.foreignCourseWeights = foreignWeights;
@@ -183,10 +175,6 @@ export function mergePreferencesWithDefaults(
         Array.isArray(saved.goals?.projects) && saved.goals.projects.length > 0
           ? saved.goals.projects
           : defaults.goals.projects,
-      coreSelection: {
-        ...defaults.goals.coreSelection,
-        ...(saved.goals?.coreSelection ?? {}),
-      },
       foreignSelection: {
         ...defaults.goals.foreignSelection,
         ...(saved.goals?.foreignSelection ?? {}),
@@ -219,7 +207,6 @@ export function mergePreferencesWithDefaults(
       typeof saved.nonGeneralDefaultWeight === 'number'
         ? saved.nonGeneralDefaultWeight
         : defaults.nonGeneralDefaultWeight,
-    coreCourseWeights: mergeWeightDict(defaults.coreCourseWeights, saved.coreCourseWeights),
     foreignCourseWeights: mergeForeignWeightDict(defaults.foreignCourseWeights, saved.foreignCourseWeights),
     futureImCourseWeights: mergeWeightDict(defaults.futureImCourseWeights, saved.futureImCourseWeights),
   };

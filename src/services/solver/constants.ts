@@ -1,8 +1,6 @@
-import { CuratedSchoolCourse, ImCoreCourse, SemesterCode } from '../../types/advisor';
+import { CuratedSchoolCourse, SemesterCode } from '../../types/advisor';
 import { AdvisorRepository } from '../advisorRepository';
 
-export const CORE_CREDIT_CAP = 10.0;
-export const PERSONALIZED_CREDIT_CAP = 50.0;
 export const PRACTICE_MIN_CREDITS = 37.5; // 150 * 25%
 export const IM_OVERLAP_RANKING_MIN_CREDITS = 90.0;
 export const CREDIT_DISPLAY_MIN = 59.99;
@@ -13,7 +11,7 @@ export function isCreditDisplayPass(totalMajorCredits: number): boolean {
   return totalMajorCredits >= CREDIT_DISPLAY_MIN && totalMajorCredits <= CREDIT_DISPLAY_MAX;
 }
 
-export interface FixedCoreCourse {
+export interface FixedMajorSchoolCourse {
   code: string;
   name: string;
   credits: number;
@@ -26,8 +24,8 @@ export interface FixedCoreCourse {
   colleges: string[];
 }
 
-/** Fixed completed core courses counted inside the 10-credit core cap and 60-credit major module. */
-export const FIXED_CORE_COURSES: readonly FixedCoreCourse[] = [
+/** Fixed completed school courses counted inside the 60-credit major module (cannot be added or removed). */
+export const FIXED_MAJOR_SCHOOL_COURSES: readonly FixedMajorSchoolCourse[] = [
   {
     code: '1000326411010',
     name: '理论力学C',
@@ -42,29 +40,46 @@ export const FIXED_CORE_COURSES: readonly FixedCoreCourse[] = [
   },
 ];
 
-export const FIXED_CORE_CREDITS = Number(
-  FIXED_CORE_COURSES.reduce((sum, c) => sum + c.credits, 0).toFixed(2),
+export const FIXED_MAJOR_SCHOOL_CREDITS = Number(
+  FIXED_MAJOR_SCHOOL_COURSES.reduce((sum, c) => sum + c.credits, 0).toFixed(2),
 );
-export const FIXED_CORE_PRACTICE_CREDITS = Number(
-  FIXED_CORE_COURSES.reduce((sum, c) => sum + c.practiceCredits, 0).toFixed(2),
+export const FIXED_MAJOR_SCHOOL_PRACTICE_CREDITS = Number(
+  FIXED_MAJOR_SCHOOL_COURSES.reduce((sum, c) => sum + c.practiceCredits, 0).toFixed(2),
 );
-export const FIXED_CORE_OVERLAP_CREDITS = Number(
-  FIXED_CORE_COURSES.reduce((sum, c) => sum + (c.countsAsImOverlap ? c.credits : 0), 0).toFixed(2),
+export const FIXED_MAJOR_SCHOOL_OVERLAP_CREDITS = Number(
+  FIXED_MAJOR_SCHOOL_COURSES.reduce((sum, c) => sum + (c.countsAsImOverlap ? c.credits : 0), 0).toFixed(2),
 );
 
-const FIXED_CORE_CODES = new Set(FIXED_CORE_COURSES.map((c) => c.code));
-const FIXED_CORE_BY_CODE = new Map(FIXED_CORE_COURSES.map((c) => [c.code, c]));
+const FIXED_MAJOR_SCHOOL_CODES = new Set(FIXED_MAJOR_SCHOOL_COURSES.map((c) => c.code));
+const FIXED_MAJOR_SCHOOL_BY_CODE = new Map(FIXED_MAJOR_SCHOOL_COURSES.map((c) => [c.code, c]));
 
-export function getFixedCoreCodes(): Set<string> {
-  return FIXED_CORE_CODES;
+export function getFixedMajorSchoolCodes(): Set<string> {
+  return FIXED_MAJOR_SCHOOL_CODES;
 }
 
-export function isFixedCoreCourseCode(code: string): boolean {
-  return FIXED_CORE_CODES.has(code);
+export function isFixedMajorSchoolCourseCode(code: string): boolean {
+  return FIXED_MAJOR_SCHOOL_CODES.has(code);
 }
 
-export function getFixedCoreCourse(code: string): FixedCoreCourse | undefined {
-  return FIXED_CORE_BY_CODE.get(code);
+export function getFixedMajorSchoolCourse(code: string): FixedMajorSchoolCourse | undefined {
+  return FIXED_MAJOR_SCHOOL_BY_CODE.get(code);
+}
+
+/** Keep deduplicated user-designated core codes limited to active or fixed school courses. */
+export function sanitizeUserCoreCodes(
+  coreCodes: Iterable<string>,
+  schoolCourseCodes: Iterable<string>,
+): string[] {
+  const allowed = new Set<string>(FIXED_MAJOR_SCHOOL_CODES);
+  for (const code of schoolCourseCodes) allowed.add(code);
+  const result: string[] = [];
+  const seen = new Set<string>();
+  for (const code of coreCodes) {
+    if (!allowed.has(code) || seen.has(code)) continue;
+    seen.add(code);
+    result.push(code);
+  }
+  return result;
 }
 
 /** Non-core school course groups that represent the same underlying course and cannot both be selected. */
@@ -74,43 +89,6 @@ export const SCHOOL_MUTUAL_EXCLUSION_GROUPS: readonly (readonly string[])[] = [
 
 export function defaultProjectTitle(projectNumber: number): string {
   return `专项课题${projectNumber}`;
-}
-
-/** Keep valid core IDs in canonical imCoreCourses.json order without duplicates. */
-export function normalizeSelectedCoreIds(selectedCoreIds: Iterable<string>): string[] {
-  const selectedSet = new Set(selectedCoreIds);
-  return AdvisorRepository.getImCoreCourses()
-    .filter((c) => selectedSet.has(c.id))
-    .map((c) => c.id);
-}
-
-/** Resolve selected selectable IM core IDs into course definitions. */
-export function resolveSelectedCoreCourses(selectedCoreIds: Iterable<string>): ImCoreCourse[] {
-  const selectedSet = new Set(selectedCoreIds);
-  return AdvisorRepository.getImCoreCourses().filter((c) => selectedSet.has(c.id));
-}
-
-let cachedCoreManagedCodes: Set<string> | null = null;
-
-/** Return all 16 core-managed course codes (1 fixed + 15 selectable). */
-export function getAllCoreManagedCodes(): Set<string> {
-  if (!cachedCoreManagedCodes) {
-    const codes = new Set<string>(FIXED_CORE_CODES);
-    for (const core of AdvisorRepository.getImCoreCourses()) {
-      codes.add(core.code);
-    }
-    cachedCoreManagedCodes = codes;
-  }
-  return cachedCoreManagedCodes;
-}
-
-export function isCoreManagedCourseCode(code: string): boolean {
-  return getAllCoreManagedCodes().has(code);
-}
-
-/** Return fixed core codes plus currently selected core course codes (mutually exclusive with school courses). */
-export function getSelectedCoreCodes(selectedCoreIds: Iterable<string>): Set<string> {
-  return new Set([...FIXED_CORE_CODES, ...normalizeSelectedCoreIds(selectedCoreIds)]);
 }
 
 /** Return school codes that conflict with already selected mutually exclusive school courses. */
@@ -156,15 +134,6 @@ export function stripExcludedSchoolDuplicates(codes: Iterable<string>): string[]
     result.push(code);
   }
   return result;
-}
-
-/** Compute total core credits including fixed completed core courses against CORE_CREDIT_CAP. */
-export function computeCoreCredits(selectedCoreIds: Iterable<string>): number {
-  let sum = FIXED_CORE_CREDITS;
-  for (const core of resolveSelectedCoreCourses(selectedCoreIds)) {
-    sum += core.credits;
-  }
-  return Number(sum.toFixed(2));
 }
 
 export function getFixedNonMajorLoad(includeFixed: boolean): Record<SemesterCode, number> {

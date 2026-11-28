@@ -25,18 +25,14 @@ import {
   getForeignCourseWeight,
   getSchoolCourseWeight,
 } from '../../../services/advisorRepository';
-import {
-  defaultProjectTitle,
-  isCoreManagedCourseCode,
-} from '../../../services/smartSolver';
-import { SEMESTER_LABELS } from '../../../types/advisor';
+import { defaultProjectTitle } from '../../../services/smartSolver';
 import type { UserPreferences } from '../../../types/advisor';
 import { getFutureImTagStyles } from '../../../theme/advisorTheme';
 import { CARD_CONTENT_SX } from '../../../theme/layout';
 import { CommitSlider } from '../../../components/CommitSlider';
 import { WeightSliderRow } from './WeightSliderRow';
 
-type PrefTab = 'goals' | 'school' | 'foreign' | 'core';
+type PrefTab = 'goals' | 'school' | 'foreign';
 type SchoolFilter = 'all' | 'required' | 'elective';
 
 interface GoalSliderSpec {
@@ -218,13 +214,11 @@ export const PreferenceEditorCard: React.FC = () => {
     dispatch({ type: 'UPDATE_PREFERENCES', preferences: updater(prefs) });
   };
 
-  const imCores = AdvisorRepository.getImCoreCourses();
   const foreignPool = AdvisorRepository.getForeignTrackPool();
 
   const schoolEntries = useMemo(
     () =>
       Object.entries(prefs.futureImCourseWeights)
-        .filter(([code]) => !isCoreManagedCourseCode(code))
         .filter(([code, entry]) => schoolFilter === 'all' || (AdvisorRepository.getFutureImCurriculumTag(code) ?? entry.type) === schoolFilter)
         .filter(([code, entry]) => {
           const q = schoolQuery.trim().toLowerCase();
@@ -290,7 +284,6 @@ export const PreferenceEditorCard: React.FC = () => {
           <Tab value="goals" label="目标" />
           <Tab value="school" label="校内通用" />
           <Tab value="foreign" label="国外课" />
-          <Tab value="core" label="核心课" />
         </Tabs>
 
         {prefTab === 'goals' && (
@@ -408,35 +401,6 @@ export const PreferenceEditorCard: React.FC = () => {
               ))}
             </Box>
           </Stack>
-        )}
-
-        {prefTab === 'core' && (
-          <Box>
-            {imCores.map((core) => {
-              const weight = prefs.coreCourseWeights[core.id]?.weight ?? 0;
-              const semText = (core.sems ?? [core.sem]).map((s) => SEMESTER_LABELS[s]).join('/');
-              return (
-                <WeightSliderRow
-                  key={core.id}
-                  title={core.name}
-                  subtitle={`${core.code} · ${core.credits}cr · ${semText}${core.isGradBridging ? ' · 本研衔接' : ''}`}
-                  value={weight}
-                  onCommit={(next) =>
-                    updatePrefs((prev) => ({
-                      ...prev,
-                      coreCourseWeights: {
-                        ...prev.coreCourseWeights,
-                        [core.id]: {
-                          ...(prev.coreCourseWeights[core.id] ?? { name: core.name }),
-                          weight: next,
-                        },
-                      },
-                    }))
-                  }
-                />
-              );
-            })}
-          </Box>
         )}
       </CardContent>
     </Card>

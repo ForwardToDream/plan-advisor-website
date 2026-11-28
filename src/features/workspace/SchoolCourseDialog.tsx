@@ -29,15 +29,17 @@ import {
 } from '../../services/courseCatalog';
 import type { CourseCatalogRecord, CourseSource } from '../../services/courseCatalog';
 import {
-  getFixedCoreCourse,
+  getFixedMajorSchoolCourse,
   getSchoolConflictCodes,
-  getSelectedCoreCodes,
-  isFixedCoreCourseCode,
+  isFixedMajorSchoolCourseCode,
+  sanitizeUserCoreCodes,
 } from '../../services/smartSolver';
+import { CrownIcon } from '../../components/CrownIcon';
 import { InfoTooltip } from '../../components/InfoTooltip';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { SEMESTER_LABELS } from '../../types/advisor';
-import type { SemesterCode } from '../../types/advisor';
+import type { ForeignEntry, SemesterCode } from '../../types/advisor';
+import { ForeignCourseDetails } from './foreignDialog/ForeignCourseDetailView';
 import { SchoolCourseDetailContent } from './schoolDialog/SchoolCourseDetailView';
 import { SchoolCourseListView } from './schoolDialog/SchoolCourseListView';
 import {
@@ -49,14 +51,18 @@ import {
 } from './schoolDialog/schoolCatalogHelpers';
 import type { SchoolDialogView } from './schoolDialog/schoolCatalogHelpers';
 
-/** Modal browser and detail viewer for school courses, core courses, and unlinked records. */
+/** Unified modal browser and detail viewer for school courses (with core crown actions) and foreign courses. */
 export function SchoolCourseDialog({
   initialCode,
   initialSemester,
+  initialForeignId,
+  initialCustomForeign,
   onClose,
 }: {
   initialCode?: string;
   initialSemester?: SemesterCode;
+  initialForeignId?: string;
+  initialCustomForeign?: ForeignEntry;
   onClose: () => void;
 }) {
   const { state, dispatch } = useAdvisor();
@@ -67,7 +73,9 @@ export function SchoolCourseDialog({
   const [semester, setSemester] = useState<SemesterCode | ''>(initialSemester ?? '');
   const [page, setPage] = useState(0);
   const [detailCode, setDetailCode] = useState(initialCode);
-  const openedDirectlyToDetail = Boolean(initialCode);
+  const [foreignDetailId, setForeignDetailId] = useState<string | undefined>(initialForeignId);
+  const [foreignCustomEntry, setForeignCustomEntry] = useState<ForeignEntry | undefined>(initialCustomForeign);
+  const openedDirectlyToDetail = Boolean(initialCode || initialForeignId || initialCustomForeign);
   const [course, setCourse] = useState<CourseCatalogRecord | undefined>(() =>
     initialCode ? getCachedCatalogCourse(initialCode) : undefined,
   );
@@ -82,7 +90,7 @@ export function SchoolCourseDialog({
 
   useEffect(() => {
     setListError(false);
-    if (view === 'plan') return;
+    if (view === 'plan' || view === 'foreign') return;
     let active = true;
     if (view === 'catalog') {
       const cached = getCachedCourseCatalogIndex();
@@ -126,17 +134,26 @@ export function SchoolCourseDialog({
     () => new Map((catalog?.courses ?? []).map((item) => [item.code, item])),
     [catalog],
   );
-  const selectedCoreCodes = useMemo(
-    () => getSelectedCoreCodes(state.plan.selectedCoreIds),
-    [state.plan.selectedCoreIds],
-  );
   const selected = useMemo(
     () => new Set(state.plan.schoolCourseCodes),
     [state.plan.schoolCourseCodes],
   );
+  const userCoreSet = useMemo(
+    () => new Set(sanitizeUserCoreCodes(state.plan.selectedCoreIds, state.plan.schoolCourseCodes)),
+    [state.plan.selectedCoreIds, state.plan.schoolCourseCodes],
+  );
   const schoolConflicts = useMemo(
     () => getSchoolConflictCodes(state.plan.schoolCourseCodes),
     [state.plan.schoolCourseCodes],
+  );
+  const selectedForeignByCatalogId = useMemo(
+    () =>
+      new Map(
+        state.plan.foreignCourses
+          .filter((f) => f.catalogId)
+          .map((f) => [f.catalogId!, f]),
+      ),
+    [state.plan.foreignCourses],
   );
 
   const normalizedQuery = deferredQuery.trim().toLowerCase();
@@ -145,7 +162,7 @@ export function SchoolCourseDialog({
     [state.preferences],
   );
   const isBrowsableCode = (code: string) =>
-    !(selected.has(code) || selectedCoreCodes.has(code));
+    !(selected.has(code) || isFixedMajorSchoolCourseCode(code));
 
   const planResults = useMemo(() => {
     if (view !== 'plan') return [];
@@ -167,7 +184,7 @@ export function SchoolCourseDialog({
         ].filter(Boolean).join(' · '),
       }))
       .sort(compareCourses);
-  }, [compareCourses, normalizedQuery, planPool, selected, selectedCoreCodes, semester, view]);
+  }, [compareCourses, normalizedQuery, planPool, selected, semester, view]);
 
   const catalogResults = useMemo(() => {
     if (view !== 'catalog' || !catalog) return [];
@@ -192,7 +209,7 @@ export function SchoolCourseDialog({
         ].filter(Boolean).join(' · '),
       }))
       .sort(compareCourses);
-  }, [catalog, compareCourses, normalizedQuery, selected, selectedCoreCodes, semester, view]);
+  }, [catalog, compareCourses, normalizedQuery, selected, semester, view]);
 
   const unlinkedResults = useMemo(() => {
     if (view !== 'unlinked' || !unlinked) return [];
@@ -209,7 +226,16 @@ export function SchoolCourseDialog({
     );
   }, [normalizedQuery, unlinked, view]);
 
-  const handleSelectCourse = async (code: string) => {
+  const activeForeignCatalog = foreignDetailId
+    ? AdvisorRepository.getForeignCourseById(foreignDetailId)
+    : undefined;
+  const activeForeignCustom = !activeForeignCatalog && foreignCustomEntry
+    ? state.plan.foreignCourses.find((f) => f.id === foreignCustomEntry.id)
+    : undefined;
+  const inForeignDetail = Boolean(activeForeignCatalog || activeForeignCustom);
+  const inDetail = Boolean(detailCode || inForeignDetail);
+
+  const handleSelectCourse = async (code: string, asCore = false) => {
     if (selected.has(code)) {
       dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code });
       return;
@@ -217,7 +243,7 @@ export function SchoolCourseDialog({
     const poolItem = planPoolByCode.get(code);
     if (poolItem) {
       const targetSem = semester || poolItem.sem;
-      dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code, semester: targetSem });
+      dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code, semester: targetSem, asCore });
       return;
     }
     setAddingCode(code);
@@ -229,7 +255,7 @@ export function SchoolCourseDialog({
       }
       const targetSem = resolveCatalogTargetSemester(record.semesters, semester, initialSemester);
       const customCourse = buildCustomSchoolCourse(record, targetSem);
-      dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code, semester: targetSem, course: customCourse });
+      dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code, semester: targetSem, course: customCourse, asCore });
     } catch {
       dispatch({ type: 'SHOW_TOAST', message: '加载课程详情失败，请重试', severity: 'warning' });
     } finally {
@@ -237,20 +263,15 @@ export function SchoolCourseDialog({
     }
   };
 
-  const renderSelectionAction = (code: string) => {
+  const renderAddButtons = (code: string) => {
     const knownCredits = planPoolByCode.get(code)?.credits
       ?? (course?.code === code ? course.credits : catalogByCode.get(code)?.credits);
     const missingCredits = !selected.has(code)
       && !planPoolByCode.has(code)
       && (knownCredits === null || knownCredits === undefined || knownCredits <= 0);
     const addLabel = semester ? `加入${SEMESTER_LABELS[semester]}` : '加入';
+    const crownLabel = semester ? `加入${SEMESTER_LABELS[semester]}并设为核心课` : '加入并设为核心课';
 
-    if (isFixedCoreCourseCode(code)) {
-      return <Chip size="small" label="已完成" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />;
-    }
-    if (selectedCoreCodes.has(code)) {
-      return <Chip size="small" label="已选核心课" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />;
-    }
     if (!selected.has(code) && schoolConflicts.has(code)) {
       return (
         <InfoTooltip title="已选同名互斥课程">
@@ -273,62 +294,173 @@ export function SchoolCourseDialog({
         </InfoTooltip>
       );
     }
-    if (selected.has(code)) {
+
+    return (
+      <>
+        <Tooltip title={crownLabel}>
+          <span>
+            <IconButton
+              size="small"
+              aria-label={crownLabel}
+              disabled={addingCode === code}
+              onClick={() => { void handleSelectCourse(code, true); }}
+              sx={{
+                border: 1,
+                borderColor: '#d97706',
+                bgcolor: 'rgba(217, 119, 6, 0.10)',
+                borderRadius: 2,
+                '&:hover': { bgcolor: 'rgba(217, 119, 6, 0.20)' },
+                '&.Mui-disabled': { bgcolor: 'action.disabledBackground', borderColor: 'divider' },
+              }}
+            >
+              <CrownIcon filled size={16} />
+            </IconButton>
+          </span>
+        </Tooltip>
+        <Tooltip title={addLabel}>
+          <span>
+            <IconButton
+              size="small"
+              aria-label={addLabel}
+              disabled={addingCode === code}
+              onClick={() => { void handleSelectCourse(code, false); }}
+              sx={{
+                bgcolor: 'primary.main',
+                color: 'primary.contrastText',
+                borderRadius: 2,
+                '&:hover': { bgcolor: 'primary.dark' },
+                '&.Mui-disabled': { bgcolor: 'action.disabledBackground' },
+              }}
+            >
+              {addingCode === code ? (
+                <CircularProgress size={16} color="inherit" />
+              ) : (
+                <AddRoundedIcon fontSize="small" />
+              )}
+            </IconButton>
+          </span>
+        </Tooltip>
+      </>
+    );
+  };
+
+  const renderDetailHeaderAction = () => {
+    if (inForeignDetail) {
+      const selectedForeignEntry = activeForeignCatalog
+        ? selectedForeignByCatalogId.get(activeForeignCatalog.id)
+        : undefined;
+      const removableId = selectedForeignEntry?.id ?? activeForeignCustom?.id;
+
+      if (removableId) {
+        return (
+          <Tooltip title="移出">
+            <IconButton
+              size="small"
+              color="error"
+              aria-label="移出国外课"
+              onClick={() => {
+                dispatch({ type: 'REMOVE_FOREIGN', id: removableId });
+                if (!activeForeignCatalog) setForeignCustomEntry(undefined);
+              }}
+              sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
+            >
+              <RemoveRoundedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        );
+      }
+
+      if (!activeForeignCatalog) return null;
       return (
-        <Tooltip title="移出">
+        <Tooltip title={semester ? `加入${SEMESTER_LABELS[semester]}` : '加入'}>
           <IconButton
             size="small"
-            color="error"
-            aria-label="移出方案"
-            onClick={() => { void handleSelectCourse(code); }}
-            sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
+            aria-label={`加入 ${activeForeignCatalog.name}`}
+            onClick={() =>
+              dispatch({
+                type: 'ADD_FOREIGN',
+                entry: {
+                  catalogId: activeForeignCatalog.id,
+                  name: activeForeignCatalog.name,
+                  university: activeForeignCatalog.university,
+                  credits: activeForeignCatalog.credits,
+                  ...(semester ? { sem: semester } : {}),
+                },
+              })
+            }
+            sx={{
+              bgcolor: 'secondary.main',
+              color: 'secondary.contrastText',
+              borderRadius: 2,
+              '&:hover': { bgcolor: 'secondary.dark' },
+            }}
           >
-            <RemoveRoundedIcon fontSize="small" />
+            <AddRoundedIcon fontSize="small" />
           </IconButton>
         </Tooltip>
       );
     }
-    return (
-      <Tooltip title={addLabel}>
-        <span>
-          <IconButton
-            size="small"
-            aria-label={addLabel}
-            disabled={addingCode === code}
-            onClick={() => { void handleSelectCourse(code); }}
-            sx={{
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              borderRadius: 2,
-              '&:hover': { bgcolor: 'primary.dark' },
-              '&.Mui-disabled': { bgcolor: 'action.disabledBackground' },
-            }}
-          >
-            {addingCode === code ? (
-              <CircularProgress size={16} color="inherit" />
-            ) : (
-              <AddRoundedIcon fontSize="small" />
-            )}
-          </IconButton>
-        </span>
-      </Tooltip>
-    );
+
+    if (!detailCode) return null;
+    const isFixed = isFixedMajorSchoolCourseCode(detailCode);
+    if (isFixed || selected.has(detailCode)) {
+      const isCore = userCoreSet.has(detailCode);
+      const crownToggleLabel = isCore ? '取消核心课' : '指定为核心课';
+      return (
+        <Stack direction="row" alignItems="center" spacing={0.6}>
+          <Tooltip title={crownToggleLabel}>
+            <IconButton
+              size="small"
+              aria-label={crownToggleLabel}
+              aria-pressed={isCore}
+              onClick={() => dispatch({ type: 'TOGGLE_CORE', coreId: detailCode })}
+              sx={{
+                border: 1,
+                borderColor: isCore ? '#d97706' : 'divider',
+                bgcolor: isCore ? 'rgba(217, 119, 6, 0.12)' : 'transparent',
+                borderRadius: 2,
+              }}
+            >
+              <CrownIcon filled={isCore} size={17} />
+            </IconButton>
+          </Tooltip>
+          {isFixed && (
+            <Chip size="small" label="已完成" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />
+          )}
+        </Stack>
+      );
+    }
+
+    return renderAddButtons(detailCode);
   };
+
+  const detailRemoveAction = detailCode && selected.has(detailCode) && !isFixedMajorSchoolCourseCode(detailCode) ? (
+    <Tooltip title="移出方案">
+      <IconButton
+        size="small"
+        color="error"
+        aria-label="移出方案"
+        onClick={() => { void handleSelectCourse(detailCode); }}
+        sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
+      >
+        <RemoveRoundedIcon fontSize="small" />
+      </IconButton>
+    </Tooltip>
+  ) : undefined;
 
   const retryButton = <Button size="small" onClick={() => setRetry((current) => current + 1)}>重试</Button>;
   const catalogMatch = detailCode ? catalogByCode.get(detailCode) : undefined;
-  const activeFixedCore = detailCode ? getFixedCoreCourse(detailCode) : undefined;
-  const activeCoreCourse = detailCode
-    ? AdvisorRepository.getImCoreCourses().find((item) => item.code === detailCode)
-    : undefined;
+  const activeFixedCourse = detailCode ? getFixedMajorSchoolCourse(detailCode) : undefined;
   const localDetailCourse = detailCode
     ? (planPoolByCode.get(detailCode) ?? state.plan.customSchoolCourses?.[detailCode])
     : undefined;
-  const title = detailCode
+  const title = inForeignDetail
+    ? (activeForeignCatalog?.name ?? activeForeignCustom?.name ?? '国外课程')
+    : detailCode
     ? (course?.code === detailCode
         ? course.name
-        : activeFixedCore?.name ?? activeCoreCourse?.name ?? localDetailCourse?.name ?? catalogMatch?.name ?? '课程详情')
-    : '校内课程';
+        : activeFixedCourse?.name ?? localDetailCourse?.name ?? catalogMatch?.name ?? '课程详情')
+    : '选择课程';
 
   return (
     <Dialog open onClose={onClose} fullScreen={isCompact} fullWidth maxWidth="md" scroll="paper">
@@ -337,9 +469,17 @@ export function SchoolCourseDialog({
         sx={{ py: 1.35, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}
       >
         <Stack direction="row" alignItems="center" spacing={0.75} sx={{ minWidth: 0, flex: 1 }}>
-          {detailCode && !openedDirectlyToDetail && (
+          {inDetail && !openedDirectlyToDetail && (
             <Tooltip title="返回">
-              <IconButton size="small" aria-label="返回列表" onClick={() => setDetailCode(undefined)}>
+              <IconButton
+                size="small"
+                aria-label="返回列表"
+                onClick={() => {
+                  setDetailCode(undefined);
+                  setForeignDetailId(undefined);
+                  setForeignCustomEntry(undefined);
+                }}
+              >
                 <ArrowBackRoundedIcon fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -347,7 +487,7 @@ export function SchoolCourseDialog({
           <Typography variant="h6" noWrap title={title} sx={{ minWidth: 0 }}>
             {title}
           </Typography>
-          {detailCode && <Box sx={{ flexShrink: 0 }}>{renderSelectionAction(detailCode)}</Box>}
+          {inDetail && <Box sx={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: 0.6 }}>{renderDetailHeaderAction()}</Box>}
         </Stack>
         <Stack direction="row" alignItems="center" spacing={0.75} sx={{ flexShrink: 0 }}>
           <Tooltip title="关闭">
@@ -357,17 +497,35 @@ export function SchoolCourseDialog({
           </Tooltip>
         </Stack>
       </DialogTitle>
-      <DialogContent dividers>
-        {detailCode ? (
+      <DialogContent dividers sx={{ overflowX: 'hidden' }}>
+        {inForeignDetail ? (() => {
+          const selectedEntry = activeForeignCatalog
+            ? selectedForeignByCatalogId.get(activeForeignCatalog.id)
+            : undefined;
+          const activeEntry = selectedEntry ?? activeForeignCustom;
+          return (
+            <ForeignCourseDetails
+              course={activeForeignCatalog}
+              customEntry={activeForeignCustom}
+              planCredits={selectedEntry?.credits}
+              planSem={activeEntry ? (activeEntry.sem ?? activeForeignCatalog?.recommendedSem ?? '3-1') : undefined}
+              onChangeSem={
+                activeEntry
+                  ? (sem) => dispatch({ type: 'UPDATE_FOREIGN', id: activeEntry.id, patch: { sem } })
+                  : undefined
+              }
+            />
+          );
+        })() : detailCode ? (
           <SchoolCourseDetailContent
             detailCode={detailCode}
             course={course}
             detailError={detailError}
             retryButton={retryButton}
-            activeFixedCore={activeFixedCore}
-            activeCoreCourse={activeCoreCourse}
+            activeFixedCourse={activeFixedCourse}
             localDetailCourse={localDetailCourse}
             themeMode={state.themeMode}
+            removeAction={detailRemoveAction}
           />
         ) : (
           <SchoolCourseListView
@@ -386,7 +544,9 @@ export function SchoolCourseDialog({
             onSemesterChange={(nextSem) => { setSemester(nextSem); setPage(0); }}
             onPageChange={setPage}
             onSelectDetail={setDetailCode}
-            renderAction={renderSelectionAction}
+            onSelectForeignDetail={setForeignDetailId}
+            onClose={onClose}
+            renderAction={renderAddButtons}
           />
         )}
       </DialogContent>

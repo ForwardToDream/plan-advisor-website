@@ -7,7 +7,7 @@ import { STORAGE_KEY } from './localPersistence';
 import type { CuratedSchoolCourse } from '../types/advisor';
 
 describe('advisorReducer', () => {
-  it('supports PDF Future-IM core selection, bidirectional core/school mutual exclusion, and vehicle sensing mutual exclusion', () => {
+  it('supports adding school courses as core, freely toggling core crowns on school courses without cap, and vehicle sensing mutual exclusion', () => {
     const cleanBase = {
       ...loadInitialState(),
       plan: {
@@ -17,51 +17,42 @@ describe('advisorReducer', () => {
       },
     };
 
-    // 数字化设计及实践（未）(1000305450340) is a school course and counts toward IM overlap
-    const withDigitalDesign = advisorReducer(cleanBase, {
-      type: 'TOGGLE_SCHOOL_COURSE',
-      code: '1000305450340',
-      semester: '2-3',
-    });
-    expect(withDigitalDesign.plan.schoolCourseCodes).toContain('1000305450340');
-    expect(evaluateAdvisorPlan(withDigitalDesign.plan).courses).toEqual(expect.arrayContaining([
-      expect.objectContaining({
-        code: '1000305450340',
-        name: '数字化设计及实践（未）',
-        bucket: 'school_focus',
-        credits: 4,
-        sem: '2-3',
-        countsAsImOverlap: true,
-      }),
-    ]));
-
-    // Selecting core course 1000305420200 places it in core bucket and blocks adding it to school courses
-    const withRobotExpCore = advisorReducer(withDigitalDesign, {
-      type: 'TOGGLE_CORE',
-      coreId: '1000305420200',
-    });
-    expect(withRobotExpCore.plan.selectedCoreIds).toContain('1000305420200');
-    const blockedSchoolDup = advisorReducer(withRobotExpCore, {
+    // Add 1000305420200 directly as core (asCore: true)
+    const addedAsCore = advisorReducer(cleanBase, {
       type: 'TOGGLE_SCHOOL_COURSE',
       code: '1000305420200',
       semester: '3-1',
+      asCore: true,
     });
-    expect(blockedSchoolDup.plan.schoolCourseCodes).not.toContain('1000305420200');
-    expect(blockedSchoolDup.toast.severity).toBe('warning');
+    expect(addedAsCore.plan.schoolCourseCodes).toContain('1000305420200');
+    expect(addedAsCore.plan.selectedCoreIds).toContain('1000305420200');
+    expect(evaluateAdvisorPlan(addedAsCore.plan).courses).toEqual(expect.arrayContaining([
+      expect.objectContaining({ code: '1000305420200', bucket: 'core', sem: '3-1' }),
+    ]));
 
-    // Unselected core course 2050140073 CAN be selected as a school course, which then blocks selecting it as core
-    const withCoreAsSchool = advisorReducer(withRobotExpCore, {
+    // Removing the school course also removes its core crown
+    const removedSchool = advisorReducer(addedAsCore, {
       type: 'TOGGLE_SCHOOL_COURSE',
-      code: '2050140073',
-      semester: '3-1',
+      code: '1000305420200',
     });
-    expect(withCoreAsSchool.plan.schoolCourseCodes).toContain('2050140073');
-    const blockedCoreDup = advisorReducer(withCoreAsSchool, {
-      type: 'TOGGLE_CORE',
-      coreId: '2050140073',
-    });
-    expect(blockedCoreDup.plan.selectedCoreIds).not.toContain('2050140073');
-    expect(blockedCoreDup.toast.severity).toBe('warning');
+    expect(removedSchool.plan.schoolCourseCodes).not.toContain('1000305420200');
+    expect(removedSchool.plan.selectedCoreIds).not.toContain('1000305420200');
+
+    // Add > 10cr of school courses and mark them + fixed 理论力学C all as core without any 10cr cap error
+    let multi = removedSchool;
+    for (const [code, sem] of [['1000305411250', '3-1'], ['1000305450320', '3-1'], ['1000305450340', '2-3']] as const) {
+      multi = advisorReducer(multi, { type: 'TOGGLE_SCHOOL_COURSE', code, semester: sem });
+      multi = advisorReducer(multi, { type: 'TOGGLE_CORE', coreId: code });
+    }
+    multi = advisorReducer(multi, { type: 'TOGGLE_CORE', coreId: '1000326411010' });
+    expect(evaluateAdvisorPlan(multi.plan).bucketCredits.core).toBe(15);
+
+    // Toggling core on an unselected code or a foreign course is a no-op (foreign cannot be core)
+    const noopUnselected = advisorReducer(multi, { type: 'TOGGLE_CORE', coreId: '1000305411260' });
+    expect(noopUnselected.plan.selectedCoreIds).not.toContain('1000305411260');
+    const foreignId = cleanBase.plan.foreignCourses[0]?.catalogId ?? cleanBase.plan.foreignCourses[0]?.id ?? 'FC-MIT-64210';
+    const noopForeign = advisorReducer(multi, { type: 'TOGGLE_CORE', coreId: foreignId });
+    expect(noopForeign.plan.selectedCoreIds).not.toContain(foreignId);
 
     // 智能车辆环境感知技术 1000305410960 (undergrad) and 2040330079 (grad-bridging) are mutually exclusive
     const withUndergradPerception = advisorReducer(cleanBase, {
@@ -138,31 +129,13 @@ describe('advisorReducer', () => {
     expect(evaluateAdvisorPlan(manualBack13.plan).totalMajorCredits).toBe(63);
   });
 
-  it('enforces CORE_CREDIT_CAP (10 cr incl. fixed 理论力学C) and cleans colliding/duplicate codes on restore', () => {
-    let state = loadInitialState();
-
-    state = {
-      ...state,
-      plan: {
-        ...state.plan,
-        selectedCoreIds: [],
-        schoolCourseCodes: [],
-      },
-    };
-    expect(evaluateAdvisorPlan(state.plan).bucketCredits.core).toBe(3);
-
-    // 3cr fixed + 4cr (1000305411250) + 2cr (2050140073) = 9cr; adding 2cr (1000305411260) exceeds 10cr cap
-    state = advisorReducer(state, { type: 'TOGGLE_CORE', coreId: '1000305411250' });
-    state = advisorReducer(state, { type: 'TOGGLE_CORE', coreId: '2050140073' });
-    expect(evaluateAdvisorPlan(state.plan).bucketCredits.core).toBe(9);
-    const overCap = advisorReducer(state, { type: 'TOGGLE_CORE', coreId: '1000305411260' });
-    expect(overCap.plan.selectedCoreIds).not.toContain('1000305411260');
-    expect(overCap.toast.severity).toBe('warning');
+  it('sanitizes fixed/duplicate codes on restore and protects fixed completed 理论力学C from removal', () => {
+    const state = loadInitialState();
 
     const dirtyRestore = {
       ...state.plan,
-      selectedCoreIds: ['1000305411250'],
-      schoolCourseCodes: ['1000305411250', '2050140073', '1000326411010', '1000305410960', '2040330079'],
+      selectedCoreIds: ['1000305411250', '1000326411010', 'unknown_code'],
+      schoolCourseCodes: ['1000326411010', '1000305410960', '2040330079'],
     };
     const cleaned = advisorReducer(state, {
       type: 'HYDRATE_CLOUD',
@@ -173,14 +146,13 @@ describe('advisorReducer', () => {
         preferences: { goals: { policyGoals: { targetImOverlapCredits: 80 } } },
       },
     });
-    expect(cleaned.plan.selectedCoreIds).toEqual(['1000305411250']);
-    // Strips selected core 1000305411250, fixed core 1000326411010, and duplicate 2040330079; keeps unselected core 2050140073
-    expect(cleaned.plan.schoolCourseCodes).toEqual(['2050140073', '1000305410960']);
+    expect(cleaned.plan.schoolCourseCodes).toEqual(['1000305410960', '1000305411250']);
+    expect(cleaned.plan.selectedCoreIds).toEqual(['1000305411250', '1000326411010']);
     expect(cleaned.preferences.goals.policyGoals.targetImOverlapCredits).toBe(90);
 
-    // Fixed completed course 理论力学C (1000326411010) cannot be toggled/added/removed in either bucket
-    const blockedFixedCore = advisorReducer(cleaned, { type: 'TOGGLE_CORE', coreId: '1000326411010' });
-    expect(blockedFixedCore.toast.severity).toBe('warning');
+    // Fixed completed 理论力学C can toggle crown status, but cannot be removed from school courses
+    const toggledFixedCrown = advisorReducer(cleaned, { type: 'TOGGLE_CORE', coreId: '1000326411010' });
+    expect(toggledFixedCrown.plan.selectedCoreIds).not.toContain('1000326411010');
     const blockedFixedSchool = advisorReducer(cleaned, {
       type: 'TOGGLE_SCHOOL_COURSE',
       code: '1000326411010',
@@ -243,7 +215,7 @@ describe('advisorReducer', () => {
         settings: { autoBalanceSchoolOnPriorityChange: true },
         preferences: {
           goals: { foreignSelection: { targetCount: 3 } },
-          coreCourseWeights: { '1000305411250': 55 },
+          futureImCourseWeights: { '1000305411250': 55 },
         },
       },
     });
@@ -252,7 +224,7 @@ describe('advisorReducer', () => {
     expect(hydrated.plan.thesisCredits).toBe(13);
     expect(hydrated.settings.autoBalanceSchoolOnPriorityChange).toBe(true);
     expect(hydrated.preferences.goals.foreignSelection.targetCount).toBe(3);
-    expect(hydrated.preferences.coreCourseWeights['1000305411250'].weight).toBe(55);
+    expect(hydrated.preferences.futureImCourseWeights['1000305411250'].weight).toBe(55);
 
     const resetPrefs = advisorReducer(hydrated, { type: 'RESET_PREFERENCES' });
     expect(resetPrefs.preferences.goals.foreignSelection.targetCount).toBe(2);
@@ -296,6 +268,7 @@ describe('advisorReducer', () => {
       const partialRestored = restoreSavedPlan({ selectedCoreIds: ['1000305411250'] }, fallbackSpy);
       expect(fallbackSpy).toHaveBeenCalledTimes(1);
       expect(partialRestored.selectedCoreIds).toEqual(['1000305411250']);
+      expect(partialRestored.schoolCourseCodes).toContain('1000305411250');
     } finally {
       solverSpy.mockRestore();
     }

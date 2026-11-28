@@ -1,38 +1,27 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
-  Box,
   Card,
   CardContent,
   Chip,
   Dialog,
   DialogContent,
   DialogTitle,
-  Divider,
   IconButton,
   Skeleton,
   Stack,
   Tooltip,
   Typography,
 } from '@mui/material';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
 
 import { useAdvisor } from '../../store/AdvisorContext';
-import {
-  loadForeignCourseDialog,
-  loadSchoolCourseDialog,
-  preloadForeignCourseDialog,
-} from '../../services/prefetchManager';
+import { loadSchoolCourseDialog } from '../../services/prefetchManager';
 import { getFutureImTagStyles } from '../../theme/advisorTheme';
 import { CARD_CONTENT_SX, useCompactViewport } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
-import type { ForeignEntry, SemesterCode } from '../../types/advisor';
-import { ForeignCourseCardItem } from './focus/ForeignCourseCardItem';
+import type { ForeignEntry, SemesterCode, SolvedCourse } from '../../types/advisor';
 import { SchoolSemesterTable } from './focus/SchoolSemesterTable';
 
-const ForeignCourseDialog = lazy(() =>
-  loadForeignCourseDialog().then((m) => ({ default: m.ForeignCourseDialog })),
-);
 const SchoolCourseDialog = lazy(() =>
   loadSchoolCourseDialog().then((m) => ({ default: m.SchoolCourseDialog })),
 );
@@ -58,36 +47,62 @@ const DialogLoadingFallback: React.FC<{ title?: string }> = ({ title = '加载�
 const SEMESTER_CODES = Object.keys(SEMESTER_LABELS) as SemesterCode[];
 const ALWAYS_VISIBLE_SCHOOL_SEMESTERS = new Set<SemesterCode>(['2-2', '2-3', '3-1', '3-2', '3-3', '4-1']);
 
+type CourseDialogTarget = {
+  code?: string;
+  semester?: SemesterCode;
+  foreignId?: string;
+  customForeign?: ForeignEntry;
+};
+
+/** Unified schedule table for all selected school courses (including user-marked core crowns) and foreign courses. */
 export const FocusCoursesCard: React.FC = React.memo(() => {
   const { state, evaluated, dispatch } = useAdvisor();
-  const [foreignDialog, setForeignDialog] = useState<{
-    catalogId?: string;
-    customEntry?: ForeignEntry;
-  } | null>(null);
-  const [schoolDialog, setSchoolDialog] = useState<{ code?: string; semester?: SemesterCode } | null>(null);
+  const [courseDialog, setCourseDialog] = useState<CourseDialogTarget | null>(null);
 
   const rawForeignById = useMemo(
     () => new Map(state.plan.foreignCourses.map((f) => [f.id, f])),
     [state.plan.foreignCourses],
   );
 
-  const schoolSemesterGroups = useMemo(() => {
-    const selectedSchool = evaluated.courses.filter((c) => c.bucket === 'school_focus');
+  const courseSemesterGroups = useMemo(() => {
+    const selectedCourses = evaluated.courses.filter(
+      (c) => c.bucket === 'core' || c.bucket === 'school_focus' || c.bucket === 'foreign_new',
+    );
     return SEMESTER_CODES.map((semester) => ({
       semester,
       label: SEMESTER_LABELS[semester],
-      courses: selectedSchool.filter((course) => course.sem === semester),
+      courses: selectedCourses.filter((course) => course.sem === semester),
     })).filter(({ semester, courses }) => ALWAYS_VISIBLE_SCHOOL_SEMESTERS.has(semester) || courses.length > 0);
   }, [evaluated.courses]);
 
-  const selectedForeign = useMemo(
-    () => evaluated.courses.filter((c) => c.bucket === 'foreign_new'),
-    [evaluated.courses],
+  const combinedCr = Number(
+    (
+      evaluated.bucketCredits.core +
+      evaluated.bucketCredits.school_focus +
+      evaluated.bucketCredits.foreign_new
+    ).toFixed(2),
   );
 
-  const foreignCr = evaluated.bucketCredits.foreign_new;
-  const schoolCr = evaluated.bucketCredits.school_focus;
-  const combinedCr = Number((foreignCr + schoolCr).toFixed(2));
+  const handleOpenCourse = (course: SolvedCourse, semester: SemesterCode) => {
+    if (course.bucket === 'foreign_new') {
+      const raw = rawForeignById.get(course.id);
+      if (raw?.catalogId) {
+        setCourseDialog({ foreignId: raw.catalogId });
+      } else if (raw) {
+        setCourseDialog({ customForeign: raw });
+      }
+      return;
+    }
+    setCourseDialog({ code: course.code, semester });
+  };
+
+  const handleRemoveCourse = (course: SolvedCourse) => {
+    if (course.bucket === 'foreign_new') {
+      dispatch({ type: 'REMOVE_FOREIGN', id: course.id });
+      return;
+    }
+    dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code: course.code });
+  };
 
   return (
     <Card sx={{ minWidth: 0, width: '100%' }}>
@@ -98,11 +113,11 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
           alignItems="center"
           flexWrap="wrap"
           gap={1}
-          sx={{ mb: 1.6 }}
+          sx={{ mb: 1.5 }}
         >
           <Stack direction="row" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
             <Typography variant="subtitle1" sx={{ fontSize: { xs: 15, sm: 16 } }}>
-              个性化课程
+              课程模块
             </Typography>
             <Chip
               size="small"
@@ -112,122 +127,77 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
             />
           </Stack>
 
-          <Tooltip title="补齐 60 学分">
-            <IconButton
+          <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap>
+            {(['required', 'elective'] as const).map((tag) => {
+              const st = getFutureImTagStyles(tag, state.themeMode)!;
+              return (
+                <Chip
+                  key={tag}
+                  size="small"
+                  variant="outlined"
+                  label={st.fullLabel}
+                  sx={{
+                    height: 20,
+                    fontSize: 10.5,
+                    bgcolor: st.bgcolor,
+                    borderColor: st.borderColor,
+                    color: st.textColor,
+                  }}
+                />
+              );
+            })}
+            <Chip
               size="small"
-              aria-label="补齐 60 学分"
-              onClick={() => dispatch({ type: 'AUTO_BALANCE_60' })}
-              sx={{
-                border: 1,
-                borderColor: evaluated.isExact60 ? 'primary.main' : 'warning.main',
-                bgcolor: evaluated.isExact60 ? 'transparent' : 'warning.main',
-                color: evaluated.isExact60 ? 'primary.main' : 'warning.contrastText',
-                borderRadius: 2,
-                '&:hover': {
-                  bgcolor: evaluated.isExact60 ? 'action.hover' : 'warning.dark',
-                },
-              }}
-            >
-              <AutoFixHighRoundedIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        </Stack>
-
-        <Box component="section" aria-label="国外课" sx={{ mb: 1.6 }}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={0.8} sx={{ mb: 1 }}>
-            <Typography variant="caption" fontWeight={700} color="secondary.main">
-              国外课 · {foreignCr} cr
-            </Typography>
-            <Tooltip title="添加国外课">
+              variant="outlined"
+              color="secondary"
+              label="国外课"
+              sx={{ height: 20, fontSize: 10.5 }}
+            />
+            <Tooltip title="补齐 60 学分">
               <IconButton
                 size="small"
-                color="secondary"
-                aria-label="添加国外课"
-                onClick={() => setForeignDialog({})}
-                onPointerEnter={preloadForeignCourseDialog}
-                onFocus={preloadForeignCourseDialog}
-                onTouchStart={preloadForeignCourseDialog}
+                aria-label="补齐 60 学分"
+                onClick={() => dispatch({ type: 'AUTO_BALANCE_60' })}
                 sx={{
-                  width: 28,
-                  height: 26,
                   border: 1,
-                  borderStyle: 'dashed',
-                  borderColor: 'secondary.main',
-                  borderRadius: 1.5,
+                  borderColor: evaluated.isExact60 ? 'primary.main' : 'warning.main',
+                  bgcolor: evaluated.isExact60 ? 'transparent' : 'warning.main',
+                  color: evaluated.isExact60 ? 'primary.main' : 'warning.contrastText',
+                  borderRadius: 2,
+                  '&:hover': {
+                    bgcolor: evaluated.isExact60 ? 'action.hover' : 'warning.dark',
+                  },
                 }}
               >
-                <AddRoundedIcon sx={{ fontSize: 16 }} />
+                <AutoFixHighRoundedIcon fontSize="small" />
               </IconButton>
             </Tooltip>
           </Stack>
+        </Stack>
 
-          <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: selectedForeign.length > 0 ? 1 : 0 }}>
-            {selectedForeign.map((f) => (
-              <ForeignCourseCardItem
-                key={f.id}
-                course={f}
-                rawEntry={rawForeignById.get(f.id)}
-                onOpen={setForeignDialog}
+        <SchoolSemesterTable
+          groups={courseSemesterGroups}
+          themeMode={state.themeMode}
+          customSchoolCourses={state.plan.customSchoolCourses}
+          onOpenCourse={handleOpenCourse}
+          onAddCourse={(semester) => setCourseDialog({ semester })}
+          onRemoveCourse={handleRemoveCourse}
+        />
+
+        {courseDialog && (
+          <Suspense
+            fallback={
+              <DialogLoadingFallback
+                title={courseDialog.code || courseDialog.foreignId || courseDialog.customForeign ? '课程详情' : '选择课程'}
               />
-            ))}
-          </Stack>
-        </Box>
-
-        <Divider sx={{ my: 1.4 }} />
-
-        <Box>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={0.8} flexWrap="wrap" useFlexGap sx={{ mb: 1 }}>
-            <Typography variant="caption" fontWeight={700} color="primary.main">
-              校内课 · {schoolCr} cr
-            </Typography>
-            <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap>
-              {(['required', 'elective'] as const).map((tag) => {
-                const st = getFutureImTagStyles(tag, state.themeMode)!;
-                return (
-                  <Chip
-                    key={tag}
-                    size="small"
-                    variant="outlined"
-                    label={st.fullLabel}
-                    sx={{
-                      height: 20,
-                      fontSize: 10.5,
-                      bgcolor: st.bgcolor,
-                      borderColor: st.borderColor,
-                      color: st.textColor,
-                    }}
-                  />
-                );
-              })}
-            </Stack>
-          </Stack>
-
-          <SchoolSemesterTable
-            groups={schoolSemesterGroups}
-            themeMode={state.themeMode}
-            customSchoolCourses={state.plan.customSchoolCourses}
-            onOpenCourse={(code, semester) => setSchoolDialog({ code, semester })}
-            onAddCourse={(semester) => setSchoolDialog({ semester })}
-            onRemoveCourse={(code) => dispatch({ type: 'TOGGLE_SCHOOL_COURSE', code })}
-          />
-        </Box>
-
-        {foreignDialog && (
-          <Suspense fallback={<DialogLoadingFallback title="国外课程" />}>
-            <ForeignCourseDialog
-              initialCourseId={foreignDialog.catalogId}
-              initialCustomEntry={foreignDialog.customEntry}
-              onClose={() => setForeignDialog(null)}
-            />
-          </Suspense>
-        )}
-
-        {schoolDialog && (
-          <Suspense fallback={<DialogLoadingFallback title={schoolDialog.code ? '课程详情' : '校内课程'} />}>
+            }
+          >
             <SchoolCourseDialog
-              initialCode={schoolDialog.code}
-              initialSemester={schoolDialog.semester}
-              onClose={() => setSchoolDialog(null)}
+              initialCode={courseDialog.code}
+              initialSemester={courseDialog.semester}
+              initialForeignId={courseDialog.foreignId}
+              initialCustomForeign={courseDialog.customForeign}
+              onClose={() => setCourseDialog(null)}
             />
           </Suspense>
         )}

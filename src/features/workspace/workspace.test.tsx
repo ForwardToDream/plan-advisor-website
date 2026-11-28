@@ -47,12 +47,16 @@ describe('MinimalAdvisorPage integration workflows', () => {
     );
   });
 
-  it('keeps thesis switch un-rebalanced by default, updates target foreign count via Settings, and opens ForeignCourseDialog', async () => {
+  it('keeps thesis switch un-rebalanced by default, updates target foreign count via Settings, and opens unified CourseModule', async () => {
     const user = userEvent.setup();
     renderWorkspace();
 
-    // Initial 60 / 60 badge appears (in both AppBar chip and SummaryPanel gate), and main reset button is removed
+    // Initial 60 / 60 badge appears (in both AppBar chip and SummaryPanel gate), and 3-module structure renders
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
+    expect(screen.getByText('项目制训练')).toBeInTheDocument();
+    expect(screen.getByText('课程模块')).toBeInTheDocument();
+    expect(screen.queryByText('专业核心课')).not.toBeInTheDocument();
+    expect(screen.queryByText('个性化')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '重置' })).not.toBeInTheDocument();
     expect(screen.getByText(/课程数据非官方来源/)).toBeInTheDocument();
     expect(screen.getByText('Google Gemini · Antigravity')).toBeInTheDocument();
@@ -96,31 +100,31 @@ describe('MinimalAdvisorPage integration workflows', () => {
     await waitFor(() => {
       expect(screen.getAllByText('60 / 60').length).toBeGreaterThan(0);
       expect(screen.getAllByRole('button', { name: '删除项目' })).toHaveLength(3);
-      const foreignSection = screen.getByLabelText('国外课');
-      expect(foreignSection.querySelectorAll('button[aria-label^="移除"]')).toHaveLength(3);
+      const courseTable = screen.getByRole('table', { name: '按学期排列的课程模块' });
+      expect(courseTable.textContent?.match(/cr 外/g)?.length).toBe(3);
     });
 
     // Tap policy gate card to verify InfoTooltip works on single tap/click
-    const practiceGateLabels = screen.getAllByText('实践');
-    await user.click(practiceGateLabels[practiceGateLabels.length - 1]);
+    await user.click(screen.getByText('实践'));
     expect(await screen.findByText('严格实践 ≥ 37.5 学分（25%）')).toBeInTheDocument();
   }, 15000);
 
-  it('hides back arrow when opening foreign detail from main page, but shows it from list', async () => {
+  it('hides back arrow when opening foreign detail from CourseModule table, and opens foreign tab from add dialog', async () => {
     const user = userEvent.setup();
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
-    // Clicking a foreign course card directly from main page opens detail WITHOUT 返回列表 arrow
-    await user.click(screen.getByText('机器人操作'));
+    // Clicking a foreign course chip directly from CourseModule opens detail WITHOUT 返回列表 arrow and without crown toggle
+    await user.click(screen.getByText(/机器人操作/));
     const closeBtn = await screen.findByRole('button', { name: '关闭' }, { timeout: 4000 });
     const removeBtn = screen.getByRole('button', { name: '移出国外课' });
     const heading = screen.getByRole('heading', { name: '机器人操作' });
     expect(removeBtn.parentElement?.parentElement).toBe(heading.parentElement);
     expect(closeBtn.parentElement).not.toBe(removeBtn.parentElement?.parentElement);
     expect(screen.queryByRole('button', { name: '返回列表' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /核心课/ })).not.toBeInTheDocument();
 
-    // Update semester inside ForeignCourseDialog detail and verify it syncs back to the main card
+    // Update semester inside unified dialog and verify chip moves to 大三暑期 row
     await user.click(screen.getByRole('combobox', { name: '授课学期' }));
     await user.click(await screen.findByRole('option', { name: '大三暑期' }));
     await waitFor(() => {
@@ -129,13 +133,22 @@ describe('MinimalAdvisorPage integration workflows', () => {
 
     await user.click(closeBtn);
     await waitFor(() => {
-      expect(screen.getByRole('combobox', { name: '机器人操作学期' })).toHaveTextContent('大三暑期');
+      const courseTable = screen.getByRole('table', { name: '按学期排列的课程模块' });
+      const summer3Row = Array.from(courseTable.querySelectorAll('tbody tr')).find(
+        (tr) => tr.querySelector('th')?.textContent === '大三暑期',
+      );
+      expect(summer3Row?.textContent).toContain('机器人操作');
     });
 
-    // Open lazy ForeignCourseDialog list, inspect detail from list -> DOES show 返回列表 arrow
-    await user.click(screen.getByRole('button', { name: '添加国外课' }));
+    // Open unified dialog via 大三上 +, verify tab order & foreign tab without crown buttons
+    await user.click(screen.getByRole('button', { name: '大三上添加课程' }));
+    const tabs = await screen.findAllByRole('tab');
+    expect(tabs.map((t) => t.textContent)).toEqual(['推荐课程列表', '国外课', '全校课库', '未关联']);
+
+    await user.click(screen.getByRole('tab', { name: '国外课' }));
     expect(await screen.findByPlaceholderText('自定义课程名称')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('搜索课名 / 院校 / 方向')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /设为?核心课/ })).not.toBeInTheDocument();
     const detailButtons = screen.getAllByRole('button', { name: /^查看 / });
     await user.click(detailButtons[0]);
     expect(await screen.findByRole('button', { name: '返回列表' })).toBeInTheDocument();
@@ -163,7 +176,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
     // Click first school course chip on the main workspace while catalog fetch is still unresolved
-    const schoolTable = screen.getByRole('table', { name: '按学期排列的校内课程' });
+    const schoolTable = screen.getByRole('table', { name: '按学期排列的课程模块' });
     const schoolChip = schoolTable.querySelector('.MuiChip-clickable');
     expect(schoolChip).not.toBeNull();
     await user.click(schoolChip!);
@@ -244,72 +257,68 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.queryByLabelText('加载详细资料')).not.toBeInTheDocument();
   }, 15000);
 
-  it('collapses CoreModuleCard to 2 rows by default, expands all 16 core courses on toggle, keeps 理论力学C fixed, and removes 已完成 row from school table', async () => {
+  it('renders fixed 理论力学C in 已完成 row, adds courses with crown as core, toggles crown in detail header, and places remove button at bottom-right above raw sources', async () => {
     const user = userEvent.setup();
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
-    // Default collapsed state shows 2 rows (fixed 理论力学C + 3 optional = 4 checkboxes) and hides trailing items
-    const expandBtn = screen.getByRole('button', { name: '展开全部核心课' });
-    expect(expandBtn).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('高端工业母机设计理论与技术')).not.toBeInTheDocument();
+    const courseTable = screen.getByRole('table', { name: '按学期排列的课程模块' });
+    const rowHeaders = Array.from(courseTable.querySelectorAll('tbody th')).map((th) => th.textContent);
+    expect(rowHeaders[0]).toBe('已完成');
+    expect(rowHeaders[1]).toBe('大二下');
 
-    // 理论力学C is fixed inside CoreModuleCard (checked + disabled) and absent from SchoolSemesterTable
-    const fixedCheckbox = screen.getByRole('checkbox', { name: '已完成 理论力学C（固定计入）' });
-    expect(fixedCheckbox).toBeChecked();
-    expect(fixedCheckbox).toBeDisabled();
+    const completedRow = courseTable.querySelector('tbody tr')!;
+    expect(completedRow.textContent).toContain('理论力学C');
+    expect(completedRow.querySelector('.MuiChip-deleteIcon')).toBeNull();
+    expect(completedRow.querySelector('button[aria-label*="添加"]')).toBeNull();
 
-    const schoolTable = screen.getByRole('table', { name: '按学期排列的校内课程' });
-    const rowHeaders = Array.from(schoolTable.querySelectorAll('tbody th')).map((th) => th.textContent);
-    expect(rowHeaders[0]).toBe('大二下');
-    expect(rowHeaders).not.toContain('已完成');
-
-    // Expand full 16 core courses via bottom chevron icon
-    await user.click(expandBtn);
-    const collapseBtn = screen.getByRole('button', { name: '收起核心课列表' });
-    expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByText('高端工业母机设计理论与技术')).toBeInTheDocument();
-    expect(screen.getByText('智能机器人实验（未）')).toBeInTheDocument();
-
-    // Clicking fixed core detail icon opens read-only detail dialog without add/remove buttons
-    await user.click(screen.getByRole('button', { name: '查看 理论力学C 详情' }));
+    // Fixed 理论力学C detail shows crown toggle in header and NO remove button
+    await user.click(screen.getByText(/理论力学C/));
     expect(await screen.findByRole('heading', { name: '理论力学C' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '移出方案' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /加入/ })).not.toBeInTheDocument();
+    const fixedCrownBtn = screen.getByRole('button', { name: '指定为核心课' });
+    expect(fixedCrownBtn).toHaveAttribute('aria-pressed', 'false');
+    await user.click(fixedCrownBtn);
+    expect(screen.getByRole('button', { name: '取消核心课' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+    expect(completedRow.querySelector('[aria-label="核心课"]')).not.toBeNull();
+
+    // Open add dialog from 大三上, add a course directly as core via crown button left of +
+    await user.click(screen.getByRole('button', { name: '大三上添加课程' }));
+    const crownAddButtons = await screen.findAllByRole('button', { name: '加入大三上并设为核心课' });
+    const firstRowPaper = crownAddButtons[0].closest('.MuiPaper-root')!;
+    const addedCourseName = firstRowPaper.querySelector('p')?.textContent ?? '';
+    expect(addedCourseName.length).toBeGreaterThan(0);
+    await user.click(crownAddButtons[0]);
     await user.click(screen.getByRole('button', { name: '关闭' }));
 
-    // Clicking card title text directly does NOT toggle selection
-    const fluidTitle = screen.getByText('流体力学与热工学（未）');
-    const fluidCheckbox = screen.getByRole('checkbox', { name: '选择 流体力学与热工学（未）' }) as HTMLInputElement;
-    expect(fluidCheckbox).not.toBeChecked();
-    await user.click(fluidTitle);
-    expect(fluidCheckbox).not.toBeChecked();
+    // Verify added course appears in 大三上 row with crown icon and open its detail
+    const fall3Row = Array.from(courseTable.querySelectorAll('tbody tr')).find(
+      (tr) => tr.querySelector('th')?.textContent === '大三上',
+    )!;
+    await waitFor(() => {
+      expect(fall3Row.textContent).toContain(addedCourseName);
+    });
+    const addedChip = Array.from(fall3Row.querySelectorAll('.MuiChip-root')).find((el) =>
+      el.textContent?.includes(addedCourseName),
+    )!;
+    expect(addedChip.querySelector('[aria-label="核心课"]')).not.toBeNull();
 
-    // Unchecking a selected core course works and restores cleanly on re-check
-    const robotExpCheckbox = screen.getByRole('checkbox', { name: '选择 智能机器人实验（未）' }) as HTMLInputElement;
-    if (robotExpCheckbox.checked) {
-      await user.click(robotExpCheckbox);
-      expect(robotExpCheckbox).not.toBeChecked();
-      await user.click(robotExpCheckbox);
-      expect(robotExpCheckbox).toBeChecked();
-    } else {
-      await user.click(fluidCheckbox);
-      expect(fluidCheckbox).toBeChecked();
-      await user.click(fluidCheckbox);
-      expect(fluidCheckbox).not.toBeChecked();
-    }
+    await user.click(addedChip);
+    const detailCrownBtn = await screen.findByRole('button', { name: '取消核心课' });
+    const heading = screen.getByRole('heading', { name: addedCourseName });
+    // Crown toggle sits next to dialog title; red remove button sits outside heading header above divider
+    expect(heading.parentElement).toContainElement(detailCrownBtn);
+    const detailRemoveBtn = screen.getByRole('button', { name: '移出方案' });
+    expect(heading.parentElement).not.toContainElement(detailRemoveBtn);
 
-    // Opening optional core detail directly shows no legacy 对应原课 mapping banner
-    await user.click(screen.getByRole('button', { name: '查看 智能测控系统(未) 详情' }));
-    expect(await screen.findByRole('heading', { name: '智能测控系统(未)' })).toBeInTheDocument();
-    expect(screen.queryByText(/对应原课：|合修替代：/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '关闭' }));
-
-    // Collapse back to 2 rows
-    await user.click(collapseBtn);
-    expect(screen.getByRole('button', { name: '展开全部核心课' })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('高端工业母机设计理论与技术')).not.toBeInTheDocument();
-  }, 25000);
+    await user.click(detailCrownBtn);
+    expect(screen.getByRole('button', { name: '指定为核心课' })).toHaveAttribute('aria-pressed', 'false');
+    await user.click(detailRemoveBtn);
+    await waitFor(() => {
+      expect(fall3Row.textContent).not.toContain(addedCourseName);
+    });
+  }, 45000);
 
   it('unlocks Settings rebalance card only after holding the lock button for 5 seconds', async () => {
     const user = userEvent.setup();

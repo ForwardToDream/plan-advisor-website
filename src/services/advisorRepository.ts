@@ -1,4 +1,3 @@
-import imCoreCoursesJson from '../data/imCoreCourses.json';
 import curatedSchoolPoolJson from '../data/curatedSchoolPool.json';
 import foreignTrackPoolJson from '../data/foreignTrackPool.json';
 import schoolCollegesJson from '../data/schoolColleges.json';
@@ -11,7 +10,6 @@ import {
   CuratedSchoolCourse,
   ForeignTrackCourse,
   FutureImCurriculumTag,
-  ImCoreCourse,
   UserPreferences,
 } from '../types/advisor';
 
@@ -45,8 +43,7 @@ export function restoreCatalogSchoolCourse(code: string, saved: CuratedSchoolCou
 }
 
 export function getSchoolCourseWeight(prefs: UserPreferences, code: string): number {
-  const entry = prefs.futureImCourseWeights[code] ?? prefs.coreCourseWeights[code];
-  return entry?.weight ?? prefs.nonGeneralDefaultWeight;
+  return prefs.futureImCourseWeights[code]?.weight ?? prefs.nonGeneralDefaultWeight;
 }
 
 export function getForeignCourseWeight(prefs: UserPreferences, id: string): number {
@@ -56,9 +53,6 @@ export function getForeignCourseWeight(prefs: UserPreferences, id: string): numb
 }
 
 export const AdvisorRepository = {
-  getImCoreCourses(): ImCoreCourse[] {
-    return imCoreCoursesJson as ImCoreCourse[];
-  },
   getCuratedSchoolPool(): CuratedSchoolCourse[] {
     return curatedSchoolPoolJson as CuratedSchoolCourse[];
   },

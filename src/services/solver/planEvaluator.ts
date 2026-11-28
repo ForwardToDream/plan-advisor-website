@@ -9,16 +9,14 @@ import {
 import { AdvisorRepository } from '../advisorRepository';
 import { resolveForeignSyllabus } from '../foreignSyllabus';
 import {
-  CORE_CREDIT_CAP,
   defaultProjectTitle,
-  FIXED_CORE_COURSES,
+  FIXED_MAJOR_SCHOOL_COURSES,
   getConflictingSchoolCode,
-  getSelectedCoreCodes,
+  getFixedMajorSchoolCodes,
   IM_OVERLAP_RANKING_MIN_CREDITS,
   isCreditDisplayPass,
-  PERSONALIZED_CREDIT_CAP,
   PRACTICE_MIN_CREDITS,
-  resolveSelectedCoreCourses,
+  sanitizeUserCoreCodes,
 } from './constants';
 
 /** Calculate credits, policy checks, and the full solved course list in the plan. */
@@ -29,14 +27,15 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
 
   const schoolByCode = new Map(schoolPool.map((s) => [s.code, s]));
   const foreignById = new Map(foreignPool.map((f) => [f.id, f]));
-  const selectedCoreCodes = getSelectedCoreCodes(plan.selectedCoreIds);
+  const fixedSchoolCodes = getFixedMajorSchoolCodes();
+  const userCoreSet = new Set(sanitizeUserCoreCodes(plan.selectedCoreIds, plan.schoolCourseCodes));
   const courses: SolvedCourse[] = [];
 
-  for (const fixed of FIXED_CORE_COURSES) {
+  for (const fixed of FIXED_MAJOR_SCHOOL_COURSES) {
     const college = AdvisorRepository.getSchoolCourseCollege(fixed.code, fixed.colleges);
     courses.push({
-      id: `fixed-core-${fixed.code}`,
-      bucket: 'core',
+      id: `fixed-sc-${fixed.code}`,
+      bucket: userCoreSet.has(fixed.code) ? 'core' : 'school_focus',
       code: fixed.code,
       name: fixed.name,
       credits: fixed.credits,
@@ -47,28 +46,6 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
       countsAsImOverlap: fixed.countsAsImOverlap,
       fixedCompleted: true,
       note: [college?.name, fixed.termLabel, `讲授${fixed.lecHrs}h`, '固定计入'].filter(Boolean).join(' · '),
-    });
-  }
-
-  for (const core of resolveSelectedCoreCourses(plan.selectedCoreIds)) {
-    const hoursNote = core.zeroLec
-      ? '实践'
-      : core.lecHrs === null
-      ? undefined
-      : `讲授${core.lecHrs}h`;
-    courses.push({
-      id: `core-${core.code}`,
-      bucket: 'core',
-      code: core.code,
-      name: core.name,
-      credits: core.credits,
-      sem: core.sem,
-      attr: core.isGradBridging ? '本研衔接' : '本科必修',
-      fixedLecHrs: core.lecHrs,
-      practiceCredits: core.zeroLec ? core.credits : 0,
-      countsAsImOverlap: true,
-      isGradBridging: core.isGradBridging,
-      note: [hoursNote, core.isGradBridging ? '本研衔接' : undefined].filter(Boolean).join(' · ') || undefined,
     });
   }
 
@@ -124,7 +101,7 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
   let englishSchoolCount = 0;
   const acceptedSchoolCodes: string[] = [];
   for (const code of plan.schoolCourseCodes) {
-    if (selectedCoreCodes.has(code)) continue;
+    if (fixedSchoolCodes.has(code)) continue;
     if (getConflictingSchoolCode(code, acceptedSchoolCodes)) continue;
     const sc = schoolByCode.get(code) ?? plan.customSchoolCourses?.[code];
     if (!sc) continue;
@@ -135,7 +112,7 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
     if (sc.isEnglish) englishSchoolCount += 1;
     courses.push({
       id: `sc-${sc.code}`,
-      bucket: 'school_focus',
+      bucket: userCoreSet.has(sc.code) ? 'core' : 'school_focus',
       code: sc.code,
       name: sc.name,
       credits: sc.credits,
@@ -193,9 +170,6 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
   const totalMajorCredits = Number(courses.reduce((s, c) => s + c.credits, 0).toFixed(2));
   const creditDelta = Number((totalMajorCredits - 60.0).toFixed(2));
   const isExact60 = Math.abs(creditDelta) < 0.01;
-  const personalizedCredits = Number(
-    (bucketCredits.school_focus + bucketCredits.foreign_new + bucketCredits.project).toFixed(2),
-  );
   const practiceCredits = Number((brief.basePracticeCredits + majorPracticeCr).toFixed(1));
   const practicePct = Number(((practiceCredits / 150.0) * 100).toFixed(1));
   const strictImOverlapCredits = Number((brief.baseStrictImOverlapCredits + overlapAdded).toFixed(1));
@@ -212,20 +186,6 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
       status: isCreditDisplayPass(totalMajorCredits) ? 'pass' : 'error',
       value: `${totalMajorCredits} / 60`,
       tooltip: '专业模块需凑满 60 学分',
-    },
-    {
-      id: 'core-cap',
-      label: '核心课',
-      status: bucketCredits.core <= CORE_CREDIT_CAP ? 'pass' : 'error',
-      value: `${bucketCredits.core} / 10`,
-      tooltip: '专业核心课 ≤ 10 学分',
-    },
-    {
-      id: 'personal-cap',
-      label: '个性化',
-      status: personalizedCredits <= PERSONALIZED_CREDIT_CAP ? 'pass' : 'error',
-      value: `${personalizedCredits} / 50`,
-      tooltip: '校内 + 国外 + 项目 ≤ 50 学分',
     },
     {
       id: 'practice-25',
@@ -260,7 +220,6 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
     creditDelta,
     bucketCredits,
     bucketCounts,
-    personalizedCredits,
     practiceCredits,
     practicePct,
     strictImOverlapCredits,

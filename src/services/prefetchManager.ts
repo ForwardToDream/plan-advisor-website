@@ -12,7 +12,6 @@ type NetworkConnectionInfo = {
 
 let settingsModulePromise: Promise<typeof import('../features/workspace/SettingsPage')> | null = null;
 let schoolDialogModulePromise: Promise<typeof import('../features/workspace/SchoolCourseDialog')> | null = null;
-let foreignDialogModulePromise: Promise<typeof import('../features/workspace/ForeignCourseDialog')> | null = null;
 
 export function loadSettingsPage() {
   if (!settingsModulePromise) {
@@ -28,19 +27,8 @@ export function loadSchoolCourseDialog() {
   return schoolDialogModulePromise;
 }
 
-export function loadForeignCourseDialog() {
-  if (!foreignDialogModulePromise) {
-    foreignDialogModulePromise = import('../features/workspace/ForeignCourseDialog');
-  }
-  return foreignDialogModulePromise;
-}
-
 export function preloadSettingsPage(): void {
   void loadSettingsPage().catch(() => {});
-}
-
-export function preloadForeignCourseDialog(): void {
-  void loadForeignCourseDialog().catch(() => {});
 }
 
 export function preloadSchoolDetail(code?: string): void {
@@ -111,7 +99,6 @@ export function scheduleIdleWarmup(): () => void {
   cancels.push(
     scheduleIdle(() => {
       void loadSchoolCourseDialog().catch(() => {});
-      void loadForeignCourseDialog().catch(() => {});
       void loadSettingsPage().catch(() => {});
     }, 350),
   );

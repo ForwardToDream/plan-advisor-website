@@ -2,7 +2,7 @@ import { AdvisorRepository, getSchoolCourseWeight } from '../../../services/advi
 import type { CourseCatalogRecord } from '../../../services/courseCatalog';
 import type { CuratedSchoolCourse, SemesterCode, UserPreferences } from '../../../types/advisor';
 
-export type SchoolDialogView = 'plan' | 'catalog' | 'unlinked';
+export type SchoolDialogView = 'plan' | 'foreign' | 'catalog' | 'unlinked';
 
 export interface SchoolCourseListItem {
   code: string;

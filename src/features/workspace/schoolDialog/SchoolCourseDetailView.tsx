@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { Alert, Box, Chip, Skeleton, Stack, Typography } from '@mui/material';
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import type { CourseCatalogRecord, CourseField, CourseSource } from '../../../services/courseCatalog';
-import type { FixedCoreCourse } from '../../../services/smartSolver';
+import type { FixedMajorSchoolCourse } from '../../../services/smartSolver';
 import { getFutureImTagStyles } from '../../../theme/advisorTheme';
 import { SEMESTER_LABELS } from '../../../types/advisor';
-import type { CuratedSchoolCourse, ImCoreCourse } from '../../../types/advisor';
+import type { CuratedSchoolCourse } from '../../../types/advisor';
 
 const SOURCES: Record<string, string> = {
   curriculum: '培养方案',
@@ -182,11 +182,13 @@ function LocalPreviewShell({
   collegeName,
   imTagStyle,
   facts,
+  removeAction,
 }: {
   summary: string;
   collegeName?: string;
   imTagStyle: ReturnType<typeof getFutureImTagStyles>;
   facts: [string, string][];
+  removeAction?: ReactNode;
 }) {
   return (
     <>
@@ -194,6 +196,11 @@ function LocalPreviewShell({
       <Box component="section" aria-label="课程信息" sx={{ mb: 1.5 }}>
         <CourseFields facts={facts} />
       </Box>
+      {removeAction && (
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', pb: 0.75 }}>
+          {removeAction}
+        </Box>
+      )}
       <Stack spacing={0.75} role="status" aria-label="加载详细资料" sx={{ pt: 1, borderTop: 1, borderColor: 'divider' }}>
         <Skeleton variant="text" width="38%" height={20} />
         <Skeleton variant="rounded" height={40} />
@@ -202,7 +209,15 @@ function LocalPreviewShell({
   );
 }
 
-function CourseDetails({ course, themeMode }: { course: CourseCatalogRecord; themeMode: 'light' | 'dark' }) {
+function CourseDetails({
+  course,
+  themeMode,
+  removeAction,
+}: {
+  course: CourseCatalogRecord;
+  themeMode: 'light' | 'dark';
+  removeAction?: ReactNode;
+}) {
   const offeringCollege = course.offeringColleges.length === 1 ? course.offeringColleges[0] : undefined;
   const collegeName = course.offeringColleges.length === 0
     ? AdvisorRepository.getSchoolCourseCollege(course.code)?.name
@@ -241,6 +256,11 @@ function CourseDetails({ course, themeMode }: { course: CourseCatalogRecord; the
           <CourseFields facts={facts} features={features} />
         </Box>
       )}
+      {removeAction && (
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', pb: 0.75 }}>
+          {removeAction}
+        </Box>
+      )}
       {rawSources.length > 0 && (
         <Disclosure label={`原始资料（${rawSources.length}）`}>
           {rawSources.map((source, index) => <SourceDetails key={index} source={source} />)}
@@ -255,10 +275,10 @@ interface SchoolCourseDetailContentProps {
   course?: CourseCatalogRecord;
   detailError: boolean;
   retryButton: ReactNode;
-  activeFixedCore?: FixedCoreCourse;
-  activeCoreCourse?: ImCoreCourse;
+  activeFixedCourse?: FixedMajorSchoolCourse;
   localDetailCourse?: CuratedSchoolCourse;
   themeMode: 'light' | 'dark';
+  removeAction?: ReactNode;
 }
 
 /** Detail body for a selected school course, falling back cleanly to local metadata while catalog details stream in. */
@@ -267,52 +287,31 @@ export function SchoolCourseDetailContent({
   course,
   detailError,
   retryButton,
-  activeFixedCore,
-  activeCoreCourse,
+  activeFixedCourse,
   localDetailCourse,
   themeMode,
+  removeAction,
 }: SchoolCourseDetailContentProps) {
   const renderLocalFallback = () => {
-    if (activeFixedCore) {
-      const college = AdvisorRepository.getSchoolCourseCollege(activeFixedCore.code, activeFixedCore.colleges);
+    if (activeFixedCourse) {
+      const college = AdvisorRepository.getSchoolCourseCollege(activeFixedCourse.code, activeFixedCourse.colleges);
       const imTagStyle = getFutureImTagStyles(
-        AdvisorRepository.getFutureImCurriculumTag(activeFixedCore.code),
+        AdvisorRepository.getFutureImCurriculumTag(activeFixedCourse.code),
         themeMode,
       );
       const facts: [string, string][] = [
-        ['修读学期', activeFixedCore.termLabel],
+        ['修读学期', activeFixedCourse.termLabel],
         ['课程层次', '本科'],
-        ['讲授学时', String(activeFixedCore.lecHrs)],
-        ['课程性质', activeFixedCore.attr],
+        ['讲授学时', String(activeFixedCourse.lecHrs)],
+        ['课程性质', activeFixedCourse.attr],
       ];
       return (
         <LocalPreviewShell
-          summary={`${activeFixedCore.code} · ${activeFixedCore.credits} 学分`}
+          summary={`${activeFixedCourse.code} · ${activeFixedCourse.credits} 学分`}
           collegeName={college?.name}
           imTagStyle={imTagStyle}
           facts={facts}
-        />
-      );
-    }
-
-    if (activeCoreCourse) {
-      const imTagStyle = getFutureImTagStyles(
-        AdvisorRepository.getFutureImCurriculumTag(activeCoreCourse.code),
-        themeMode,
-      );
-      const semText = (activeCoreCourse.sems ?? [activeCoreCourse.sem]).map((s) => SEMESTER_LABELS[s]).join('、');
-      const facts: [string, string][] = [
-        ['建议修读学期', semText],
-        ['课程层次', activeCoreCourse.isGradBridging ? '研究生/本研衔接' : '本科'],
-        ...(activeCoreCourse.lecHrs !== null ? [['讲授学时', String(activeCoreCourse.lecHrs)] as [string, string]] : []),
-        ['课程性质', activeCoreCourse.isGradBridging ? '本研衔接' : '核心课'],
-      ];
-      return (
-        <LocalPreviewShell
-          summary={`${activeCoreCourse.code} · ${activeCoreCourse.credits} 学分`}
-          collegeName="未来技术学院"
-          imTagStyle={imTagStyle}
-          facts={facts}
+          removeAction={removeAction}
         />
       );
     }
@@ -337,28 +336,39 @@ export function SchoolCourseDetailContent({
           collegeName={college?.name}
           imTagStyle={imTagStyle}
           facts={facts}
+          removeAction={removeAction}
         />
       );
     }
 
     return (
-      <Stack spacing={1} role="status" aria-label="加载详细资料">
-        <Skeleton variant="text" width="45%" height={24} />
-        <Skeleton variant="rounded" height={88} />
-        <Skeleton variant="rounded" height={42} />
-      </Stack>
+      <>
+        {removeAction && (
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end', pb: 0.75 }}>
+            {removeAction}
+          </Box>
+        )}
+        <Stack spacing={1} role="status" aria-label="加载详细资料">
+          <Skeleton variant="text" width="45%" height={24} />
+          <Skeleton variant="rounded" height={88} />
+          <Skeleton variant="rounded" height={42} />
+        </Stack>
+      </>
     );
   };
 
-  return (
+  return course?.code === detailCode ? (
+    <CourseDetails key={detailCode} course={course} themeMode={themeMode} removeAction={removeAction} />
+  ) : detailError ? (
     <>
-      {course?.code === detailCode ? (
-        <CourseDetails key={detailCode} course={course} themeMode={themeMode} />
-      ) : detailError ? (
-        <Alert severity="error" action={retryButton}>加载失败</Alert>
-      ) : (
-        renderLocalFallback()
+      {removeAction && (
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', pb: 0.75 }}>
+          {removeAction}
+        </Box>
       )}
+      <Alert severity="error" action={retryButton}>加载失败</Alert>
     </>
+  ) : (
+    renderLocalFallback()
   );
 }

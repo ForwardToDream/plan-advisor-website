@@ -15,18 +15,6 @@ export const SELECTABLE_SEMESTERS: SemesterCode[] = ['2-2', '2-3', '3-1', '3-2',
 export type CourseBucket = 'core' | 'school_focus' | 'foreign_new' | 'project' | 'thesis';
 export type FutureImCurriculumTag = 'required' | 'elective' | null;
 
-export interface ImCoreCourse {
-  id: string;
-  code: string;
-  name: string;
-  credits: number;
-  lecHrs: number | null;
-  sem: SemesterCode;
-  sems?: SemesterCode[];
-  zeroLec?: boolean;
-  isGradBridging?: boolean;
-}
-
 export interface CuratedSchoolCourse {
   code: string;
   name: string;
@@ -161,7 +149,6 @@ export interface EvaluatedPlan {
   creditDelta: number; // total - 60
   bucketCredits: Record<CourseBucket, number>;
   bucketCounts: Record<CourseBucket, number>;
-  personalizedCredits: number; // school_focus + foreign_new + project (上.pdf p.367 注1 ≤50cr)
   practiceCredits: number; // strict conservative floor (excludes PE & foreign theory)
   practicePct: number;
   strictImOverlapCredits: number;
@@ -193,11 +180,6 @@ export interface UserPreferences {
     targetMajorCredits: number;
     thesisCredits: 10 | 13;
     projects: { title: string; credits: number }[];
-    coreSelection: {
-      maxCredits: number;
-      minWeightToConsider: number;
-      preferPracticeCore: boolean;
-    };
     foreignSelection: {
       targetCount: number;
     };
@@ -224,7 +206,6 @@ export interface UserPreferences {
     };
   };
   nonGeneralDefaultWeight: number;
-  coreCourseWeights: Record<string, PreferenceCourseWeight>;
   foreignCourseWeights: Record<string, number | PreferenceCourseWeight>;
   futureImCourseWeights: Record<string, PreferenceCourseWeight>;
 }

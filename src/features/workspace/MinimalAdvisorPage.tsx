@@ -30,7 +30,6 @@ import {
 } from '../../services/prefetchManager';
 import { CARD_CONTENT_SX, PAGE_CONTAINER_SX, WORKSPACE_GRID_SX } from '../../theme/layout';
 import { isCreditDisplayPass } from '../../services/smartSolver';
-import { CoreModuleCard } from './CoreModuleCard';
 import { ProjectModuleCard } from './ProjectModuleCard';
 import { FocusCoursesCard } from './FocusCoursesCard';
 import { ThesisModuleCard } from './ThesisModuleCard';
@@ -185,10 +184,9 @@ export const MinimalAdvisorPage: React.FC = () => {
         </Suspense>
       ) : (
         <Box sx={{ ...PAGE_CONTAINER_SX, pt: { xs: 1.8, sm: 2.5 } }}>
-          {/* Main 4 Modules (Left) + Live Summary & Handoff Widgets (Right sticky from md+ / 900px+) */}
+          {/* Main 3 Modules (Left) + Live Summary & Handoff Widgets (Right sticky from md+ / 900px+) */}
           <Box sx={WORKSPACE_GRID_SX}>
             <Stack spacing={2} sx={{ minWidth: 0, width: '100%' }}>
-              <CoreModuleCard />
               <ProjectModuleCard />
               <FocusCoursesCard />
               <ThesisModuleCard />
