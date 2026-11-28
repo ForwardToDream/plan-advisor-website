@@ -6,8 +6,7 @@ import {
 import { AdvisorRepository, restoreCatalogSchoolCourse } from '../services/advisorRepository';
 import {
   defaultProjectTitle,
-  getAllCoreManagedCodes,
-  getFixedMajorSchoolCodes,
+  getSelectedCoreCodes,
   normalizeSelectedCoreIds,
   stripExcludedSchoolDuplicates,
 } from '../services/smartSolver';
@@ -88,41 +87,42 @@ function normalizeCustomSchoolCourses(customSchoolCourses: AdvisorPlanState['cus
   );
 }
 
+function sanitizeSchoolFields(
+  selectedCoreCodes: Set<string>,
+  codes: string[],
+  semesters?: Record<string, SemesterCode>,
+  customs?: Record<string, CuratedSchoolCourse>,
+) {
+  const cleanCodes = stripExcludedSchoolDuplicates(
+    codes.filter((code) => !selectedCoreCodes.has(code)),
+  );
+  const keepSet = new Set(cleanCodes);
+  return {
+    schoolCourseCodes: cleanCodes,
+    schoolCourseSemesters: filterRecordByKey(semesters, (code) => keepSet.has(code)),
+    customSchoolCourses: normalizeCustomSchoolCourses(
+      filterRecordByKey(customs, (code) => keepSet.has(code)),
+    ),
+  };
+}
+
 export function restoreSavedPlan(
   saved: Partial<AdvisorPlanState> | undefined,
   fallbackPlanOrGetter: AdvisorPlanState | (() => AdvisorPlanState),
   foreignNamesById: Map<string, string> = getForeignNameMap(),
 ): AdvisorPlanState {
-  const coreManagedCodes = getAllCoreManagedCodes();
-  const fixedSchoolCodes = getFixedMajorSchoolCodes();
-  const sanitizeSchoolFields = (
-    codes: string[],
-    semesters?: Record<string, SemesterCode>,
-    customs?: Record<string, CuratedSchoolCourse>,
-  ) => {
-    const cleanCodes = stripExcludedSchoolDuplicates(
-      codes.filter((code) => !coreManagedCodes.has(code) && !fixedSchoolCodes.has(code)),
-    );
-    const keepSet = new Set(cleanCodes);
-    return {
-      schoolCourseCodes: cleanCodes,
-      schoolCourseSemesters: filterRecordByKey(semesters, (code) => keepSet.has(code)),
-      customSchoolCourses: normalizeCustomSchoolCourses(
-        filterRecordByKey(customs, (code) => keepSet.has(code)),
-      ),
-    };
-  };
-
   if (hasCompleteSavedPlan(saved)) {
     const complete = saved as AdvisorPlanState;
+    const normalizedCoreIds = normalizeSelectedCoreIds(complete.selectedCoreIds);
     const schoolFields = sanitizeSchoolFields(
+      getSelectedCoreCodes(normalizedCoreIds),
       complete.schoolCourseCodes,
       complete.schoolCourseSemesters,
       complete.customSchoolCourses,
     );
     return {
       activePresetId: complete.activePresetId === 'preference_auto' ? 'preference_auto' : null,
-      selectedCoreIds: normalizeSelectedCoreIds(complete.selectedCoreIds),
+      selectedCoreIds: normalizedCoreIds,
       preferPracticeCore: false,
       projects: normalizeRestoredProjects(complete.projects),
       foreignCourses: normalizeRestoredForeign(complete.foreignCourses, foreignNamesById),
@@ -135,7 +135,9 @@ export function restoreSavedPlan(
     typeof fallbackPlanOrGetter === 'function' ? fallbackPlanOrGetter() : fallbackPlanOrGetter;
   if (!saved || !Array.isArray(saved.selectedCoreIds)) return fallbackPlan;
 
+  const normalizedCoreIds = normalizeSelectedCoreIds(saved.selectedCoreIds);
   const schoolFields = sanitizeSchoolFields(
+    getSelectedCoreCodes(normalizedCoreIds),
     Array.isArray(saved.schoolCourseCodes) ? saved.schoolCourseCodes : fallbackPlan.schoolCourseCodes,
     saved.schoolCourseSemesters,
     saved.customSchoolCourses,
@@ -145,7 +147,7 @@ export function restoreSavedPlan(
     ...fallbackPlan,
     ...saved,
     activePresetId: saved.activePresetId === 'preference_auto' ? 'preference_auto' : null,
-    selectedCoreIds: normalizeSelectedCoreIds(saved.selectedCoreIds),
+    selectedCoreIds: normalizedCoreIds,
     preferPracticeCore: false,
     projects: Array.isArray(saved.projects)
       ? normalizeRestoredProjects(saved.projects)

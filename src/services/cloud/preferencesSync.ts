@@ -132,16 +132,11 @@ function mergeWeightDict(
   const result: Record<string, PreferenceCourseWeight> = { ...defaultsMap };
   if (!savedMap || typeof savedMap !== 'object') return result;
   for (const [key, rawVal] of Object.entries(savedMap)) {
+    const base = defaultsMap[key];
+    if (!base) continue;
     const weight = typeof rawVal === 'number' ? rawVal : rawVal?.weight;
     if (typeof weight !== 'number') continue;
-    const base = defaultsMap[key];
-    result[key] = base
-      ? { ...base, ...(typeof rawVal === 'object' ? rawVal : {}), weight }
-      : {
-          name: (typeof rawVal === 'object' && rawVal?.name) || key,
-          ...(typeof rawVal === 'object' ? rawVal : {}),
-          weight,
-        };
+    result[key] = { ...base, ...(typeof rawVal === 'object' ? rawVal : {}), weight };
   }
   return result;
 }

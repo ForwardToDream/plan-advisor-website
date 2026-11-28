@@ -29,18 +29,15 @@ import {
 } from '../../services/courseCatalog';
 import type { CourseCatalogRecord, CourseSource } from '../../services/courseCatalog';
 import {
-  getAllCoreManagedCodes,
-  getAuthoritativeCoreGroups,
-  getFixedMajorSchoolCodes,
-  getFixedMajorSchoolCourse,
+  getFixedCoreCourse,
   getSchoolConflictCodes,
-  isCoreManagedCourseCode,
-  isFixedMajorSchoolCourseCode,
+  getSelectedCoreCodes,
+  isFixedCoreCourseCode,
 } from '../../services/smartSolver';
 import { InfoTooltip } from '../../components/InfoTooltip';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { SEMESTER_LABELS } from '../../types/advisor';
-import type { ImCoreCourse, SemesterCode } from '../../types/advisor';
+import type { SemesterCode } from '../../types/advisor';
 import { SchoolCourseDetailContent } from './schoolDialog/SchoolCourseDetailView';
 import { SchoolCourseListView } from './schoolDialog/SchoolCourseListView';
 import {
@@ -52,16 +49,14 @@ import {
 } from './schoolDialog/schoolCatalogHelpers';
 import type { SchoolDialogView } from './schoolDialog/schoolCatalogHelpers';
 
-/** Modal browser and detail viewer for school courses, core equivalents, and unlinked records. */
+/** Modal browser and detail viewer for school courses, core courses, and unlinked records. */
 export function SchoolCourseDialog({
   initialCode,
   initialSemester,
-  coreCourse,
   onClose,
 }: {
   initialCode?: string;
   initialSemester?: SemesterCode;
-  coreCourse?: ImCoreCourse;
   onClose: () => void;
 }) {
   const { state, dispatch } = useAdvisor();
@@ -131,9 +126,10 @@ export function SchoolCourseDialog({
     () => new Map((catalog?.courses ?? []).map((item) => [item.code, item])),
     [catalog],
   );
-  const coreManagedCodes = useMemo(() => getAllCoreManagedCodes(), []);
-  const fixedSchoolCodes = useMemo(() => getFixedMajorSchoolCodes(), []);
-  const coreGroups = useMemo(() => getAuthoritativeCoreGroups(), []);
+  const selectedCoreCodes = useMemo(
+    () => getSelectedCoreCodes(state.plan.selectedCoreIds),
+    [state.plan.selectedCoreIds],
+  );
   const selected = useMemo(
     () => new Set(state.plan.schoolCourseCodes),
     [state.plan.schoolCourseCodes],
@@ -149,7 +145,7 @@ export function SchoolCourseDialog({
     [state.preferences],
   );
   const isBrowsableCode = (code: string) =>
-    !(selected.has(code) || coreManagedCodes.has(code) || fixedSchoolCodes.has(code));
+    !(selected.has(code) || selectedCoreCodes.has(code));
 
   const planResults = useMemo(() => {
     if (view !== 'plan') return [];
@@ -171,7 +167,7 @@ export function SchoolCourseDialog({
         ].filter(Boolean).join(' · '),
       }))
       .sort(compareCourses);
-  }, [compareCourses, coreManagedCodes, fixedSchoolCodes, normalizedQuery, planPool, selected, semester, view]);
+  }, [compareCourses, normalizedQuery, planPool, selected, selectedCoreCodes, semester, view]);
 
   const catalogResults = useMemo(() => {
     if (view !== 'catalog' || !catalog) return [];
@@ -196,7 +192,7 @@ export function SchoolCourseDialog({
         ].filter(Boolean).join(' · '),
       }))
       .sort(compareCourses);
-  }, [catalog, compareCourses, coreManagedCodes, fixedSchoolCodes, normalizedQuery, selected, semester, view]);
+  }, [catalog, compareCourses, normalizedQuery, selected, selectedCoreCodes, semester, view]);
 
   const unlinkedResults = useMemo(() => {
     if (view !== 'unlinked' || !unlinked) return [];
@@ -249,11 +245,11 @@ export function SchoolCourseDialog({
       && (knownCredits === null || knownCredits === undefined || knownCredits <= 0);
     const addLabel = semester ? `加入${SEMESTER_LABELS[semester]}` : '加入';
 
-    if (isFixedMajorSchoolCourseCode(code)) {
+    if (isFixedCoreCourseCode(code)) {
       return <Chip size="small" label="已完成" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />;
     }
-    if (coreCourse || isCoreManagedCourseCode(code)) {
-      return <Chip size="small" label="核心课" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />;
+    if (selectedCoreCodes.has(code)) {
+      return <Chip size="small" label="已选核心课" color="primary" variant="outlined" sx={{ height: 22, fontSize: 11 }} />;
     }
     if (!selected.has(code) && schoolConflicts.has(code)) {
       return (
@@ -321,13 +317,9 @@ export function SchoolCourseDialog({
 
   const retryButton = <Button size="small" onClick={() => setRetry((current) => current + 1)}>重试</Button>;
   const catalogMatch = detailCode ? catalogByCode.get(detailCode) : undefined;
-  const activeFixedCourse = detailCode ? getFixedMajorSchoolCourse(detailCode) : undefined;
-  const activeCoreGroup = detailCode
-    ? coreGroups.find(
-        (group) =>
-          group.code === detailCode ||
-          group.members.some((m) => m.id === coreCourse?.id || m.regularCode === detailCode),
-      )
+  const activeFixedCore = detailCode ? getFixedCoreCourse(detailCode) : undefined;
+  const activeCoreCourse = detailCode
+    ? AdvisorRepository.getImCoreCourses().find((item) => item.code === detailCode)
     : undefined;
   const localDetailCourse = detailCode
     ? (planPoolByCode.get(detailCode) ?? state.plan.customSchoolCourses?.[detailCode])
@@ -335,7 +327,7 @@ export function SchoolCourseDialog({
   const title = detailCode
     ? (course?.code === detailCode
         ? course.name
-        : activeCoreGroup?.name ?? activeFixedCourse?.name ?? localDetailCourse?.name ?? catalogMatch?.name ?? '课程详情')
+        : activeFixedCore?.name ?? activeCoreCourse?.name ?? localDetailCourse?.name ?? catalogMatch?.name ?? '课程详情')
     : '校内课程';
 
   return (
@@ -372,8 +364,8 @@ export function SchoolCourseDialog({
             course={course}
             detailError={detailError}
             retryButton={retryButton}
-            activeCoreGroup={activeCoreGroup}
-            activeFixedCourse={activeFixedCourse}
+            activeFixedCore={activeFixedCore}
+            activeCoreCourse={activeCoreCourse}
             localDetailCourse={localDetailCourse}
             themeMode={state.themeMode}
           />

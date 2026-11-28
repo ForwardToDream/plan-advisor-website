@@ -5,8 +5,8 @@ import {
   buildDefaultPresetPlan,
   CORE_CREDIT_CAP,
   evaluateAdvisorPlan,
-  FIXED_MAJOR_SCHOOL_CREDITS,
-  getAllCoreManagedCodes,
+  FIXED_CORE_CREDITS,
+  getSelectedCoreCodes,
   IM_OVERLAP_RANKING_MIN_CREDITS,
   rebalanceSchoolCoursesForPlan,
 } from '../smartSolver';
@@ -32,16 +32,17 @@ describe('smartSolver', () => {
     expect(evaluated.isExact60).toBe(true);
     expect(evaluated.totalMajorCredits).toBe(60);
     expect(evaluated.bucketCounts.foreign_new).toBe(prefs.goals.foreignSelection.targetCount);
+    expect(evaluated.bucketCredits.core).toBeGreaterThanOrEqual(FIXED_CORE_CREDITS);
     expect(evaluated.bucketCredits.core).toBeLessThanOrEqual(CORE_CREDIT_CAP);
     expect(evaluated.practiceCredits).toBeGreaterThanOrEqual(37.5);
     expect(evaluated.strictImOverlapCredits).toBeGreaterThanOrEqual(IM_OVERLAP_RANKING_MIN_CREDITS);
 
-    // 理论力学C (3cr) is fixed inside school_focus, leaving 57cr for balancing
+    // 理论力学C (3cr) is fixed inside core bucket, occupying 3cr of the 10cr cap and leaving 57cr for balancing
     const fixedMechanics = evaluated.courses.find((c) => c.code === '1000326411010');
     expect(fixedMechanics).toMatchObject({
-      bucket: 'school_focus',
+      bucket: 'core',
       name: '理论力学C',
-      credits: FIXED_MAJOR_SCHOOL_CREDITS,
+      credits: FIXED_CORE_CREDITS,
       sem: '1-1~2-1',
       practiceCredits: 0,
       countsAsImOverlap: true,
@@ -185,7 +186,7 @@ describe('smartSolver', () => {
     const overloaded: AdvisorPlanState = {
       ...basePlan,
       thesisCredits: 13,
-      selectedCoreIds: ['im_core_ctrl', 'im_core_sens', 'im_core_dig', 'im_core_mfg'], // 9.5 cr
+      selectedCoreIds: ['1000305411250', '1000326411000'], // 3cr fixed + 4cr + 3cr = 10 cr
       projects: [
         { id: 'p1', title: '1', credits: 6 },
         { id: 'p2', title: '2', credits: 6 },
@@ -240,24 +241,29 @@ describe('smartSolver', () => {
     expect(evaluated.courses.find((c) => c.id === updated.foreignCourses[0].id)?.sem).toBe('3-3');
   });
 
-  it('uses authoritative (未) core identities, excludes all core codes from school pool, and keeps vehicle perception mutual exclusion', () => {
+  it('enforces core/school bidirectional mutual exclusion while allowing unselected core courses in school_focus', () => {
     const base = AdvisorRepository.getUserPreferences();
     const defaultPlan = buildDefaultPresetPlan(base);
-    const coreManaged = getAllCoreManagedCodes();
+    const selectedCoreCodes = getSelectedCoreCodes(defaultPlan.selectedCoreIds);
 
-    expect(defaultPlan.schoolCourseCodes.some((code) => coreManaged.has(code))).toBe(false);
+    // Same course never appears in both core and schoolCourseCodes
+    expect(defaultPlan.schoolCourseCodes.some((code) => selectedCoreCodes.has(code))).toBe(false);
     const evaluated = evaluateAdvisorPlan(defaultPlan);
     expect(evaluated.isExact60).toBe(true);
-    expect(evaluated.courses.some((c) => c.bucket === 'core' && c.code === '1000305450340' && c.credits === 4)).toBe(true);
 
-    // Selecting ctrl + sens evaluates to a single merged 4cr 智能测控系统(未)
-    const mergedEval = evaluateAdvisorPlan({
+    // An unselected core course can be placed into school_focus directly
+    const unselectedCore = AdvisorRepository.getImCoreCourses().find(
+      (core) => !selectedCoreCodes.has(core.code) && !defaultPlan.schoolCourseCodes.includes(core.code),
+    )!;
+    const withCoreAsSchool = evaluateAdvisorPlan({
       ...defaultPlan,
-      selectedCoreIds: ['im_core_ctrl', 'im_core_sens'],
+      schoolCourseCodes: [...defaultPlan.schoolCourseCodes, unselectedCore.code],
     });
-    expect(mergedEval.courses.filter((c) => c.code === '1000305411250')).toEqual([
-      expect.objectContaining({ bucket: 'core', name: '智能测控系统(未)', credits: 4 }),
-    ]);
+    expect(withCoreAsSchool.courses).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ bucket: 'school_focus', code: unselectedCore.code }),
+      ]),
+    );
 
     // Even if both 1000305410960 and 2040330079 are strongly boosted, solver never selects both
     const boosted = clonePrefs(base);

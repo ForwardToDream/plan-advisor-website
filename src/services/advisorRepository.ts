@@ -45,7 +45,7 @@ export function restoreCatalogSchoolCourse(code: string, saved: CuratedSchoolCou
 }
 
 export function getSchoolCourseWeight(prefs: UserPreferences, code: string): number {
-  const entry = prefs.futureImCourseWeights[code];
+  const entry = prefs.futureImCourseWeights[code] ?? prefs.coreCourseWeights[code];
   return entry?.weight ?? prefs.nonGeneralDefaultWeight;
 }
 

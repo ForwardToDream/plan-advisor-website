@@ -6,11 +6,10 @@ import {
 } from '../../types/advisor';
 import { AdvisorRepository, getSchoolCourseWeight } from '../advisorRepository';
 import {
-  getAllCoreManagedCodes,
   getCourseOptions,
-  getFixedMajorSchoolCodes,
   getFixedNonMajorLoad,
   getSchoolConflictCodes,
+  getSelectedCoreCodes,
   SCHOOL_MUTUAL_EXCLUSION_GROUPS,
 } from './constants';
 import { evaluateAdvisorPlan } from './planEvaluator';
@@ -348,8 +347,7 @@ export function autoBalanceSchoolPlan(
     };
   }
 
-  const occupied = new Set(getAllCoreManagedCodes());
-  for (const code of getFixedMajorSchoolCodes()) occupied.add(code);
+  const occupied = getSelectedCoreCodes(plan.selectedCoreIds);
   for (const code of plan.schoolCourseCodes) occupied.add(code);
   for (const conflictCode of getSchoolConflictCodes(plan.schoolCourseCodes)) {
     occupied.add(conflictCode);
@@ -422,8 +420,7 @@ export function rebalanceSchoolCoursesForPlan(
     };
   }
 
-  const occupied = new Set(getAllCoreManagedCodes());
-  for (const code of getFixedMajorSchoolCodes()) occupied.add(code);
+  const occupied = getSelectedCoreCodes(plan.selectedCoreIds);
   const schoolPool = AdvisorRepository.getCuratedSchoolPool();
   const schoolPoolByCode = new Map(schoolPool.map((c) => [c.code, c]));
   const candidates = schoolPool.filter((c) => !occupied.has(c.code));

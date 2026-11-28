@@ -17,18 +17,14 @@ export type FutureImCurriculumTag = 'required' | 'elective' | null;
 
 export interface ImCoreCourse {
   id: string;
+  code: string;
   name: string;
-  regularCode: string;
-  regularCredits: number;
-  regularLecHrs: number;
-  regularSem: SemesterCode;
-  futureCode: string;
-  futureName: string;
-  futureCredits: number;
-  futureLecHrs: number | null;
-  futureSem: SemesterCode;
-  futureZeroLec?: boolean;
-  mergedGroupId?: string;
+  credits: number;
+  lecHrs: number | null;
+  sem: SemesterCode;
+  sems?: SemesterCode[];
+  zeroLec?: boolean;
+  isGradBridging?: boolean;
 }
 
 export interface CuratedSchoolCourse {

@@ -62,9 +62,9 @@ export function buildCustomSchoolCourse(
   const programs = Array.isArray(record.summary.programs)
     ? record.summary.programs.map(String)
     : [];
-  const countsAsImOverlap = programs.some(
-    (program) => program.includes('智能制造工程专业') && !program.includes('未来技术'),
-  );
+  const countsAsImOverlap =
+    AdvisorRepository.getFutureImCurriculumTag(record.code) !== null ||
+    programs.some((program) => program.includes('智能制造工程（未来技术班）'));
   const isGradBridging =
     /^[23]/.test(record.code) ||
     Boolean(record.level && (record.level.includes('研') || record.level.includes('博')));

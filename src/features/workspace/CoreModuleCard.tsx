@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState } from 'react';
+import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
   Box,
   Card,
@@ -17,24 +17,31 @@ import { loadSchoolCourseDialog, preloadSchoolDetail } from '../../services/pref
 import { InfoTooltip } from '../../components/InfoTooltip';
 import { CARD_CONTENT_SX } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
-import type { ImCoreCourse } from '../../types/advisor';
 import {
   computeCoreCredits,
   CORE_CREDIT_CAP,
+  FIXED_CORE_COURSES,
   normalizeSelectedCoreIds,
-  resolveCoreCourse,
 } from '../../services/smartSolver';
 
 const SchoolCourseDialog = lazy(() =>
   loadSchoolCourseDialog().then((m) => ({ default: m.SchoolCourseDialog })),
 );
 
+/** Major core course selector including fixed completed courses and PDF core electives. */
 export const CoreModuleCard: React.FC = React.memo(() => {
   const { state, dispatch } = useAdvisor();
-  const [detailCore, setDetailCore] = useState<ImCoreCourse | null>(null);
+  const [detailCode, setDetailCode] = useState<string | null>(null);
 
   const cores = AdvisorRepository.getImCoreCourses();
-  const normalizedSelected = new Set(normalizeSelectedCoreIds(state.plan.selectedCoreIds));
+  const normalizedSelected = useMemo(
+    () => new Set(normalizeSelectedCoreIds(state.plan.selectedCoreIds)),
+    [state.plan.selectedCoreIds],
+  );
+  const selectedSchoolCodes = useMemo(
+    () => new Set(state.plan.schoolCourseCodes),
+    [state.plan.schoolCourseCodes],
+  );
   const coreCredits = computeCoreCredits(state.plan.selectedCoreIds);
   const remainingCap = Number((CORE_CREDIT_CAP - coreCredits).toFixed(2));
 
@@ -62,7 +69,6 @@ export const CoreModuleCard: React.FC = React.memo(() => {
           </Stack>
         </Stack>
 
-        {/* All 8 core entries preserved with explicit detail icon + checkbox and dual identity */}
         <Box
           sx={{
             display: 'grid',
@@ -73,19 +79,98 @@ export const CoreModuleCard: React.FC = React.memo(() => {
             gap: { xs: 1, sm: 1.2 },
           }}
         >
+          {FIXED_CORE_COURSES.map((fixed) => (
+            <Box
+              key={fixed.code}
+              sx={{
+                px: { xs: 1.25, sm: 1.4 },
+                py: { xs: 1.1, sm: 1.2 },
+                borderRadius: 2,
+                border: 1.5,
+                borderColor: 'primary.main',
+                bgcolor: 'action.selected',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 0.75,
+                minWidth: 0,
+              }}
+            >
+              <Stack spacing={0.45} sx={{ flex: 1, minWidth: 0 }}>
+                <Stack direction="row" alignItems="center" flexWrap="wrap" columnGap={0.55} rowGap={0.25}>
+                  <Typography
+                    variant="body2"
+                    fontWeight={700}
+                    color="primary.main"
+                    sx={{ lineHeight: 1.3, fontSize: { xs: 13, sm: 13.5 }, wordBreak: 'break-word' }}
+                  >
+                    {fixed.name}
+                  </Typography>
+                  <Chip
+                    size="small"
+                    label="已完成"
+                    color="primary"
+                    variant="outlined"
+                    sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
+                  />
+                </Stack>
+
+                <Stack direction="row" alignItems="center" spacing={0.65} flexWrap="wrap" useFlexGap>
+                  <Chip
+                    size="small"
+                    label={`${fixed.credits} cr`}
+                    color="primary"
+                    variant="filled"
+                    sx={{ height: 20, fontSize: 10.5, fontFamily: 'monospace', fontWeight: 800 }}
+                  />
+                  <Typography variant="caption" color="text.secondary" noWrap sx={{ fontSize: 11 }}>
+                    {fixed.termLabel} · {fixed.lecHrs}h
+                  </Typography>
+                </Stack>
+              </Stack>
+
+              <Stack direction="row" alignItems="center" spacing={0.25} sx={{ flexShrink: 0 }}>
+                <Tooltip title="详情">
+                  <IconButton
+                    size="small"
+                    aria-label={`查看 ${fixed.name} 详情`}
+                    onClick={() => setDetailCode(fixed.code)}
+                    onPointerEnter={() => preloadSchoolDetail(fixed.code)}
+                    onFocus={() => preloadSchoolDetail(fixed.code)}
+                  >
+                    <InfoOutlinedIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
+                <InfoTooltip title={`已完成核心课，固定计入 ${fixed.credits} 学分`}>
+                  <span>
+                    <Checkbox
+                      size="small"
+                      checked
+                      disabled
+                      inputProps={{ 'aria-label': `已完成 ${fixed.name}（固定计入）` }}
+                      sx={{ p: 0.5 }}
+                    />
+                  </span>
+                </InfoTooltip>
+              </Stack>
+            </Box>
+          ))}
+
           {cores.map((core) => {
             const selected = normalizedSelected.has(core.id);
-            const resolved = resolveCoreCourse(core);
+            const inSchoolPlan = !selected && selectedSchoolCodes.has(core.code);
             const wouldExceed =
-              !selected && Number((coreCredits + resolved.credits).toFixed(2)) > CORE_CREDIT_CAP;
+              !selected && Number((coreCredits + core.credits).toFixed(2)) > CORE_CREDIT_CAP;
+            const isDisabled = inSchoolPlan || wouldExceed;
+            const semText = (core.sems ?? [core.sem]).map((s) => SEMESTER_LABELS[s]).join('/');
 
             const checkboxControl = (
               <Checkbox
                 size="small"
                 checked={selected}
-                disabled={wouldExceed}
+                disabled={isDisabled}
                 onChange={() => {
-                  if (!wouldExceed || selected) {
+                  if (!isDisabled || selected) {
                     dispatch({ type: 'TOGGLE_CORE', coreId: core.id });
                   }
                 }}
@@ -93,6 +178,10 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                 sx={{ p: 0.5 }}
               />
             );
+
+            const disabledReason = inSchoolPlan
+              ? '已在校内课中选中，移出后可选为核心课'
+              : `已达 ${CORE_CREDIT_CAP} 学分上限（当前 ${coreCredits} cr，余 ${remainingCap} cr）`;
 
             return (
               <Box
@@ -102,10 +191,10 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                   py: { xs: 1.1, sm: 1.2 },
                   borderRadius: 2,
                   border: 1.5,
-                  borderStyle: wouldExceed ? 'dashed' : 'solid',
+                  borderStyle: isDisabled ? 'dashed' : 'solid',
                   borderColor: selected ? 'primary.main' : 'divider',
                   bgcolor: selected ? 'action.selected' : 'background.default',
-                  opacity: wouldExceed ? 0.56 : 1,
+                  opacity: isDisabled ? 0.56 : 1,
                   transition: 'border-color 0.14s ease, background-color 0.14s ease',
                   display: 'flex',
                   alignItems: 'center',
@@ -122,23 +211,31 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                       color={selected ? 'primary.main' : 'text.primary'}
                       sx={{ lineHeight: 1.3, fontSize: { xs: 13, sm: 13.5 }, wordBreak: 'break-word' }}
                     >
-                      {resolved.name}
-                    </Typography>
-                    <Typography variant="caption" color="text.disabled" sx={{ lineHeight: 1.3 }}>
-                      ·
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      sx={{ lineHeight: 1.3, wordBreak: 'break-word' }}
-                    >
                       {core.name}
                     </Typography>
-                    {resolved.mergedGroupId && (
+                    {core.isGradBridging && (
                       <Chip
                         size="small"
-                        label="合修"
+                        label="本研衔接"
                         color={selected ? 'primary' : 'default'}
+                        variant="outlined"
+                        sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
+                      />
+                    )}
+                    {core.zeroLec && (
+                      <Chip
+                        size="small"
+                        label="实践"
+                        color={selected ? 'primary' : 'default'}
+                        variant="outlined"
+                        sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
+                      />
+                    )}
+                    {inSchoolPlan && (
+                      <Chip
+                        size="small"
+                        label="已选校内课"
+                        color="info"
                         variant="outlined"
                         sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
                       />
@@ -148,14 +245,14 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                   <Stack direction="row" alignItems="center" spacing={0.65} flexWrap="wrap" useFlexGap>
                     <Chip
                       size="small"
-                      label={`${resolved.credits} cr`}
+                      label={`${core.credits} cr`}
                       color={selected ? 'primary' : 'default'}
                       variant={selected ? 'filled' : 'outlined'}
                       sx={{ height: 20, fontSize: 10.5, fontFamily: 'monospace', fontWeight: 800 }}
                     />
                     <Typography variant="caption" color="text.secondary" noWrap sx={{ fontSize: 11 }}>
-                      {SEMESTER_LABELS[resolved.sem]}
-                      {resolved.lecHrs !== null ? ` · ${resolved.lecHrs}h` : ''}
+                      {semText}
+                      {core.lecHrs !== null ? ` · ${core.lecHrs}h` : ''}
                     </Typography>
                   </Stack>
                 </Stack>
@@ -164,18 +261,16 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                   <Tooltip title="详情">
                     <IconButton
                       size="small"
-                      aria-label={`查看 ${resolved.name} 详情`}
-                      onClick={() => setDetailCore(core)}
-                      onPointerEnter={() => preloadSchoolDetail(resolved.code)}
-                      onFocus={() => preloadSchoolDetail(resolved.code)}
+                      aria-label={`查看 ${core.name} 详情`}
+                      onClick={() => setDetailCode(core.code)}
+                      onPointerEnter={() => preloadSchoolDetail(core.code)}
+                      onFocus={() => preloadSchoolDetail(core.code)}
                     >
                       <InfoOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
-                  {wouldExceed ? (
-                    <InfoTooltip
-                      title={`已达 ${CORE_CREDIT_CAP} 学分上限（当前 ${coreCredits} cr，余 ${remainingCap} cr）`}
-                    >
+                  {isDisabled ? (
+                    <InfoTooltip title={disabledReason}>
                       <span>{checkboxControl}</span>
                     </InfoTooltip>
                   ) : (
@@ -187,12 +282,11 @@ export const CoreModuleCard: React.FC = React.memo(() => {
           })}
         </Box>
 
-        {detailCore && (
+        {detailCode && (
           <Suspense fallback={null}>
             <SchoolCourseDialog
-              initialCode={resolveCoreCourse(detailCore).code}
-              coreCourse={detailCore}
-              onClose={() => setDetailCore(null)}
+              initialCode={detailCode}
+              onClose={() => setDetailCode(null)}
             />
           </Suspense>
         )}

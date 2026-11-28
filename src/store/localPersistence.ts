@@ -4,7 +4,8 @@ import {
   compactPreferencesForSync,
 } from '../services/cloudSync';
 
-export const STORAGE_KEY = 'dut_masterclass_advisor_minimal_v2';
+export const STORAGE_KEY = 'dut_masterclass_advisor_minimal_v3';
+const LEGACY_STORAGE_KEY = 'dut_masterclass_advisor_minimal_v2';
 
 export interface LocalWorkspaceSnapshot {
   themeMode: 'light' | 'dark';
@@ -17,6 +18,7 @@ export interface LocalWorkspaceSnapshot {
 
 export function readLocalSnapshot(): Partial<LocalWorkspaceSnapshot> | null {
   try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);

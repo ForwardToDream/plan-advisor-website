@@ -414,11 +414,12 @@ export const PreferenceEditorCard: React.FC = () => {
           <Box>
             {imCores.map((core) => {
               const weight = prefs.coreCourseWeights[core.id]?.weight ?? 0;
+              const semText = (core.sems ?? [core.sem]).map((s) => SEMESTER_LABELS[s]).join('/');
               return (
                 <WeightSliderRow
                   key={core.id}
                   title={core.name}
-                  subtitle={`${core.futureName} · ${core.futureCredits}cr · ${SEMESTER_LABELS[core.futureSem]}${core.mergedGroupId ? ' · 合修' : ''}`}
+                  subtitle={`${core.code} · ${core.credits}cr · ${semText}${core.isGradBridging ? ' · 本研衔接' : ''}${core.zeroLec ? ' · 实践' : ''}`}
                   value={weight}
                   onCommit={(next) =>
                     updatePrefs((prev) => ({

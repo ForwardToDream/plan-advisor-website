@@ -69,7 +69,7 @@ describe('cloudSync', () => {
     const edited = JSON.parse(JSON.stringify(defaults)) as UserPreferences;
     edited.goals.foreignSelection.targetCount = 3;
     edited.nonGeneralDefaultWeight = 25;
-    edited.coreCourseWeights.im_core_ctrl.weight = 42;
+    edited.coreCourseWeights['1000305411250'].weight = 42;
     edited.futureImCourseWeights['1001504410130'].weight = 12;
 
     const fullSize = JSON.stringify(edited).length;
@@ -80,8 +80,10 @@ describe('cloudSync', () => {
     const merged = mergePreferencesWithDefaults(compact);
     expect(merged.goals.foreignSelection.targetCount).toBe(3);
     expect(merged.nonGeneralDefaultWeight).toBe(25);
-    expect(merged.coreCourseWeights.im_core_ctrl.weight).toBe(42);
-    expect(merged.coreCourseWeights.im_core_ctrl.name).toBe(defaults.coreCourseWeights.im_core_ctrl.name);
+    expect(merged.coreCourseWeights['1000305411250'].weight).toBe(42);
+    expect(merged.coreCourseWeights['1000305411250'].name).toBe(
+      defaults.coreCourseWeights['1000305411250'].name,
+    );
     expect(merged.futureImCourseWeights['1001504410130'].weight).toBe(12);
     expect(merged.futureImCourseWeights['1001504410130'].name).toBe(
       defaults.futureImCourseWeights['1001504410130'].name,

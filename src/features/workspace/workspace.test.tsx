@@ -101,7 +101,8 @@ describe('MinimalAdvisorPage integration workflows', () => {
     });
 
     // Tap policy gate card to verify InfoTooltip works on single tap/click
-    await user.click(screen.getByText('实践'));
+    const practiceGateLabels = screen.getAllByText('实践');
+    await user.click(practiceGateLabels[practiceGateLabels.length - 1]);
     expect(await screen.findByText('严格实践 ≥ 37.5 学分（25%）')).toBeInTheDocument();
   }, 15000);
 
@@ -162,7 +163,8 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
     // Click first school course chip on the main workspace while catalog fetch is still unresolved
-    const schoolChip = document.querySelector('.MuiChip-clickable');
+    const schoolTable = screen.getByRole('table', { name: '按学期排列的校内课程' });
+    const schoolChip = schoolTable.querySelector('.MuiChip-clickable');
     expect(schoolChip).not.toBeNull();
     await user.click(schoolChip!);
 
@@ -242,56 +244,53 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.queryByLabelText('加载详细资料')).not.toBeInTheDocument();
   }, 15000);
 
-  it('uses explicit checkbox & detail icon on CoreModuleCard and links ctrl+sens merged pair', async () => {
+  it('uses explicit checkbox & detail icon on CoreModuleCard, keeps 理论力学C fixed in core, and removes 已完成 row from school table', async () => {
     const user = userEvent.setup();
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
+    // 理论力学C is fixed inside CoreModuleCard (checked + disabled) and absent from SchoolSemesterTable
+    const fixedCheckbox = screen.getByRole('checkbox', { name: '已完成 理论力学C（固定计入）' });
+    expect(fixedCheckbox).toBeChecked();
+    expect(fixedCheckbox).toBeDisabled();
+
+    const schoolTable = screen.getByRole('table', { name: '按学期排列的校内课程' });
+    const rowHeaders = Array.from(schoolTable.querySelectorAll('tbody th')).map((th) => th.textContent);
+    expect(rowHeaders[0]).toBe('大二下');
+    expect(rowHeaders).not.toContain('已完成');
+
+    // Clicking fixed core detail icon opens read-only detail dialog without add/remove buttons
+    await user.click(screen.getByRole('button', { name: '查看 理论力学C 详情' }));
+    expect(await screen.findByRole('heading', { name: '理论力学C' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '移出方案' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /加入/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+
     // Clicking card title text directly does NOT toggle selection
-    const fluidTitle = screen.getByText('流体力学与热工学');
-    const fluidCheckbox = screen.getByRole('checkbox', { name: '选择 流体力学与热工学' });
+    const fluidTitle = screen.getByText('流体力学与热工学（未）');
+    const fluidCheckbox = screen.getByRole('checkbox', { name: '选择 流体力学与热工学（未）' }) as HTMLInputElement;
     expect(fluidCheckbox).not.toBeChecked();
     await user.click(fluidTitle);
     expect(fluidCheckbox).not.toBeChecked();
 
-    // Toggling 智能控制系统 keeps 智能控制系统 and 智能检测技术 linked in lockstep
-    const ctrlCheckbox = screen.getByRole('checkbox', { name: '选择 智能控制系统' }) as HTMLInputElement;
-    const sensCheckbox = screen.getByRole('checkbox', { name: '选择 智能检测技术' }) as HTMLInputElement;
-    const initialChecked = ctrlCheckbox.checked;
-    expect(sensCheckbox.checked).toBe(initialChecked);
-    await user.click(ctrlCheckbox);
-    expect(ctrlCheckbox.checked).toBe(!initialChecked);
-    expect(sensCheckbox.checked).toBe(!initialChecked);
-    await user.click(ctrlCheckbox);
-    expect(ctrlCheckbox.checked).toBe(initialChecked);
-    expect(sensCheckbox.checked).toBe(initialChecked);
+    // Unchecking a selected core course works and restores cleanly on re-check
+    const robotExpCheckbox = screen.getByRole('checkbox', { name: '选择 智能机器人实验（未）' }) as HTMLInputElement;
+    if (robotExpCheckbox.checked) {
+      await user.click(robotExpCheckbox);
+      expect(robotExpCheckbox).not.toBeChecked();
+      await user.click(robotExpCheckbox);
+      expect(robotExpCheckbox).toBeChecked();
+    } else {
+      await user.click(fluidCheckbox);
+      expect(fluidCheckbox).toBeChecked();
+      await user.click(fluidCheckbox);
+      expect(fluidCheckbox).not.toBeChecked();
+    }
 
-    // Clicking detail icon opens SchoolCourseDialog showing authoritative (未) mapping banner
-    await user.click(screen.getByRole('button', { name: '查看 数字化设计及实践（未） 详情' }));
-    expect(await screen.findByRole('heading', { name: '数字化设计及实践（未）' })).toBeInTheDocument();
-    expect(screen.getByText('对应原课：数字化设计 · 1000305410060 · 3cr · 大二下')).toBeInTheDocument();
-  }, 15000);
-
-  it('renders fixed completed 理论力学C in 已完成 row above 大二下 as read-only and clickable for detail', async () => {
-    const user = userEvent.setup();
-    renderWorkspace();
-    expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
-
-    const schoolTable = screen.getByRole('table', { name: '按学期排列的校内课程' });
-    const rowHeaders = Array.from(schoolTable.querySelectorAll('tbody th')).map((th) => th.textContent);
-    expect(rowHeaders[0]).toBe('已完成');
-    expect(rowHeaders[1]).toBe('大二下');
-
-    const completedRow = schoolTable.querySelector('tbody tr')!;
-    expect(completedRow.textContent).toContain('理论力学C');
-    expect(completedRow.textContent).toContain('3 cr');
-    expect(completedRow.querySelector('.MuiChip-deleteIcon')).toBeNull();
-    expect(completedRow.querySelector('button[aria-label*="添加"]')).toBeNull();
-
-    await user.click(screen.getByText(/理论力学C/));
-    expect(await screen.findByRole('heading', { name: '理论力学C' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: '移出方案' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /加入/ })).not.toBeInTheDocument();
+    // Opening optional core detail directly shows no legacy 对应原课 mapping banner
+    await user.click(screen.getByRole('button', { name: '查看 智能测控系统(未) 详情' }));
+    expect(await screen.findByRole('heading', { name: '智能测控系统(未)' })).toBeInTheDocument();
+    expect(screen.queryByText(/对应原课：|合修替代：/)).not.toBeInTheDocument();
   }, 15000);
 
   it('unlocks Settings rebalance card only after holding the lock button for 5 seconds', async () => {

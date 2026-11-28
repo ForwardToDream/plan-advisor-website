@@ -11,10 +11,9 @@ import { resolveForeignSyllabus } from '../foreignSyllabus';
 import {
   CORE_CREDIT_CAP,
   defaultProjectTitle,
-  FIXED_MAJOR_SCHOOL_COURSES,
-  getAllCoreManagedCodes,
+  FIXED_CORE_COURSES,
   getConflictingSchoolCode,
-  getFixedMajorSchoolCodes,
+  getSelectedCoreCodes,
   IM_OVERLAP_RANKING_MIN_CREDITS,
   isCreditDisplayPass,
   PERSONALIZED_CREDIT_CAP,
@@ -30,27 +29,46 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
 
   const schoolByCode = new Map(schoolPool.map((s) => [s.code, s]));
   const foreignById = new Map(foreignPool.map((f) => [f.id, f]));
-  const coreManagedCodes = getAllCoreManagedCodes();
-  const fixedSchoolCodes = getFixedMajorSchoolCodes();
+  const selectedCoreCodes = getSelectedCoreCodes(plan.selectedCoreIds);
   const courses: SolvedCourse[] = [];
 
-  for (const group of resolveSelectedCoreCourses(plan.selectedCoreIds)) {
-    const legacyNames = group.members.map((m) => m.name).join(' + ');
+  for (const fixed of FIXED_CORE_COURSES) {
+    const college = AdvisorRepository.getSchoolCourseCollege(fixed.code, fixed.colleges);
     courses.push({
-      id: `core-${group.code}`,
+      id: `fixed-core-${fixed.code}`,
       bucket: 'core',
-      code: group.code,
-      name: group.name,
-      credits: group.credits,
-      sem: group.sem,
-      attr: '本科必修',
-      fixedLecHrs: group.lecHrs,
-      practiceCredits: group.zeroLec ? group.credits : 0,
+      code: fixed.code,
+      name: fixed.name,
+      credits: fixed.credits,
+      sem: fixed.sem,
+      attr: fixed.attr,
+      fixedLecHrs: fixed.lecHrs,
+      practiceCredits: fixed.practiceCredits,
+      countsAsImOverlap: fixed.countsAsImOverlap,
+      fixedCompleted: true,
+      note: [college?.name, fixed.termLabel, `讲授${fixed.lecHrs}h`, '固定计入'].filter(Boolean).join(' · '),
+    });
+  }
+
+  for (const core of resolveSelectedCoreCourses(plan.selectedCoreIds)) {
+    const hoursNote = core.zeroLec
+      ? '实践'
+      : core.lecHrs === null
+      ? undefined
+      : `讲授${core.lecHrs}h`;
+    courses.push({
+      id: `core-${core.code}`,
+      bucket: 'core',
+      code: core.code,
+      name: core.name,
+      credits: core.credits,
+      sem: core.sem,
+      attr: core.isGradBridging ? '本研衔接' : '本科必修',
+      fixedLecHrs: core.lecHrs,
+      practiceCredits: core.zeroLec ? core.credits : 0,
       countsAsImOverlap: true,
-      note:
-        group.members.length > 1
-          ? `控+测二合一（原：${legacyNames}）`
-          : `对应原核心课：${legacyNames}`,
+      isGradBridging: core.isGradBridging,
+      note: [hoursNote, core.isGradBridging ? '本研衔接' : undefined].filter(Boolean).join(' · ') || undefined,
     });
   }
 
@@ -103,29 +121,10 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
     });
   });
 
-  for (const fixed of FIXED_MAJOR_SCHOOL_COURSES) {
-    const college = AdvisorRepository.getSchoolCourseCollege(fixed.code, fixed.colleges);
-    courses.push({
-      id: `fixed-sc-${fixed.code}`,
-      bucket: 'school_focus',
-      code: fixed.code,
-      name: fixed.name,
-      credits: fixed.credits,
-      sem: fixed.sem,
-      attr: fixed.attr,
-      fixedLecHrs: fixed.lecHrs,
-      practiceCredits: fixed.practiceCredits,
-      countsAsImOverlap: fixed.countsAsImOverlap,
-      fixedCompleted: true,
-      note: [college?.name, fixed.termLabel, `讲授${fixed.lecHrs}h`, '固定计入'].filter(Boolean).join(' · '),
-    });
-  }
-
   let englishSchoolCount = 0;
-  let gradBridgingCredits = 0;
   const acceptedSchoolCodes: string[] = [];
   for (const code of plan.schoolCourseCodes) {
-    if (coreManagedCodes.has(code) || fixedSchoolCodes.has(code)) continue;
+    if (selectedCoreCodes.has(code)) continue;
     if (getConflictingSchoolCode(code, acceptedSchoolCodes)) continue;
     const sc = schoolByCode.get(code) ?? plan.customSchoolCourses?.[code];
     if (!sc) continue;
@@ -134,7 +133,6 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
     const college = AdvisorRepository.getSchoolCourseCollege(code, sc.colleges);
     const hoursNote = sc.zeroLec ? '实验实践' : sc.lecHrs === null ? undefined : `讲授${sc.lecHrs}h`;
     if (sc.isEnglish) englishSchoolCount += 1;
-    if (sc.isGradBridging) gradBridgingCredits = Number((gradBridgingCredits + sc.credits).toFixed(2));
     courses.push({
       id: `sc-${sc.code}`,
       bucket: 'school_focus',
@@ -182,12 +180,14 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
 
   let majorPracticeCr = 0;
   let overlapAdded = 0;
+  let gradBridgingCredits = 0;
 
   for (const c of courses) {
     bucketCredits[c.bucket] = Number((bucketCredits[c.bucket] + c.credits).toFixed(2));
     bucketCounts[c.bucket] += 1;
     majorPracticeCr += c.practiceCredits;
     if (c.countsAsImOverlap) overlapAdded += c.credits;
+    if (c.isGradBridging) gradBridgingCredits = Number((gradBridgingCredits + c.credits).toFixed(2));
   }
 
   const totalMajorCredits = Number(courses.reduce((s, c) => s + c.credits, 0).toFixed(2));

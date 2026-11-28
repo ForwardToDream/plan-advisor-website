@@ -27,9 +27,7 @@ interface SocketAttachment {
   clientId?: string;
 }
 
-const LEGACY_KV_KEY = 'workspace:v1';
-const LEGACY_DO_NAME = 'default';
-const ACTIVE_DO_NAME = 'workspace-apac-v1';
+const ACTIVE_DO_NAME = 'workspace-apac-v2';
 const ROOM_ROW_ID = 'default';
 
 export class WorkspaceRoom extends DurableObject<Env> {
@@ -85,56 +83,6 @@ export class WorkspaceRoom extends DurableObject<Env> {
       };
       this.cachedRecord = loaded;
       return loaded;
-    }
-
-    // One-time migration from legacy DO ('default') when running in APAC instance
-    const legacyDoId = this.env.WORKSPACE_ROOM.idFromName(LEGACY_DO_NAME);
-    if (this.ctx.id.toString() !== legacyDoId.toString()) {
-      try {
-        const legacyRes = await this.env.WORKSPACE_ROOM.get(legacyDoId).fetch(
-          new Request('https://internal/api/state?raw=1'),
-        );
-        if (legacyRes.ok) {
-          const body = (await legacyRes.json()) as { exists?: boolean; data?: StoredWorkspace | null };
-          if (body?.exists && body.data?.plan && typeof body.data.plan === 'object') {
-            const migrated: StoredWorkspace = {
-              plan: body.data.plan,
-              settings: body.data.settings,
-              preferences: body.data.preferences,
-              revision: typeof body.data.revision === 'number' ? body.data.revision : 1,
-              updatedAt:
-                typeof body.data.updatedAt === 'string'
-                  ? body.data.updatedAt
-                  : new Date().toISOString(),
-            };
-            this.writeRecord(migrated);
-            console.log(
-              JSON.stringify({ message: 'migrated workspace from legacy DO to APAC DO', revision: migrated.revision }),
-            );
-            return migrated;
-          }
-        }
-      } catch (err) {
-        console.error(JSON.stringify({ message: 'legacy DO migration check failed', error: String(err) }));
-      }
-    }
-
-    // Fallback one-time migration from legacy Workers KV ('workspace:v1')
-    if (this.env.ADVISOR_STORAGE) {
-      const legacy = await this.env.ADVISOR_STORAGE.get<StoredWorkspace>(LEGACY_KV_KEY, 'json');
-      if (legacy && typeof legacy === 'object' && legacy.plan && typeof legacy.plan === 'object') {
-        const migrated: StoredWorkspace = {
-          plan: legacy.plan,
-          settings: legacy.settings,
-          preferences: legacy.preferences,
-          revision: typeof legacy.revision === 'number' ? legacy.revision : 1,
-          updatedAt:
-            typeof legacy.updatedAt === 'string' ? legacy.updatedAt : new Date().toISOString(),
-        };
-        this.writeRecord(migrated);
-        console.log(JSON.stringify({ message: 'migrated workspace from KV to DO SQLite', revision: migrated.revision }));
-        return migrated;
-      }
     }
 
     this.cachedRecord = null;

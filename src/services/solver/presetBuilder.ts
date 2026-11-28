@@ -1,20 +1,18 @@
 import {
   AdvisorPlanState,
   ForeignTrackCourse,
+  ImCoreCourse,
   SemesterCode,
   UserPreferences,
 } from '../../types/advisor';
 import { AdvisorRepository, getForeignCourseWeight } from '../advisorRepository';
 import {
-  type AuthoritativeCoreGroup,
   defaultProjectTitle,
-  FIXED_MAJOR_SCHOOL_CREDITS,
-  FIXED_MAJOR_SCHOOL_OVERLAP_CREDITS,
-  FIXED_MAJOR_SCHOOL_PRACTICE_CREDITS,
-  getAllCoreManagedCodes,
-  getAuthoritativeCoreGroups,
-  getFixedMajorSchoolCodes,
+  FIXED_CORE_CREDITS,
+  FIXED_CORE_OVERLAP_CREDITS,
+  FIXED_CORE_PRACTICE_CREDITS,
   getFixedNonMajorLoad,
+  isFixedCoreCourseCode,
   normalizeSelectedCoreIds,
 } from './constants';
 import { solveSchoolSubset } from './schoolOptimizer';
@@ -75,17 +73,6 @@ function generateTopForeignCombinations(
   return combos.slice(0, maxCombos).map((c) => c.items);
 }
 
-function getCoreGroupWeight(group: AuthoritativeCoreGroup, prefs: UserPreferences): number {
-  let weightedSum = 0;
-  let weightCredits = 0;
-  for (const member of group.members) {
-    const w = prefs.coreCourseWeights[member.id]?.weight ?? 0;
-    weightedSum += member.regularCredits * w;
-    weightCredits += member.regularCredits;
-  }
-  return weightCredits > 0 ? weightedSum / weightCredits : 0;
-}
-
 /** Build the single built-in preset automatically by solving the active preferences. */
 export function buildDefaultPresetPlan(
   prefs: UserPreferences = AdvisorRepository.getUserPreferences(),
@@ -93,11 +80,9 @@ export function buildDefaultPresetPlan(
   const cached = defaultPresetCache.get(prefs);
   if (cached) return clonePlan(cached);
 
-  const coreGroups = getAuthoritativeCoreGroups();
-  const coreManagedCodes = getAllCoreManagedCodes();
-  const fixedSchoolCodes = getFixedMajorSchoolCodes();
+  const cores = AdvisorRepository.getImCoreCourses();
   const schoolPool = AdvisorRepository.getCuratedSchoolPool().filter(
-    (c) => !coreManagedCodes.has(c.code) && !fixedSchoolCodes.has(c.code),
+    (c) => !isFixedCoreCourseCode(c.code),
   );
   const foreignPool = AdvisorRepository.getForeignTrackPool();
   const brief = AdvisorRepository.getStudentBrief();
@@ -118,11 +103,11 @@ export function buildDefaultPresetPlan(
   const seniorSems = new Set(prefs.goals.seniorYearAvoidance.semesters);
 
   const thesisCredits = prefs.goals.thesisCredits;
-  const eligibleCoreGroups = coreGroups
-    .map((group) => ({ group, weight: getCoreGroupWeight(group, prefs) }))
+  const eligibleCores = cores
+    .map((core) => ({ core, weight: prefs.coreCourseWeights[core.id]?.weight ?? 0 }))
     .filter(({ weight }) => weight >= prefs.goals.coreSelection.minWeightToConsider)
     .sort((a, b) => b.weight - a.weight)
-    .slice(0, 5);
+    .slice(0, 6);
 
   type PolishParams = {
     candidates: ReturnType<typeof AdvisorRepository.getCuratedSchoolPool>;
@@ -138,7 +123,7 @@ export function buildDefaultPresetPlan(
   let bestChosen = new Map<string, SemesterCode>();
   let bestPolishParams: PolishParams | null = null;
 
-  const subsetCount = 1 << eligibleCoreGroups.length;
+  const subsetCount = 1 << eligibleCores.length;
   for (const allowEmptyMask of subsetCount > 1 ? [false, true] : [true]) {
     if (allowEmptyMask && bestPolishParams !== null) break;
     for (const foreignCombo of foreignCombos) {
@@ -156,23 +141,21 @@ export function buildDefaultPresetPlan(
       for (let mask = 0; mask < subsetCount; mask++) {
         if (!allowEmptyMask && mask === 0) continue;
         if (allowEmptyMask && mask !== 0) continue;
-        const selectedGroups: { group: AuthoritativeCoreGroup; weight: number }[] = [];
-        for (let bit = 0; bit < eligibleCoreGroups.length; bit++) {
-          if (mask & (1 << bit)) selectedGroups.push(eligibleCoreGroups[bit]);
+        const selectedCores: { core: ImCoreCourse; weight: number }[] = [];
+        for (let bit = 0; bit < eligibleCores.length; bit++) {
+          if (mask & (1 << bit)) selectedCores.push(eligibleCores[bit]);
         }
-        const coreCredits = Number(
-          selectedGroups.reduce((sum, entry) => sum + entry.group.credits, 0).toFixed(2),
+        const selectedCoreCredits = Number(
+          selectedCores.reduce((sum, entry) => sum + entry.core.credits, 0).toFixed(2),
         );
-        if (coreCredits > prefs.goals.coreSelection.maxCredits) continue;
+        const totalCoreCredits = Number((FIXED_CORE_CREDITS + selectedCoreCredits).toFixed(2));
+        if (totalCoreCredits > prefs.goals.coreSelection.maxCredits) continue;
 
-        const coreIds = normalizeSelectedCoreIds(
-          selectedGroups.flatMap((entry) => entry.group.members.map((m) => m.id)),
-        );
+        const coreIds = normalizeSelectedCoreIds(selectedCores.map((entry) => entry.core.id));
         const remainingSchoolCr = Number(
           (
             prefs.goals.targetMajorCredits -
-            FIXED_MAJOR_SCHOOL_CREDITS -
-            coreCredits -
+            totalCoreCredits -
             projectCredits -
             foreignCredits -
             thesisCredits
@@ -183,10 +166,10 @@ export function buildDefaultPresetPlan(
         const baseSemLoad = getFixedNonMajorLoad(prefs.goals.mainSemesterBalance.includeFixedNonMajor);
         let corePracticeCr = 0;
         let coreScore = 0;
-        for (const { group, weight } of selectedGroups) {
-          baseSemLoad[group.sem] = (baseSemLoad[group.sem] ?? 0) + group.credits;
-          if (group.zeroLec) corePracticeCr += group.credits;
-          coreScore += group.credits * weight;
+        for (const { core, weight } of selectedCores) {
+          baseSemLoad[core.sem] = (baseSemLoad[core.sem] ?? 0) + core.credits;
+          if (core.zeroLec) corePracticeCr += core.credits;
+          coreScore += core.credits * weight;
         }
         for (const f of foreignCombo) {
           baseSemLoad[f.recommendedSem] = (baseSemLoad[f.recommendedSem] ?? 0) + f.credits;
@@ -196,7 +179,7 @@ export function buildDefaultPresetPlan(
           0,
           prefs.goals.policyGoals.minPracticeCredits -
             (brief.basePracticeCredits +
-              FIXED_MAJOR_SCHOOL_PRACTICE_CREDITS +
+              FIXED_CORE_PRACTICE_CREDITS +
               projectCredits +
               thesisCredits +
               corePracticeCr),
@@ -205,13 +188,16 @@ export function buildDefaultPresetPlan(
           0,
           prefs.goals.policyGoals.targetImOverlapCredits -
             (brief.baseStrictImOverlapCredits +
-              FIXED_MAJOR_SCHOOL_OVERLAP_CREDITS +
-              coreCredits +
+              FIXED_CORE_OVERLAP_CREDITS +
+              selectedCoreCredits +
               thesisCredits),
         );
 
+        const chosenCoreCodes = new Set(coreIds);
+        const availableSchoolPool = schoolPool.filter((c) => !chosenCoreCodes.has(c.code));
+
         const { chosen, score } = solveSchoolSubset(
-          schoolPool,
+          availableSchoolPool,
           remainingSchoolCr,
           neededPractice,
           neededOverlap,
@@ -226,7 +212,7 @@ export function buildDefaultPresetPlan(
           bestForeignCombo = foreignCombo;
           bestChosen = chosen;
           bestPolishParams = {
-            candidates: schoolPool,
+            candidates: availableSchoolPool,
             remainingSchoolCr,
             neededPractice,
             neededOverlap,

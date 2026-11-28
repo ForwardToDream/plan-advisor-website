@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { Alert, Box, Chip, Skeleton, Stack, Typography } from '@mui/material';
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import type { CourseCatalogRecord, CourseField, CourseSource } from '../../../services/courseCatalog';
-import type { AuthoritativeCoreGroup, FixedMajorSchoolCourse } from '../../../services/smartSolver';
+import type { FixedCoreCourse } from '../../../services/smartSolver';
 import { getFutureImTagStyles } from '../../../theme/advisorTheme';
 import { SEMESTER_LABELS } from '../../../types/advisor';
-import type { CuratedSchoolCourse } from '../../../types/advisor';
+import type { CuratedSchoolCourse, ImCoreCourse } from '../../../types/advisor';
 
 const SOURCES: Record<string, string> = {
   curriculum: '培养方案',
@@ -250,24 +250,13 @@ function CourseDetails({ course, themeMode }: { course: CourseCatalogRecord; the
   );
 }
 
-function CoreMappingBanner({ group }: { group: AuthoritativeCoreGroup }) {
-  const detail = group.members
-    .map((m) => `${m.name} · ${m.regularCode} · ${m.regularCredits}cr · ${SEMESTER_LABELS[m.regularSem]}`)
-    .join(' ＋ ');
-  return (
-    <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
-      {group.members.length > 1 ? `合修替代：${detail}` : `对应原课：${detail}`}
-    </Typography>
-  );
-}
-
 interface SchoolCourseDetailContentProps {
   detailCode: string;
   course?: CourseCatalogRecord;
   detailError: boolean;
   retryButton: ReactNode;
-  activeCoreGroup?: AuthoritativeCoreGroup;
-  activeFixedCourse?: FixedMajorSchoolCourse;
+  activeFixedCore?: FixedCoreCourse;
+  activeCoreCourse?: ImCoreCourse;
   localDetailCourse?: CuratedSchoolCourse;
   themeMode: 'light' | 'dark';
 }
@@ -278,45 +267,50 @@ export function SchoolCourseDetailContent({
   course,
   detailError,
   retryButton,
-  activeCoreGroup,
-  activeFixedCourse,
+  activeFixedCore,
+  activeCoreCourse,
   localDetailCourse,
   themeMode,
 }: SchoolCourseDetailContentProps) {
   const renderLocalFallback = () => {
-    if (activeCoreGroup) {
+    if (activeFixedCore) {
+      const college = AdvisorRepository.getSchoolCourseCollege(activeFixedCore.code, activeFixedCore.colleges);
+      const imTagStyle = getFutureImTagStyles(
+        AdvisorRepository.getFutureImCurriculumTag(activeFixedCore.code),
+        themeMode,
+      );
       const facts: [string, string][] = [
-        ['建议修读学期', SEMESTER_LABELS[activeCoreGroup.sem]],
+        ['修读学期', activeFixedCore.termLabel],
         ['课程层次', '本科'],
-        ...(activeCoreGroup.lecHrs !== null ? [['讲授学时', String(activeCoreGroup.lecHrs)] as [string, string]] : []),
-        ['课程性质', '核心课'],
+        ['讲授学时', String(activeFixedCore.lecHrs)],
+        ['课程性质', activeFixedCore.attr],
       ];
       return (
         <LocalPreviewShell
-          summary={`${activeCoreGroup.code} · ${activeCoreGroup.credits} 学分`}
-          collegeName="未来技术学院"
-          imTagStyle={null}
+          summary={`${activeFixedCore.code} · ${activeFixedCore.credits} 学分`}
+          collegeName={college?.name}
+          imTagStyle={imTagStyle}
           facts={facts}
         />
       );
     }
 
-    if (activeFixedCourse) {
-      const college = AdvisorRepository.getSchoolCourseCollege(activeFixedCourse.code, activeFixedCourse.colleges);
+    if (activeCoreCourse) {
       const imTagStyle = getFutureImTagStyles(
-        AdvisorRepository.getFutureImCurriculumTag(activeFixedCourse.code),
+        AdvisorRepository.getFutureImCurriculumTag(activeCoreCourse.code),
         themeMode,
       );
+      const semText = (activeCoreCourse.sems ?? [activeCoreCourse.sem]).map((s) => SEMESTER_LABELS[s]).join('、');
       const facts: [string, string][] = [
-        ['修读学期', activeFixedCourse.termLabel],
-        ['课程层次', '本科'],
-        ['讲授学时', String(activeFixedCourse.lecHrs)],
-        ['课程性质', activeFixedCourse.attr],
+        ['建议修读学期', semText],
+        ['课程层次', activeCoreCourse.isGradBridging ? '研究生/本研衔接' : '本科'],
+        ...(activeCoreCourse.lecHrs !== null ? [['讲授学时', String(activeCoreCourse.lecHrs)] as [string, string]] : []),
+        ['课程性质', activeCoreCourse.isGradBridging ? '本研衔接' : '核心课'],
       ];
       return (
         <LocalPreviewShell
-          summary={`${activeFixedCourse.code} · ${activeFixedCourse.credits} 学分`}
-          collegeName={college?.name}
+          summary={`${activeCoreCourse.code} · ${activeCoreCourse.credits} 学分`}
+          collegeName="未来技术学院"
           imTagStyle={imTagStyle}
           facts={facts}
         />
@@ -358,7 +352,6 @@ export function SchoolCourseDetailContent({
 
   return (
     <>
-      {activeCoreGroup && <CoreMappingBanner group={activeCoreGroup} />}
       {course?.code === detailCode ? (
         <CourseDetails key={detailCode} course={course} themeMode={themeMode} />
       ) : detailError ? (
