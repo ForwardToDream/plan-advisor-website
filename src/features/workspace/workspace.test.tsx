@@ -58,7 +58,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.queryByText('专业核心课')).not.toBeInTheDocument();
     expect(screen.queryByText('个性化')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '重置' })).not.toBeInTheDocument();
-    expect(screen.getByText(/课程数据非官方来源/)).toBeInTheDocument();
+    expect(screen.getByText(/数据非官方来源，.*使用时请一定自行核对/)).toBeInTheDocument();
     expect(screen.getByText('Google Gemini · Antigravity')).toBeInTheDocument();
     expect(screen.getByText('OpenAI ChatGPT · CodeX')).toBeInTheDocument();
 

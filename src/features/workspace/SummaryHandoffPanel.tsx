@@ -188,7 +188,7 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
             <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
               免责声明：
             </Box>
-            课程数据非官方来源，规划与校验结果可能存在误差，使用即视为自行承担相应后果。
+            数据非官方来源，规划与校验结果仅供参考，使用时请一定自行核对。
           </Typography>
         </Stack>
       </Paper>
