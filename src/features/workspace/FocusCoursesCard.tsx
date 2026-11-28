@@ -1,6 +1,5 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
 import {
-  Box,
   Card,
   CardContent,
   Chip,
@@ -13,7 +12,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
+import { SparkleWandIcon } from '../../components/AppIcons';
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import { loadSchoolCourseDialog } from '../../services/prefetchManager';
@@ -145,7 +144,7 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
                 },
               }}
             >
-              <AutoFixHighRoundedIcon fontSize="small" />
+              <SparkleWandIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         </Stack>
@@ -188,12 +187,22 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
             size="small"
             variant="outlined"
             label={
-              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+              <>
                 <CrownIcon filled size={13} />
-                核心课
-              </Box>
+                <span>核心课</span>
+              </>
             }
-            sx={{ height: 20, fontSize: 10.5, '& .MuiChip-label': { px: 0.85 } }}
+            sx={{
+              height: 20,
+              fontSize: 10.5,
+              '& .MuiChip-label': {
+                px: 0.85,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 0.45,
+                lineHeight: 1,
+              },
+            }}
           />
         </Stack>
 

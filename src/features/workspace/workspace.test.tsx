@@ -92,9 +92,24 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(foreignSlider).toHaveAttribute('aria-valuemax', '6');
     expect(foreignSlider).toHaveAttribute('aria-valuenow', '2');
 
+    expect(screen.queryByRole('button', { name: '按偏好重算整套方案' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '恢复默认偏好' })).toBeInTheDocument();
+
     fireEvent.change(projSlider, { target: { value: 3 } });
     fireEvent.change(foreignSlider, { target: { value: 3 } });
-    await user.click(screen.getByRole('button', { name: '按偏好重算整套方案' }));
+
+    const lockBtn = screen.getByRole('button', { name: '长按 3 秒解锁配平操作' });
+    vi.useFakeTimers();
+    try {
+      fireEvent.pointerDown(lockBtn, { pointerType: 'mouse', button: 0 });
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+
+    await user.click(screen.getByRole('button', { name: '重排全方案' }));
     await user.click(screen.getByRole('button', { name: '返回' }));
 
     await waitFor(() => {
@@ -114,17 +129,25 @@ describe('MinimalAdvisorPage integration workflows', () => {
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
-    // Clicking a foreign course chip directly from CourseModule opens detail WITHOUT 返回列表 arrow and without crown toggle
+    // Clicking a foreign course chip directly from CourseModule opens detail WITHOUT 返回列表 arrow,
+    // puts 移出国外课 button at bottom-right (not in title bar), uses icon metadata + 2~3 slider
     await user.click(screen.getByText(/机器人操作/));
     const closeBtn = await screen.findByRole('button', { name: '关闭' }, { timeout: 4000 });
     const removeBtn = screen.getByRole('button', { name: '移出国外课' });
     const heading = screen.getByRole('heading', { name: '机器人操作' });
-    expect(removeBtn.parentElement?.parentElement).toBe(heading.parentElement);
-    expect(closeBtn.parentElement).not.toBe(removeBtn.parentElement?.parentElement);
+    expect(heading.parentElement).not.toContainElement(removeBtn);
+    expect(closeBtn.parentElement).not.toContainElement(removeBtn);
     expect(screen.queryByRole('button', { name: '返回列表' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /核心课/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/^\* 本地拟定/)).toBeInTheDocument();
+    expect(screen.queryByText(/本地拟定简介/)).not.toBeInTheDocument();
 
-    // Update semester inside unified dialog and verify chip moves to 大三暑期 row
+    const detailCreditSlider = screen.getByRole('slider', { name: '认定学分' });
+    expect(detailCreditSlider).toHaveAttribute('aria-valuemin', '2');
+    expect(detailCreditSlider).toHaveAttribute('aria-valuemax', '3');
+    fireEvent.change(detailCreditSlider, { target: { value: 2.5 } });
+
+    // Update semester inside unified dialog and verify chip moves to 大三暑期 row with 2.5 cr
     await user.click(screen.getByRole('combobox', { name: '授课学期' }));
     await user.click(await screen.findByRole('option', { name: '大三暑期' }));
     await waitFor(() => {
@@ -137,21 +160,24 @@ describe('MinimalAdvisorPage integration workflows', () => {
       const summer3Row = Array.from(courseTable.querySelectorAll('tbody tr')).find(
         (tr) => tr.querySelector('th')?.textContent === '大三暑期',
       );
-      expect(summer3Row?.textContent).toContain('机器人操作');
+      expect(summer3Row?.textContent).toContain('机器人操作 · 2.5');
     });
 
-    // Open unified dialog via 大三上 +, verify tab order & foreign tab without crown buttons
+    // Open unified dialog via 大三上 +, verify tab order & foreign tab credit sliders without crown buttons
     await user.click(screen.getByRole('button', { name: '大三上添加课程' }));
     const tabs = await screen.findAllByRole('tab');
-    expect(tabs.map((t) => t.textContent)).toEqual(['推荐课程列表', '国外课', '全校课库', '未关联']);
+    expect(tabs.map((t) => t.textContent)).toEqual(['推荐校内课程', '国外课', '全校课库', '未关联']);
 
     await user.click(screen.getByRole('tab', { name: '国外课' }));
     expect(await screen.findByPlaceholderText('自定义课程名称')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('搜索课名 / 院校 / 方向')).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: '自定义国外课学分' })).toBeInTheDocument();
+    expect(screen.getAllByRole('slider', { name: /学分$/ }).length).toBeGreaterThan(2);
     expect(screen.queryByRole('button', { name: /设为?核心课/ })).not.toBeInTheDocument();
     const detailButtons = screen.getAllByRole('button', { name: /^查看 / });
     await user.click(detailButtons[0]);
     expect(await screen.findByRole('button', { name: '返回列表' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: '认定学分' })).toBeInTheDocument();
   }, 25000);
 
   it('progressively renders local school course preview before catalog bundle finishes loading', async () => {
@@ -326,29 +352,29 @@ describe('MinimalAdvisorPage integration workflows', () => {
     });
   }, 45000);
 
-  it('unlocks Settings rebalance card only after holding the lock button for 5 seconds', async () => {
+  it('unlocks Settings rebalance card only after holding the lock button for 3 seconds', async () => {
     const user = userEvent.setup();
     renderWorkspace();
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
 
     await user.click(screen.getByRole('button', { name: '设置' }));
-    const lockBtn = await screen.findByRole('button', { name: '长按 5 秒解锁配平操作' });
+    const lockBtn = await screen.findByRole('button', { name: '长按 3 秒解锁配平操作' });
     expect(screen.getByRole('region', { name: '配平操作已锁定' })).toBeInTheDocument();
 
     vi.useFakeTimers();
     try {
-      // Holding < 5s and releasing stays locked
+      // Holding < 3s and releasing stays locked
       fireEvent.pointerDown(lockBtn, { pointerType: 'mouse', button: 0 });
       act(() => {
-        vi.advanceTimersByTime(3000);
+        vi.advanceTimersByTime(2000);
       });
       fireEvent.pointerUp(lockBtn);
       expect(screen.getByRole('region', { name: '配平操作已锁定' })).toBeInTheDocument();
 
-      // Holding full 5s unlocks and enables inner controls
+      // Holding full 3s unlocks and enables inner controls
       fireEvent.pointerDown(lockBtn, { pointerType: 'mouse', button: 0 });
       act(() => {
-        vi.advanceTimersByTime(5000);
+        vi.advanceTimersByTime(3000);
       });
     } finally {
       vi.useRealTimers();

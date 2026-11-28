@@ -15,8 +15,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
+import { CloseXIcon, ExclamationCircleIcon } from '../../components/AppIcons';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CARD_CONTENT_SX } from '../../theme/layout';
 
@@ -52,7 +51,7 @@ export const ThesisModuleCard: React.FC = React.memo(() => {
                 onClick={() => setInfoOpen(true)}
                 sx={{ p: 0.35, color: 'text.secondary' }}
               >
-                <ErrorOutlineRoundedIcon sx={{ fontSize: 17 }} />
+                <ExclamationCircleIcon sx={{ fontSize: 17 }} />
               </IconButton>
             </Tooltip>
           </Stack>
@@ -100,7 +99,7 @@ export const ThesisModuleCard: React.FC = React.memo(() => {
             </Typography>
             <Tooltip title="关闭">
               <IconButton size="small" aria-label="关闭" onClick={() => setInfoOpen(false)}>
-                <CloseRoundedIcon fontSize="small" />
+                <CloseXIcon fontSize="small" />
               </IconButton>
             </Tooltip>
           </DialogTitle>

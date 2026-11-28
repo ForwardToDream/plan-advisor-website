@@ -16,10 +16,12 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import ChevronLeftRoundedIcon from '@mui/icons-material/ChevronLeftRounded';
-import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  InfoCircleIcon,
+  SearchLensIcon,
+} from '../../../components/AppIcons';
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import type { CourseSource } from '../../../services/courseCatalog';
 import { preloadSchoolDetail } from '../../../services/prefetchManager';
@@ -48,6 +50,8 @@ interface SchoolCourseListViewProps {
   onPageChange: (page: number) => void;
   onSelectDetail: (code: string) => void;
   onSelectForeignDetail: (catalogId: string) => void;
+  draftForeignCredits: Record<string, number>;
+  onChangeDraftForeignCredits: (catalogId: string, credits: number) => void;
   onClose: () => void;
   renderAction: (code: string) => ReactNode;
 }
@@ -70,6 +74,8 @@ export function SchoolCourseListView({
   onPageChange,
   onSelectDetail,
   onSelectForeignDetail,
+  draftForeignCredits,
+  onChangeDraftForeignCredits,
   onClose,
   renderAction,
 }: SchoolCourseListViewProps) {
@@ -86,7 +92,7 @@ export function SchoolCourseListView({
         allowScrollButtonsMobile
         sx={{ mb: 1.5 }}
       >
-        <Tab value="plan" label="推荐课程列表" />
+        <Tab value="plan" label="推荐校内课程" />
         <Tab value="foreign" label="国外课" />
         <Tab value="catalog" label="全校课库" />
         <Tab value="unlinked" label="未关联" />
@@ -95,6 +101,8 @@ export function SchoolCourseListView({
       {view === 'foreign' ? (
         <ForeignCourseListView
           selectedSemester={semester}
+          draftCreditsById={draftForeignCredits}
+          onChangeDraftCredits={onChangeDraftForeignCredits}
           onSelectDetail={onSelectForeignDetail}
           onClose={onClose}
         />
@@ -111,7 +119,7 @@ export function SchoolCourseListView({
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">
-                      <SearchRoundedIcon fontSize="small" color="action" />
+                      <SearchLensIcon fontSize="small" color="action" />
                     </InputAdornment>
                   ),
                 },
@@ -240,7 +248,7 @@ export function SchoolCourseListView({
                                 aria-label={`查看 ${item.name} ${item.code}`}
                                 sx={imTagStyle ? { color: imTagStyle.textColor } : undefined}
                               >
-                                <InfoOutlinedIcon fontSize="small" />
+                                <InfoCircleIcon fontSize="small" />
                               </IconButton>
                             </Tooltip>
                             {renderAction(item.code)}
@@ -256,7 +264,7 @@ export function SchoolCourseListView({
                   <Tooltip title="上一页">
                     <span>
                       <IconButton size="small" aria-label="上一页" disabled={safePage === 0} onClick={() => onPageChange(safePage - 1)}>
-                        <ChevronLeftRoundedIcon fontSize="small" />
+                        <ChevronLeftIcon fontSize="small" />
                       </IconButton>
                     </span>
                   </Tooltip>
@@ -264,7 +272,7 @@ export function SchoolCourseListView({
                   <Tooltip title="下一页">
                     <span>
                       <IconButton size="small" aria-label="下一页" disabled={safePage + 1 >= totalPages} onClick={() => onPageChange(safePage + 1)}>
-                        <ChevronRightRoundedIcon fontSize="small" />
+                        <ChevronRightIcon fontSize="small" />
                       </IconButton>
                     </span>
                   </Tooltip>

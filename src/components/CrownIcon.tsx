@@ -26,7 +26,7 @@ export const CrownIcon: React.FC<{
   >
     {title && <title>{title}</title>}
     {filled ? (
-      <g fill="currentColor">
+      <g fill="currentColor" transform="translate(0 0.75)">
         {/* Pearl orbs on the five crown tips */}
         <circle cx="12" cy="4.2" r="1.25" />
         <circle cx="7.4" cy="6.6" r="1.05" />
@@ -43,6 +43,7 @@ export const CrownIcon: React.FC<{
       </g>
     ) : (
       <g
+        transform="translate(0 0.75)"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"

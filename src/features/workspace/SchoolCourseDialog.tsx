@@ -12,12 +12,14 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
-import BlockRoundedIcon from '@mui/icons-material/BlockRounded';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
+import {
+  BackArrowIcon,
+  BlockSlashIcon,
+  CloseXIcon,
+  MinusIcon,
+  PadlockIcon,
+  PlusIcon,
+} from '../../components/AppIcons';
 import { AdvisorRepository } from '../../services/advisorRepository';
 import { useCompactViewport } from '../../theme/layout';
 import {
@@ -40,6 +42,7 @@ import { useAdvisor } from '../../store/AdvisorContext';
 import { SEMESTER_LABELS } from '../../types/advisor';
 import type { ForeignEntry, SemesterCode } from '../../types/advisor';
 import { ForeignCourseDetails } from './foreignDialog/ForeignCourseDetailView';
+import { normalizeForeignCreditStep } from './foreignDialog/ForeignCreditSlider';
 import { SchoolCourseDetailContent } from './schoolDialog/SchoolCourseDetailView';
 import { SchoolCourseListView } from './schoolDialog/SchoolCourseListView';
 import {
@@ -87,6 +90,14 @@ export function SchoolCourseDialog({
   const [detailError, setDetailError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [addingCode, setAddingCode] = useState<string | null>(null);
+  const [draftForeignCredits, setDraftForeignCredits] = useState<Record<string, number>>({});
+
+  const updateDraftForeignCredits = (catalogId: string, credits: number) => {
+    setDraftForeignCredits((prev) => ({
+      ...prev,
+      [catalogId]: normalizeForeignCreditStep(credits),
+    }));
+  };
 
   useEffect(() => {
     setListError(false);
@@ -277,7 +288,7 @@ export function SchoolCourseDialog({
         <InfoTooltip title="已选同名互斥课程">
           <span>
             <IconButton size="small" disabled aria-label="已选同名互斥课程">
-              <LockOutlinedIcon fontSize="small" />
+              <PadlockIcon fontSize="small" />
             </IconButton>
           </span>
         </InfoTooltip>
@@ -288,7 +299,7 @@ export function SchoolCourseDialog({
         <InfoTooltip title="缺学分">
           <span>
             <IconButton size="small" disabled aria-label="缺学分">
-              <BlockRoundedIcon fontSize="small" />
+              <BlockSlashIcon fontSize="small" />
             </IconButton>
           </span>
         </InfoTooltip>
@@ -337,7 +348,7 @@ export function SchoolCourseDialog({
               {addingCode === code ? (
                 <CircularProgress size={16} color="inherit" />
               ) : (
-                <AddRoundedIcon fontSize="small" />
+                <PlusIcon fontSize="small" />
               )}
             </IconButton>
           </span>
@@ -346,33 +357,17 @@ export function SchoolCourseDialog({
     );
   };
 
+  const selectedForeignEntry = activeForeignCatalog
+    ? selectedForeignByCatalogId.get(activeForeignCatalog.id)
+    : undefined;
+  const removableForeignId = selectedForeignEntry?.id ?? activeForeignCustom?.id;
+
   const renderDetailHeaderAction = () => {
     if (inForeignDetail) {
-      const selectedForeignEntry = activeForeignCatalog
-        ? selectedForeignByCatalogId.get(activeForeignCatalog.id)
-        : undefined;
-      const removableId = selectedForeignEntry?.id ?? activeForeignCustom?.id;
-
-      if (removableId) {
-        return (
-          <Tooltip title="移出">
-            <IconButton
-              size="small"
-              color="error"
-              aria-label="移出国外课"
-              onClick={() => {
-                dispatch({ type: 'REMOVE_FOREIGN', id: removableId });
-                if (!activeForeignCatalog) setForeignCustomEntry(undefined);
-              }}
-              sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
-            >
-              <RemoveRoundedIcon fontSize="small" />
-            </IconButton>
-          </Tooltip>
-        );
-      }
-
-      if (!activeForeignCatalog) return null;
+      if (removableForeignId || !activeForeignCatalog) return null;
+      const catalogCredits = normalizeForeignCreditStep(
+        draftForeignCredits[activeForeignCatalog.id] ?? activeForeignCatalog.credits,
+      );
       return (
         <Tooltip title={semester ? `加入${SEMESTER_LABELS[semester]}` : '加入'}>
           <IconButton
@@ -385,7 +380,7 @@ export function SchoolCourseDialog({
                   catalogId: activeForeignCatalog.id,
                   name: activeForeignCatalog.name,
                   university: activeForeignCatalog.university,
-                  credits: activeForeignCatalog.credits,
+                  credits: catalogCredits,
                   ...(semester ? { sem: semester } : {}),
                 },
               })
@@ -397,7 +392,7 @@ export function SchoolCourseDialog({
               '&:hover': { bgcolor: 'secondary.dark' },
             }}
           >
-            <AddRoundedIcon fontSize="small" />
+            <PlusIcon fontSize="small" />
           </IconButton>
         </Tooltip>
       );
@@ -443,6 +438,23 @@ export function SchoolCourseDialog({
     return renderAddButtons(detailCode);
   };
 
+  const foreignRemoveAction = removableForeignId ? (
+    <Tooltip title="移出方案">
+      <IconButton
+        size="small"
+        color="error"
+        aria-label="移出国外课"
+        onClick={() => {
+          dispatch({ type: 'REMOVE_FOREIGN', id: removableForeignId });
+          if (!activeForeignCatalog) setForeignCustomEntry(undefined);
+        }}
+        sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
+      >
+        <MinusIcon fontSize="small" />
+      </IconButton>
+    </Tooltip>
+  ) : undefined;
+
   const detailRemoveAction = detailCode && selected.has(detailCode) && !isFixedMajorSchoolCourseCode(detailCode) ? (
     <Tooltip title="移出方案">
       <IconButton
@@ -452,7 +464,7 @@ export function SchoolCourseDialog({
         onClick={() => { void handleSelectCourse(detailCode); }}
         sx={{ border: 1, borderColor: 'error.main', borderRadius: 2 }}
       >
-        <RemoveRoundedIcon fontSize="small" />
+        <MinusIcon fontSize="small" />
       </IconButton>
     </Tooltip>
   ) : undefined;
@@ -489,7 +501,7 @@ export function SchoolCourseDialog({
                   setForeignCustomEntry(undefined);
                 }}
               >
-                <ArrowBackRoundedIcon fontSize="small" />
+                <BackArrowIcon fontSize="small" />
               </IconButton>
             </Tooltip>
           )}
@@ -501,28 +513,38 @@ export function SchoolCourseDialog({
         <Stack direction="row" alignItems="center" spacing={0.75} sx={{ flexShrink: 0 }}>
           <Tooltip title="关闭">
             <IconButton size="small" aria-label="关闭" onClick={onClose}>
-              <CloseRoundedIcon fontSize="small" />
+              <CloseXIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         </Stack>
       </DialogTitle>
       <DialogContent dividers sx={{ overflowX: 'hidden' }}>
         {inForeignDetail ? (() => {
-          const selectedEntry = activeForeignCatalog
-            ? selectedForeignByCatalogId.get(activeForeignCatalog.id)
+          const activeEntry = selectedForeignEntry ?? activeForeignCustom;
+          const activeForeignCredits = activeEntry
+            ? activeEntry.credits
+            : activeForeignCatalog
+            ? (draftForeignCredits[activeForeignCatalog.id] ?? activeForeignCatalog.credits)
             : undefined;
-          const activeEntry = selectedEntry ?? activeForeignCustom;
           return (
             <ForeignCourseDetails
               course={activeForeignCatalog}
               customEntry={activeForeignCustom}
-              planCredits={selectedEntry?.credits}
+              planCredits={activeForeignCredits}
               planSem={activeEntry ? (activeEntry.sem ?? activeForeignCatalog?.recommendedSem ?? '3-1') : undefined}
+              onChangeCredits={
+                activeEntry
+                  ? (credits) => dispatch({ type: 'UPDATE_FOREIGN', id: activeEntry.id, patch: { credits } })
+                  : activeForeignCatalog
+                  ? (credits) => updateDraftForeignCredits(activeForeignCatalog.id, credits)
+                  : undefined
+              }
               onChangeSem={
                 activeEntry
                   ? (sem) => dispatch({ type: 'UPDATE_FOREIGN', id: activeEntry.id, patch: { sem } })
                   : undefined
               }
+              removeAction={foreignRemoveAction}
             />
           );
         })() : detailCode ? (
@@ -554,6 +576,8 @@ export function SchoolCourseDialog({
             onPageChange={setPage}
             onSelectDetail={setDetailCode}
             onSelectForeignDetail={setForeignDetailId}
+            draftForeignCredits={draftForeignCredits}
+            onChangeDraftForeignCredits={updateDraftForeignCredits}
             onClose={onClose}
             renderAction={renderAddButtons}
           />

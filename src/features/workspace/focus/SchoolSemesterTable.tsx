@@ -10,7 +10,7 @@ import {
   TableRow,
   Tooltip,
 } from '@mui/material';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import { PlusIcon } from '../../../components/AppIcons';
 
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import { preloadSchoolCatalog, preloadSchoolDetail } from '../../../services/prefetchManager';
@@ -97,7 +97,7 @@ export const SchoolSemesterTable: React.FC<{
                             : undefined
                         }
                         label={
-                          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.55, maxWidth: '100%' }}>
+                          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: 0.55, maxWidth: '100%' }}>
                             {isCore && <CrownIcon filled size={14} title="核心课" />}
                             <Box component="span" sx={{ minWidth: 0 }}>
                               {course.name} ·{' '}
@@ -141,7 +141,12 @@ export const SchoolSemesterTable: React.FC<{
                               '&:hover': { color: imTagStyle.textColor },
                             },
                           }),
-                          '& .MuiChip-label': { whiteSpace: 'normal', overflowWrap: 'anywhere' },
+                          '& .MuiChip-label': {
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            whiteSpace: 'normal',
+                            overflowWrap: 'anywhere',
+                          },
                           '& .MuiChip-deleteIcon': { flexShrink: 0 },
                         }}
                       />
@@ -166,7 +171,7 @@ export const SchoolSemesterTable: React.FC<{
                           borderColor: 'primary.main',
                         }}
                       >
-                        <AddRoundedIcon sx={{ fontSize: 16 }} />
+                        <PlusIcon sx={{ fontSize: 16 }} />
                       </IconButton>
                     </Tooltip>
                   )}

@@ -14,13 +14,15 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
-import CloudDoneOutlinedIcon from '@mui/icons-material/CloudDoneOutlined';
-import CloudOffOutlinedIcon from '@mui/icons-material/CloudOffOutlined';
-import CloudSyncRoundedIcon from '@mui/icons-material/CloudSyncRounded';
-import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
-import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
+import {
+  CloudOfflineIcon,
+  CloudSyncedIcon,
+  CloudSyncingIcon,
+  GraduationCapIcon,
+  MoonIcon,
+  SettingsGearIcon,
+  SunIcon,
+} from '../../components/AppIcons';
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import {
@@ -103,7 +105,7 @@ export const MinimalAdvisorPage: React.FC = () => {
               flexShrink: 0,
             }}
           >
-            <SchoolRoundedIcon fontSize="small" />
+            <GraduationCapIcon fontSize="small" />
           </Box>
 
           <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -138,11 +140,11 @@ export const MinimalAdvisorPage: React.FC = () => {
               sx={{ minWidth: 38, minHeight: 38, flexShrink: 0 }}
             >
               {state.cloud.status === 'synced' ? (
-                <CloudDoneOutlinedIcon fontSize="small" />
+                <CloudSyncedIcon fontSize="small" />
               ) : state.cloud.status === 'syncing' || state.cloud.status === 'loading' ? (
-                <CloudSyncRoundedIcon fontSize="small" />
+                <CloudSyncingIcon fontSize="small" />
               ) : (
-                <CloudOffOutlinedIcon fontSize="small" />
+                <CloudOfflineIcon fontSize="small" />
               )}
             </IconButton>
           </Tooltip>
@@ -158,7 +160,7 @@ export const MinimalAdvisorPage: React.FC = () => {
               onTouchStart={preloadSettingsPage}
               sx={{ minWidth: 38, minHeight: 38, flexShrink: 0 }}
             >
-              <SettingsRoundedIcon fontSize="small" />
+              <SettingsGearIcon fontSize="small" />
             </IconButton>
           </Tooltip>
 
@@ -169,9 +171,9 @@ export const MinimalAdvisorPage: React.FC = () => {
               sx={{ minWidth: 38, minHeight: 38, flexShrink: 0 }}
             >
               {state.themeMode === 'light' ? (
-                <DarkModeOutlinedIcon fontSize="small" />
+                <MoonIcon fontSize="small" />
               ) : (
-                <LightModeOutlinedIcon fontSize="small" />
+                <SunIcon fontSize="small" />
               )}
             </IconButton>
           </Tooltip>

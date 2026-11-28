@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
+import { BackArrowIcon } from '../../components/AppIcons';
 
 import { PAGE_CONTAINER_SX } from '../../theme/layout';
 import { PreferenceEditorCard } from './settings/PreferenceEditorCard';
@@ -17,7 +17,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => (
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1.8 }}>
         <Tooltip title="返回">
           <IconButton size="small" aria-label="返回" onClick={onBack} sx={{ minWidth: 36, minHeight: 36 }}>
-            <ArrowBackRoundedIcon fontSize="small" />
+            <BackArrowIcon fontSize="small" />
           </IconButton>
         </Tooltip>
         <Typography variant="h6" sx={{ fontSize: { xs: 16, sm: 18 } }}>

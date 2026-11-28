@@ -9,15 +9,17 @@ import {
   Switch,
   Typography,
 } from '@mui/material';
-import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import RestartAltRoundedIcon from '@mui/icons-material/RestartAltRounded';
-import SlidersRoundedIcon from '@mui/icons-material/TuneRounded';
+import {
+  PadlockIcon,
+  RebuildSparkIcon,
+  SlidersTuneIcon,
+  SparkleWandIcon,
+} from '../../../components/AppIcons';
 
 import { useAdvisor } from '../../../store/AdvisorContext';
 import { CARD_CONTENT_SX } from '../../../theme/layout';
 
-const UNLOCK_HOLD_MS = 5000;
+const UNLOCK_HOLD_MS = 3000;
 const LOCK_RING_RADIUS = 23;
 const LOCK_RING_CIRCUMFERENCE = 2 * Math.PI * LOCK_RING_RADIUS;
 
@@ -43,7 +45,7 @@ const LockableActionRow: React.FC<{
   </Stack>
 );
 
-/** Lock-protected rebalance and reset controls requiring a 5-second hold to unlock. */
+/** Lock-protected rebalance and reset controls requiring a 3-second hold to unlock. */
 export const RebalanceLockCard: React.FC = () => {
   const { state, dispatch } = useAdvisor();
   const [rebalanceUnlocked, setRebalanceUnlocked] = useState(false);
@@ -108,7 +110,7 @@ export const RebalanceLockCard: React.FC = () => {
         aria-hidden={!rebalanceUnlocked ? 'true' : undefined}
       >
         <LockableActionRow
-          icon={<SlidersRoundedIcon color="primary" fontSize="small" />}
+          icon={<SlidersTuneIcon color="primary" fontSize="small" />}
           title="自动配平"
           subtitle="优先模块变更时，校内课自动配平至 60 cr"
           action={
@@ -132,7 +134,7 @@ export const RebalanceLockCard: React.FC = () => {
         <Divider sx={{ my: 1.5 }} />
 
         <LockableActionRow
-          icon={<AutoFixHighRoundedIcon color="primary" fontSize="small" />}
+          icon={<SparkleWandIcon color="primary" fontSize="small" />}
           title="重排校内课"
           subtitle="按偏好重排当前校内课"
           action={
@@ -143,7 +145,7 @@ export const RebalanceLockCard: React.FC = () => {
               aria-label="重排校内课"
               onClick={() => dispatch({ type: 'REBALANCE_SCHOOL_BY_PREFERENCE' })}
             >
-              <AutoFixHighRoundedIcon fontSize="small" />
+              <SparkleWandIcon fontSize="small" />
             </IconButton>
           }
         />
@@ -151,18 +153,18 @@ export const RebalanceLockCard: React.FC = () => {
         <Divider sx={{ my: 1.5 }} />
 
         <LockableActionRow
-          icon={<RestartAltRoundedIcon color="warning" fontSize="small" />}
-          title="恢复默认"
-          subtitle="按偏好重置全方案"
+          icon={<RebuildSparkIcon color="warning" fontSize="small" />}
+          title="重排全方案"
+          subtitle="按当前偏好重算全部模块"
           action={
             <IconButton
               disabled={!rebalanceUnlocked}
               tabIndex={rebalanceUnlocked ? 0 : -1}
               color="warning"
-              aria-label="恢复默认"
+              aria-label="重排全方案"
               onClick={() => dispatch({ type: 'RESET_TO_DEFAULT_PRESET' })}
             >
-              <RestartAltRoundedIcon fontSize="small" />
+              <RebuildSparkIcon fontSize="small" />
             </IconButton>
           }
         />
@@ -190,7 +192,7 @@ export const RebalanceLockCard: React.FC = () => {
           <Box
             component="button"
             type="button"
-            aria-label="长按 5 秒解锁配平操作"
+            aria-label="长按 3 秒解锁配平操作"
             onPointerDown={(e) => {
               if (e.pointerType === 'mouse' && e.button !== 0) return;
               e.stopPropagation();
@@ -264,7 +266,7 @@ export const RebalanceLockCard: React.FC = () => {
                 }}
               />
             </svg>
-            <LockOutlinedIcon />
+            <PadlockIcon />
           </Box>
         </Box>
       )}

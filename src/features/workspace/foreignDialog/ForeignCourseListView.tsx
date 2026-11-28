@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import {
   Box,
   Chip,
@@ -12,24 +12,107 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
+import { InfoCircleIcon, PlusIcon, SearchLensIcon } from '../../../components/AppIcons';
 import { AdvisorRepository, getForeignCourseWeight } from '../../../services/advisorRepository';
 import { useAdvisor } from '../../../store/AdvisorContext';
 import { SELECTABLE_SEMESTERS, SEMESTER_LABELS } from '../../../types/advisor';
 import type { ForeignTrackCourse, SemesterCode } from '../../../types/advisor';
+import { ForeignCreditSlider, normalizeForeignCreditStep } from './ForeignCreditSlider';
 
 interface ForeignCourseListViewProps {
   selectedSemester: SemesterCode | '';
+  draftCreditsById: Record<string, number>;
+  onChangeDraftCredits: (catalogId: string, credits: number) => void;
   onSelectDetail: (catalogId: string) => void;
   onClose: () => void;
 }
 
+const ForeignCourseListRow: React.FC<{
+  course: ForeignTrackCourse;
+  selectedSemester: SemesterCode | '';
+  credits: number;
+  onChangeCredits: (credits: number) => void;
+  onSelectDetail: () => void;
+  onAdd: (credits: number) => void;
+}> = React.memo(({ course, selectedSemester, credits, onChangeCredits, onSelectDetail, onAdd }) => {
+  const [draftCredits, setDraftCredits] = useState<number | null>(null);
+  const shownCredits = draftCredits ?? normalizeForeignCreditStep(credits);
+  const summary = [
+    course.university,
+    course.organization !== course.university ? course.organization : null,
+    `${shownCredits} cr`,
+    SEMESTER_LABELS[selectedSemester || course.recommendedSem],
+  ].filter(Boolean).join(' · ');
+
+  return (
+    <Paper variant="outlined" sx={{ p: 1.1 }}>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" gap={0.8} flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>
+        <Box
+          onClick={onSelectDetail}
+          sx={{ flex: '1 1 180px', minWidth: 0, cursor: 'pointer' }}
+        >
+          <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap>
+            <Typography variant="body2" fontWeight={700} noWrap title={course.name} sx={{ maxWidth: '100%' }}>
+              {course.name}
+            </Typography>
+            <Chip
+              size="small"
+              label={course.category}
+              sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
+            />
+          </Stack>
+          <Typography display="block" noWrap variant="caption" color="text.secondary">
+            {summary}
+          </Typography>
+        </Box>
+
+        <Stack direction="row" alignItems="center" spacing={0.6} sx={{ flexShrink: 0, ml: 'auto' }}>
+          <ForeignCreditSlider
+            ariaLabel={`${course.name} 学分`}
+            value={shownCredits}
+            onDraftChange={setDraftCredits}
+            onCommit={(next) => {
+              setDraftCredits(null);
+              onChangeCredits(next);
+            }}
+            width={{ xs: 84, sm: 96 }}
+          />
+          <Tooltip title="详情">
+            <IconButton
+              size="small"
+              aria-label={`查看 ${course.name}`}
+              onClick={onSelectDetail}
+            >
+              <InfoCircleIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title={selectedSemester ? `加入${SEMESTER_LABELS[selectedSemester]}` : '加入'}>
+            <IconButton
+              size="small"
+              aria-label={`加入 ${course.name}`}
+              onClick={() => onAdd(shownCredits)}
+              sx={{
+                bgcolor: 'secondary.main',
+                color: 'secondary.contrastText',
+                borderRadius: 2,
+                '&:hover': { bgcolor: 'secondary.dark' },
+              }}
+            >
+              <PlusIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        </Stack>
+      </Stack>
+    </Paper>
+  );
+});
+
 /** Searchable foreign course picker & custom entry form inside the unified course dialog. */
 export function ForeignCourseListView({
   selectedSemester,
+  draftCreditsById,
+  onChangeDraftCredits,
   onSelectDetail,
   onClose,
 }: ForeignCourseListViewProps) {
@@ -38,6 +121,8 @@ export function ForeignCourseListView({
   const [customName, setCustomName] = useState('');
   const [customUni, setCustomUni] = useState('MIT / Stanford');
   const [customSem, setCustomSem] = useState<SemesterCode>(selectedSemester || '3-1');
+  const [customCredits, setCustomCredits] = useState(3);
+  const [draftCustomCredits, setDraftCustomCredits] = useState<number | null>(null);
 
   const deferredQuery = useDeferredValue(query);
   const foreignPool = AdvisorRepository.getForeignTrackPool();
@@ -68,14 +153,14 @@ export function ForeignCourseListView({
       );
   }, [deferredQuery, foreignPool, selectedByCatalogId, state.preferences]);
 
-  const handleAddCatalogCourse = (course: ForeignTrackCourse) => {
+  const handleAddCatalogCourse = (course: ForeignTrackCourse, credits: number) => {
     dispatch({
       type: 'ADD_FOREIGN',
       entry: {
         catalogId: course.id,
         name: course.name,
         university: course.university,
-        credits: course.credits,
+        credits: normalizeForeignCreditStep(credits),
         ...(selectedSemester ? { sem: selectedSemester } : {}),
       },
     });
@@ -88,13 +173,15 @@ export function ForeignCourseListView({
       entry: {
         name: customName.trim(),
         university: customUni.trim() || '国外高校',
-        credits: 3,
+        credits: normalizeForeignCreditStep(customCredits),
         sem: customSem,
       },
     });
     setCustomName('');
     onClose();
   };
+
+  const shownCustomCredits = draftCustomCredits ?? customCredits;
 
   return (
     <>
@@ -109,7 +196,7 @@ export function ForeignCourseListView({
           label="高校"
           value={customUni}
           onChange={(e) => setCustomUni(e.target.value)}
-          sx={{ width: { xs: '100%', sm: 155 }, flexShrink: 0 }}
+          sx={{ width: { xs: '100%', sm: 138 }, flexShrink: 0 }}
         />
         <TextField
           size="small"
@@ -117,13 +204,13 @@ export function ForeignCourseListView({
           label="学期"
           value={customSem}
           onChange={(e) => setCustomSem(e.target.value as SemesterCode)}
-          sx={{ width: { xs: '100%', sm: 112 }, flexShrink: 0 }}
+          sx={{ width: { xs: '100%', sm: 108 }, flexShrink: 0 }}
         >
           {SELECTABLE_SEMESTERS.map((sem) => (
             <MenuItem key={sem} value={sem}>{SEMESTER_LABELS[sem]}</MenuItem>
           ))}
         </TextField>
-        <Stack direction="row" spacing={1} sx={{ flex: 1, minWidth: 0 }}>
+        <Stack direction="row" alignItems="center" spacing={0.8} sx={{ flex: 1, minWidth: 0 }}>
           <TextField
             size="small"
             fullWidth
@@ -131,7 +218,17 @@ export function ForeignCourseListView({
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
           />
-          <Tooltip title="自定义添加">
+          <ForeignCreditSlider
+            ariaLabel="自定义国外课学分"
+            value={shownCustomCredits}
+            onDraftChange={setDraftCustomCredits}
+            onCommit={(next) => {
+              setDraftCustomCredits(null);
+              setCustomCredits(next);
+            }}
+            width={88}
+          />
+          <Tooltip title={`自定义添加（${shownCustomCredits} cr）`}>
             <span>
               <IconButton
                 color="secondary"
@@ -147,7 +244,7 @@ export function ForeignCourseListView({
                   flexShrink: 0,
                 }}
               >
-                <AddRoundedIcon fontSize="small" />
+                <PlusIcon fontSize="small" />
               </IconButton>
             </span>
           </Tooltip>
@@ -171,7 +268,7 @@ export function ForeignCourseListView({
           input: {
             startAdornment: (
               <InputAdornment position="start">
-                <SearchRoundedIcon fontSize="small" color="action" />
+                <SearchLensIcon fontSize="small" color="action" />
               </InputAdornment>
             ),
           },
@@ -186,64 +283,17 @@ export function ForeignCourseListView({
         </Typography>
       ) : (
         <Stack spacing={0.75}>
-          {availableCourses.map((c) => {
-            const summary = [
-              c.university,
-              c.organization !== c.university ? c.organization : null,
-              `${c.credits} cr`,
-              SEMESTER_LABELS[selectedSemester || c.recommendedSem],
-            ].filter(Boolean).join(' · ');
-            return (
-              <Paper key={c.id} variant="outlined" sx={{ p: 1.1 }}>
-                <Stack direction="row" alignItems="center" gap={0.8}>
-                  <Box
-                    onClick={() => onSelectDetail(c.id)}
-                    sx={{ flex: 1, minWidth: 0, cursor: 'pointer' }}
-                  >
-                    <Stack direction="row" alignItems="center" spacing={0.75} flexWrap="wrap" useFlexGap>
-                      <Typography variant="body2" fontWeight={700} noWrap title={c.name} sx={{ maxWidth: '100%' }}>
-                        {c.name}
-                      </Typography>
-                      <Chip
-                        size="small"
-                        label={c.category}
-                        sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
-                      />
-                    </Stack>
-                    <Typography display="block" noWrap variant="caption" color="text.secondary">
-                      {summary}
-                    </Typography>
-                  </Box>
-                  <Stack direction="row" alignItems="center" spacing={0.6} sx={{ flexShrink: 0 }}>
-                    <Tooltip title="详情">
-                      <IconButton
-                        size="small"
-                        aria-label={`查看 ${c.name}`}
-                        onClick={() => onSelectDetail(c.id)}
-                      >
-                        <InfoOutlinedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title={selectedSemester ? `加入${SEMESTER_LABELS[selectedSemester]}` : '加入'}>
-                      <IconButton
-                        size="small"
-                        aria-label={`加入 ${c.name}`}
-                        onClick={() => handleAddCatalogCourse(c)}
-                        sx={{
-                          bgcolor: 'secondary.main',
-                          color: 'secondary.contrastText',
-                          borderRadius: 2,
-                          '&:hover': { bgcolor: 'secondary.dark' },
-                        }}
-                      >
-                        <AddRoundedIcon fontSize="small" />
-                      </IconButton>
-                    </Tooltip>
-                  </Stack>
-                </Stack>
-              </Paper>
-            );
-          })}
+          {availableCourses.map((c) => (
+            <ForeignCourseListRow
+              key={c.id}
+              course={c}
+              selectedSemester={selectedSemester}
+              credits={draftCreditsById[c.id] ?? c.credits}
+              onChangeCredits={(next) => onChangeDraftCredits(c.id, next)}
+              onSelectDetail={() => onSelectDetail(c.id)}
+              onAdd={(credits) => handleAddCatalogCourse(c, credits)}
+            />
+          ))}
         </Stack>
       )}
     </>

@@ -15,9 +15,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import AutoFixHighRoundedIcon from '@mui/icons-material/AutoFixHighRounded';
-import RestartAltRoundedIcon from '@mui/icons-material/RestartAltRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import { ResetCycleIcon, SearchLensIcon } from '../../../components/AppIcons';
 
 import { useAdvisor } from '../../../store/AdvisorContext';
 import {
@@ -192,7 +190,7 @@ const PrefSearchField: React.FC<{
       input: {
         startAdornment: (
           <InputAdornment position="start">
-            <SearchRoundedIcon fontSize="small" color="action" />
+            <SearchLensIcon fontSize="small" color="action" />
           </InputAdornment>
         ),
       },
@@ -250,28 +248,16 @@ export const PreferenceEditorCard: React.FC = () => {
           <Typography variant="subtitle1" sx={{ fontSize: 15 }}>
             个人偏好
           </Typography>
-          <Stack direction="row" alignItems="center" spacing={0.5}>
-            <Tooltip title="按偏好重算整套方案">
-              <IconButton
-                size="small"
-                color="primary"
-                aria-label="按偏好重算整套方案"
-                onClick={() => dispatch({ type: 'RESET_TO_DEFAULT_PRESET' })}
-              >
-                <AutoFixHighRoundedIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title="恢复默认偏好">
-              <IconButton
-                size="small"
-                color="warning"
-                aria-label="恢复默认偏好"
-                onClick={() => dispatch({ type: 'RESET_PREFERENCES' })}
-              >
-                <RestartAltRoundedIcon fontSize="small" />
-              </IconButton>
-            </Tooltip>
-          </Stack>
+          <Tooltip title="恢复默认偏好">
+            <IconButton
+              size="small"
+              color="warning"
+              aria-label="恢复默认偏好"
+              onClick={() => dispatch({ type: 'RESET_PREFERENCES' })}
+            >
+              <ResetCycleIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Stack>
 
         <Tabs

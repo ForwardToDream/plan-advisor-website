@@ -11,8 +11,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+import { PlusIcon, TrashIcon } from '../../components/AppIcons';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CARD_CONTENT_SX } from '../../theme/layout';
 import { CommitSlider } from '../../components/CommitSlider';
@@ -71,7 +70,7 @@ const ProjectItemRow: React.FC<{
                 disabled
                 sx={{ minWidth: 36, minHeight: 36, flexShrink: 0 }}
               >
-                <DeleteOutlineRoundedIcon fontSize="small" />
+                <TrashIcon fontSize="small" />
               </IconButton>
             </span>
           </InfoTooltip>
@@ -84,7 +83,7 @@ const ProjectItemRow: React.FC<{
               onClick={() => dispatch({ type: 'REMOVE_PROJECT', id: project.id })}
               sx={{ minWidth: 36, minHeight: 36, flexShrink: 0 }}
             >
-              <DeleteOutlineRoundedIcon fontSize="small" />
+              <TrashIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         )}
@@ -153,7 +152,7 @@ export const ProjectModuleCard: React.FC = React.memo(() => {
                 onClick={() => dispatch({ type: 'ADD_PROJECT' })}
                 sx={{ border: 1, borderColor: 'success.main', borderRadius: 2 }}
               >
-                <AddRoundedIcon fontSize="small" />
+                <PlusIcon fontSize="small" />
               </IconButton>
             </span>
           </Tooltip>

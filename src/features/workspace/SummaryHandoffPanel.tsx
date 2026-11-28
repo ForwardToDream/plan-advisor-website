@@ -7,11 +7,13 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
-import ErrorRoundedIcon from '@mui/icons-material/ErrorRounded';
-import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import {
+  CheckCircleIcon,
+  DownloadIcon,
+  ErrorCircleIcon,
+  InfoCircleIcon,
+  WarningTriangleIcon,
+} from '../../components/AppIcons';
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CourseBucket } from '../../types/advisor';
@@ -138,11 +140,11 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
               >
                 <Stack direction="row" alignItems="center" spacing={0.5} sx={{ minWidth: 0 }}>
                   {g.status === 'pass' ? (
-                    <CheckCircleRoundedIcon color="success" sx={{ fontSize: 14, flexShrink: 0 }} />
+                    <CheckCircleIcon color="success" sx={{ fontSize: 14, flexShrink: 0 }} />
                   ) : g.status === 'warn' ? (
-                    <WarningAmberRoundedIcon color="warning" sx={{ fontSize: 14, flexShrink: 0 }} />
+                    <WarningTriangleIcon color="warning" sx={{ fontSize: 14, flexShrink: 0 }} />
                   ) : (
-                    <ErrorRoundedIcon color="error" sx={{ fontSize: 14, flexShrink: 0 }} />
+                    <ErrorCircleIcon color="error" sx={{ fontSize: 14, flexShrink: 0 }} />
                   )}
                   <Typography variant="caption" color="text.secondary" noWrap sx={{ fontSize: 11 }}>
                     {g.label}
@@ -162,7 +164,7 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
           fullWidth
           size="medium"
           variant="contained"
-          startIcon={<DownloadRoundedIcon />}
+          startIcon={<DownloadIcon fontSize="small" />}
           onClick={handleDownloadJson}
           sx={{ minHeight: 40 }}
         >
@@ -181,7 +183,7 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
         }}
       >
         <Stack direction="row" alignItems="center" spacing={0.85}>
-          <InfoOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary', flexShrink: 0 }} />
+          <InfoCircleIcon sx={{ fontSize: 15, color: 'text.secondary', flexShrink: 0 }} />
           <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.55 }}>
             <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
               免责声明：
