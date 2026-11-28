@@ -54,6 +54,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     // Initial 60 / 60 badge appears (in both AppBar chip and SummaryPanel gate), and main reset button is removed
     expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: '重置' })).not.toBeInTheDocument();
+    expect(screen.getByText(/课程数据非官方来源/)).toBeInTheDocument();
     expect(screen.getByText('Google Gemini · Antigravity')).toBeInTheDocument();
     expect(screen.getByText('OpenAI ChatGPT · CodeX')).toBeInTheDocument();
 

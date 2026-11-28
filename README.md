@@ -20,3 +20,6 @@ npm run build  # TypeScript 检查与 Vite 生产构建
 ## 部署说明（可选）
 - **纯静态部署**：构建产物 `dist/` 可直接部署至 GitHub Pages、Cloudflare Pages、Vercel 等静态托管平台。
 - **启用云端同步（Cloudflare Workers）**：在项目根目录自行创建 `wrangler.jsonc` 配置 KV 命名空间、Durable Object 绑定及自定义路由后运行 `npm run deploy`。
+
+## 免责声明
+本项目内置课程数据与规则并非官方来源，规划及校验结果可能存在误差，仅供参考；选择使用即视为自行承担相应后果。

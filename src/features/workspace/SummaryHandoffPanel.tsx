@@ -11,6 +11,7 @@ import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded';
 import ErrorRoundedIcon from '@mui/icons-material/ErrorRounded';
 import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CourseBucket } from '../../types/advisor';
@@ -250,6 +251,27 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
       >
         导出
       </Button>
+      </Paper>
+
+      <Paper
+        variant="outlined"
+        sx={{
+          px: { xs: 1.5, sm: 1.75 },
+          py: 1,
+          borderRadius: 2.5,
+          minWidth: 0,
+          width: '100%',
+        }}
+      >
+        <Stack direction="row" alignItems="flex-start" spacing={0.75}>
+          <InfoOutlinedIcon sx={{ fontSize: 15, color: 'text.secondary', mt: '2px', flexShrink: 0 }} />
+          <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.55 }}>
+            <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
+              免责声明：
+            </Box>
+            课程数据非官方来源，规划与校验结果可能存在误差，使用即视为自行承担相应后果。
+          </Typography>
+        </Stack>
       </Paper>
 
       <Paper
