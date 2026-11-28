@@ -41,7 +41,7 @@ const ProjectItemRow: React.FC<{
       variant="outlined"
       sx={{ p: { xs: 1.3, sm: 1.5 }, borderRadius: 2, bgcolor: 'background.default', minWidth: 0, width: '100%' }}
     >
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1, minWidth: 0 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.6, minWidth: 0 }}>
         <Chip
           size="small"
           label={`#${index + 1}`}
@@ -90,37 +90,36 @@ const ProjectItemRow: React.FC<{
         )}
       </Stack>
 
-      <Stack direction="row" justifyContent="flex-end" alignItems="center" sx={{ mb: 0.4 }}>
+      <Stack direction="row" alignItems="center" spacing={1.5} sx={{ minWidth: 0 }}>
+        <Box sx={{ flex: 1, minWidth: 0, px: 1.2 }}>
+          <CommitSlider
+            size="small"
+            color="success"
+            value={project.credits}
+            min={2}
+            max={6}
+            step={1}
+            marks={PROJECT_CREDIT_MARKS}
+            onDraftChange={setDraftCredits}
+            onCommit={(credits) => {
+              setDraftCredits(null);
+              dispatch({ type: 'UPDATE_PROJECT', id: project.id, patch: { credits } });
+            }}
+            sx={{
+              mb: 1.3,
+              mt: 0.4,
+              '& .MuiSlider-markLabel': { fontSize: 11, top: 24 },
+            }}
+          />
+        </Box>
         <Chip
           size="small"
           variant="outlined"
           color="success"
           label={`${shownCredits} cr · ${shownCredits * 24}h`}
-          sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22, fontSize: 11 }}
+          sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22, fontSize: 11, flexShrink: 0, mb: 1.1 }}
         />
       </Stack>
-
-      <Box sx={{ px: 1.5 }}>
-        <CommitSlider
-          size="small"
-          color="success"
-          value={project.credits}
-          min={2}
-          max={6}
-          step={1}
-          marks={PROJECT_CREDIT_MARKS}
-          onDraftChange={setDraftCredits}
-          onCommit={(credits) => {
-            setDraftCredits(null);
-            dispatch({ type: 'UPDATE_PROJECT', id: project.id, patch: { credits } });
-          }}
-          sx={{
-            mb: 1.3,
-            mt: 0.4,
-            '& .MuiSlider-markLabel': { fontSize: 11, top: 24 },
-          }}
-        />
-      </Box>
     </Paper>
   );
 });
