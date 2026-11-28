@@ -143,7 +143,7 @@ export function ForeignCourseListView({
       .filter((c) => !selectedByCatalogId.has(c.id))
       .filter((c) => {
         if (!text) return true;
-        return [c.name, c.originalTitle, c.university, c.organization, c.category, c.instructor, ...c.topics]
+        return [c.name, c.originalTitle, c.university, c.organization, c.category, c.instructor, c.shortSummary, ...c.topics]
           .some((v) => v.toLowerCase().includes(text));
       })
       .sort(

@@ -139,8 +139,10 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(closeBtn.parentElement).not.toContainElement(removeBtn);
     expect(screen.queryByRole('button', { name: '返回列表' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /核心课/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/^\* 本地拟定/)).toBeInTheDocument();
-    expect(screen.queryByText(/本地拟定简介/)).not.toBeInTheDocument();
+    expect(screen.getByText(/完整附件 4 大纲随方案导出/)).toBeInTheDocument();
+    expect(screen.getByText(/聚焦机械臂灵巧操作/)).toBeInTheDocument();
+    expect(screen.queryByText(/本地拟定/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/项目提案 10%/)).not.toBeInTheDocument();
 
     const detailCreditSlider = screen.getByRole('slider', { name: '认定学分' });
     expect(detailCreditSlider).toHaveAttribute('aria-valuemin', '2');

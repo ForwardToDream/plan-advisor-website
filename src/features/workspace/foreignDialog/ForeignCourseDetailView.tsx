@@ -11,8 +11,6 @@ import {
   Typography,
 } from '@mui/material';
 import {
-  AssessmentIcon,
-  ClockHoursIcon,
   ExternalLinkIcon,
   InstructorIcon,
   PlatformIcon,
@@ -55,23 +53,15 @@ function SemesterSelectInline({
   );
 }
 
-const DraftMark: React.FC = () => (
-  <Box component="sup" sx={{ ml: 0.25, color: 'text.secondary', fontWeight: 700, fontSize: 11 }}>
-    *
-  </Box>
-);
-
 function MetaIconRow({
   icon,
   tooltip,
   value,
-  isDraft = false,
   fullWidth = false,
 }: {
   icon: ReactNode;
   tooltip: string;
   value: string;
-  isDraft?: boolean;
   fullWidth?: boolean;
 }) {
   return (
@@ -99,7 +89,6 @@ function MetaIconRow({
       </InfoTooltip>
       <Typography variant="body2" sx={{ minWidth: 0, overflowWrap: 'anywhere', lineHeight: 1.45 }}>
         {value}
-        {isDraft && <DraftMark />}
       </Typography>
     </Stack>
   );
@@ -141,13 +130,7 @@ export function ForeignCourseDetails({
               size="small"
               color="secondary"
               variant="outlined"
-              label={
-                <>
-                  {shownCredits} cr
-                  <DraftMark />
-                </>
-              }
-              title={`认定学分 · ${Math.round(shownCredits * 16)} 学时`}
+              label={`${shownCredits} cr`}
               sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22 }}
             />
             {onChangeSem && (
@@ -168,7 +151,7 @@ export function ForeignCourseDetails({
           )}
         </Stack>
         <Typography variant="body2" color="text.secondary">
-          自定义国外新建课（需按附件 4 附课程大纲，约 {Math.round(shownCredits * 16)} 学时）。
+          自定义国外新建课（导出时将按所选学分生成完整附件 4 大纲模板）。
         </Typography>
         <Stack
           direction="row"
@@ -178,7 +161,7 @@ export function ForeignCourseDetails({
           sx={{ pt: 0.75, borderTop: 1, borderColor: 'divider' }}
         >
           <Typography variant="caption" color="text.secondary">
-            * 本地拟定
+            完整附件 4 大纲随方案导出
           </Typography>
           {removeAction && <Box sx={{ flexShrink: 0 }}>{removeAction}</Box>}
         </Stack>
@@ -189,7 +172,7 @@ export function ForeignCourseDetails({
   const syllabus = resolveForeignSyllabus(course);
 
   return (
-    <Stack spacing={1.45}>
+    <Stack spacing={1.4}>
       <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={1}>
         <Stack direction="row" alignItems="center" flexWrap="wrap" gap={0.85} sx={{ minWidth: 0 }}>
           <Chip size="small" color="secondary" variant="outlined" label={course.university} />
@@ -221,14 +204,14 @@ export function ForeignCourseDetails({
             </Tooltip>
           )}
           {syllabus.sourceUrl && (
-            <Tooltip title={syllabus.term ? `官方资料 · ${syllabus.term}` : '官方资料'}>
+            <Tooltip title={syllabus.term ? `官方大纲 · ${syllabus.term}` : '官方大纲'}>
               <IconButton
                 component="a"
                 href={syllabus.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
                 size="small"
-                aria-label="官方资料"
+                aria-label="官方大纲"
               >
                 <SyllabusDocIcon fontSize="small" />
               </IconButton>
@@ -253,35 +236,15 @@ export function ForeignCourseDetails({
             size="small"
             color="secondary"
             variant="outlined"
-            label={
-              <>
-                {shownCredits} cr
-                <DraftMark />
-              </>
-            }
-            title="本地拟认定学分"
+            label={`${shownCredits} cr`}
             sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22 }}
           />
         </Stack>
       </Stack>
 
       <Typography variant="body2" sx={{ lineHeight: 1.65 }}>
-        {syllabus.summary.value}
-        {syllabus.summary.source === 'localDraft' && <DraftMark />}
+        {course.shortSummary}
       </Typography>
-
-      {syllabus.topics.value.length > 0 && (
-        <Stack direction="row" alignItems="center" flexWrap="wrap" gap={0.75}>
-          {syllabus.topics.value.map((topic) => (
-            <Chip key={topic} size="small" variant="outlined" label={topic} />
-          ))}
-          {syllabus.topics.source === 'localDraft' && (
-            <Typography component="sup" variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
-              *
-            </Typography>
-          )}
-        </Stack>
-      )}
 
       <Box
         sx={{
@@ -298,26 +261,13 @@ export function ForeignCourseDetails({
         />
         <MetaIconRow
           icon={<InstructorIcon fontSize="small" />}
-          tooltip={syllabus.instructor.source === 'official' ? '主讲教师' : '主讲教师*'}
+          tooltip="主讲教师"
           value={syllabus.instructor.value}
-          isDraft={syllabus.instructor.source === 'localDraft'}
         />
         <MetaIconRow
           icon={<PlatformIcon fontSize="small" />}
           tooltip="开课平台"
           value={course.platform}
-        />
-        <MetaIconRow
-          icon={<ClockHoursIcon fontSize="small" />}
-          tooltip={syllabus.hours.source === 'official' ? '原课学时安排' : '学时构成*'}
-          value={syllabus.hours.value}
-          isDraft={syllabus.hours.source === 'localDraft'}
-        />
-        <MetaIconRow
-          icon={<AssessmentIcon fontSize="small" />}
-          tooltip={syllabus.assessment.source === 'official' ? '考核方式' : '考核方式*'}
-          value={syllabus.assessment.value}
-          isDraft={syllabus.assessment.source === 'localDraft'}
         />
       </Box>
 
@@ -329,7 +279,7 @@ export function ForeignCourseDetails({
         sx={{ pt: 0.75, borderTop: 1, borderColor: 'divider' }}
       >
         <Typography variant="caption" color="text.secondary">
-          * 本地拟定{syllabus.term ? ` · ${syllabus.term}` : ''}
+          完整附件 4 大纲随方案导出{syllabus.term ? ` · ${syllabus.term}` : ''}
         </Typography>
         {removeAction && <Box sx={{ flexShrink: 0 }}>{removeAction}</Box>}
       </Stack>

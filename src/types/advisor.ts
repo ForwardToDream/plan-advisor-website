@@ -32,6 +32,75 @@ export interface CuratedSchoolCourse {
   isGradBridging: boolean;
 }
 
+export interface Attachment4Module {
+  index: number;
+  content: string;
+  hours: number;
+  method: string;
+  objective: string;
+}
+
+export interface Attachment4GradingItem {
+  component: string;
+  content: string;
+  weightPct: number;
+  criteria: string;
+}
+
+export interface ForeignAttachment4Template {
+  prerequisites: string;
+  objectives: {
+    knowledge: string;
+    ability: string;
+    literacy: string;
+  };
+  textbooks: string[];
+  modules: Attachment4Module[];
+  gradingRubric: Attachment4GradingItem[];
+  teachingRequirements?: string[];
+}
+
+export interface ExportedAttachment4Syllabus {
+  code: string;
+  basicInfo: {
+    name: string;
+    originalTitle: string;
+    credits: number;
+    totalHours: number;
+    videoHours: number;
+    practiceHours: number;
+    targetAudience: string;
+    semester: string;
+    prerequisites: string;
+  };
+  courseDescription: string;
+  teachingObjectives: {
+    knowledge: string;
+    ability: string;
+    literacy: string;
+  };
+  resourcesAndPlatform: {
+    university: string;
+    organization: string;
+    courseUrl: string;
+    officialSyllabusUrl?: string;
+    references?: string[];
+    term?: string;
+    instructor: string;
+    textbooks: string[];
+    platform: string;
+  };
+  scheduleModules: {
+    totalHours: number;
+    modules: Attachment4Module[];
+  };
+  gradingPolicy: {
+    rubric: Attachment4GradingItem[];
+    officialReference: string;
+  };
+  teachingRequirements: string[];
+}
+
 export interface ForeignTrackCourse {
   id: string;
   name: string;
@@ -46,9 +115,11 @@ export interface ForeignTrackCourse {
   practiceHours: number;
   url: string;
   platform: string;
+  shortSummary: string;
   summary: string;
   topics: string[];
   assessmentNote: string;
+  attachment4: ForeignAttachment4Template;
   officialSyllabus?: {
     sourceUrl: string;
     term?: string;

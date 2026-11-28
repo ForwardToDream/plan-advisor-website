@@ -39,6 +39,69 @@
         "https://classes.berkeley.edu/content/2026-spring-compsci-285-001-lec-001",
         "https://rail.eecs.berkeley.edu/deeprlcourse/staff/"
       ]
+    },
+    "shortSummary": "策略梯度、Actor-Critic、离线 RL 与基于模型的连续控制算法实战。",
+    "attachment4": {
+      "prerequisites": "微积分、线性代数、概率论、机器学习基础与 PyTorch 编程",
+      "objectives": {
+        "knowledge": "理解模仿学习、策略梯度、Q学习、Model-Based RL 与离线强化学习的核心理论与收敛性质。",
+        "ability": "能够独立使用 PyTorch 在连续控制仿真环境中实现并对比主流深度强化学习算法。",
+        "literacy": "培养阅读强化学习前沿论文、规范开展消融实验与撰写英文技术报告的科研素养。"
+      },
+      "textbooks": [
+        "CS 285 官方讲义与课程幻灯片（Sergey Levine, UC Berkeley RAIL）",
+        "Sutton & Barto, Reinforcement Learning: An Introduction (2nd Ed.)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "模仿学习（BC/DAgger）与策略梯度核心推导",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "Actor-Critic、TRPO/PPO 与离策略深度 Q 学习实现",
+          "hours": 12,
+          "method": "视频+代码实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "基于模型的强化学习与离线强化学习（CQL/IQL）仿真评测",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "连续控制综合项目调试、消融分析与汇报展示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "5 次 PyTorch 强化学习算法实现与 MuJoCo 实验",
+          "weightPct": 50,
+          "criteria": "代码通过率与曲线复现度"
+        },
+        {
+          "component": "阶段考核",
+          "content": "核心 RL 理论与算法推导笔试/小测",
+          "weightPct": 30,
+          "criteria": "概念准确性与推导严谨性"
+        },
+        {
+          "component": "期末项目",
+          "content": "连续控制策略设计报告与口头展示",
+          "weightPct": 20,
+          "criteria": "方法创新性与实验分析深度"
+        }
+      ]
     }
   },
   {
@@ -77,6 +140,63 @@
       ],
       "hours": "每周讲课 2 次，每次 90 分钟；本科版另有每周 1 小时讨论课",
       "assessment": "作业 5%，两次期中考试合计 35%，论文讨论与同行评阅 5%，交流训练 5%，项目提案 10%，项目报告与摘要 30%，项目视频 10%"
+    },
+    "shortSummary": "聚焦机械臂灵巧操作，涵盖几何感知、抓取规划与 Drake 动力学仿真控制。",
+    "attachment4": {
+      "prerequisites": "线性代数、机器人运动学基础、Python 编程",
+      "objectives": {
+        "knowledge": "掌握刚体几何表示、逆运动学、点云抓取规划与基于力/位控制的机器人操作体系。",
+        "ability": "能够利用 Drake 动力学仿真器与视觉点云接口构建端到端机械臂拾放与灵巧操作链路。",
+        "literacy": "培养系统级机器人工程调试思维、英文论文研读与标准化实验录屏展示能力。"
+      },
+      "textbooks": [
+        "Russ Tedrake, Robotic Manipulation (MIT 开源互动电子书)",
+        "MIT 6.4210 官方 Drake 仿真实验手册与 Notebook"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "机械臂运动学、微分 IK 与关节/任务空间阻抗控制",
+          "hours": 12,
+          "method": "讲授+Notebook",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "RGB-D 点云几何感知、位姿估计（ICP）与反力闭合抓取规划",
+          "hours": 12,
+          "method": "视频+仿真实践",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "接触动力学、移动操作与视觉-策略闭环项目开发",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "非结构化场景操作项目演示、报告与同行评议",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时与测验",
+          "content": "编程作业 5% + 两次阶段测验 35% + 论文互评与交流 10%",
+          "weightPct": 50,
+          "criteria": "概念掌握与算法推导质量"
+        },
+        {
+          "component": "课程项目",
+          "content": "Drake 仿真操作项目提案 10% + 报告摘要 30% + 演示视频 10%",
+          "weightPct": 50,
+          "criteria": "系统集成度与操作成功率"
+        }
+      ]
     }
   },
   {
@@ -115,6 +235,69 @@
       ],
       "hours": "每周讲课 2 次，每次 90 分钟",
       "assessment": "作业 40%，项目 35%，期中考试 25%"
+    },
+    "shortSummary": "面向机器人系统的深度强化学习与模仿学习，重点覆盖离线与目标条件策略。",
+    "attachment4": {
+      "prerequisites": "深度学习基础、微积分与概率论、PyTorch",
+      "objectives": {
+        "knowledge": "掌握面向真实机器人的离线 RL、目标条件策略、多任务泛化及具身大模型策略基础。",
+        "ability": "能够实现稳定高效的策略优化与视觉模仿学习模型，并在仿真中验证泛化性能。",
+        "literacy": "形成面向具身决策问题的科研选题能力、规范实验记录与学术展示能力。"
+      },
+      "textbooks": [
+        "Stanford CS 224R 官方讲义（Chelsea Finn）",
+        "Sergey Levine 等，Offline Reinforcement Learning 综述"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "行为克隆、策略梯度与离线强化学习理论基础",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "Actor-Critic、基于模型 RL 与奖励学习实验实现",
+          "hours": 12,
+          "method": "视频+PyTorch实践",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "目标条件策略、多任务机器人泛化与真机迁移专题",
+          "hours": 14,
+          "method": "实践操作",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "具身强化学习期末研究项目汇报与技术报告",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "深度/离线 RL 算法实现与基准实验",
+          "weightPct": 40,
+          "criteria": "算法正确性与超参分析"
+        },
+        {
+          "component": "期中考核",
+          "content": "核心强化学习与模仿学习理论考核",
+          "weightPct": 25,
+          "criteria": "理论理解与问题分析"
+        },
+        {
+          "component": "期末项目",
+          "content": "具身策略研究项目报告与展示",
+          "weightPct": 35,
+          "criteria": "创新性、严谨性与实验结果"
+        }
+      ]
     }
   },
   {
@@ -124,7 +307,7 @@
     "university": "CMU",
     "organization": "CMU Robotics Institute",
     "category": "具身智能",
-    "instructor": "Deepak Pathak",
+    "instructor": "Guanya Shi",
     "credits": 3,
     "recommendedSem": "3-2",
     "videoHours": 24,
@@ -138,7 +321,7 @@
       "视觉动作策略",
       "IRL"
     ],
-    "assessmentNote": "论文精读汇报 30% + 策略复现实验 40% + 技术总结 30%",
+    "assessmentNote": "作业 60% + 期末项目 40%",
     "officialSyllabus": {
       "sourceUrl": "https://cmu16831.github.io/26fall/",
       "term": "2026 秋",
@@ -151,7 +334,64 @@
         "仿真到现实迁移",
         "安全与多任务机器人学习"
       ],
-      "hours": "每周讲课 2 次，每次 80 分钟"
+      "hours": "每周讲课 2 次，每次 80 分钟",
+      "assessment": "作业 60%，期末项目 40%"
+    },
+    "shortSummary": "围绕 IL、RL、视觉表征与 Sim2Real，构建面向真机决策的机器人学习系统。",
+    "attachment4": {
+      "prerequisites": "机器学习/深度学习基础、线性代数、Python 与 PyTorch",
+      "objectives": {
+        "knowledge": "理解面向机器人决策的模仿学习（DAgger/ACT/Diffusion）、RL、安全控制及 Sim2Real 机理。",
+        "ability": "能够复现视觉-动作策略模型并通过域随机化在物理仿真器中完成鲁棒迁移实验。",
+        "literacy": "树立真机安全边界意识与顶会论文快速复现评估的科研习惯。"
+      },
+      "textbooks": [
+        "CMU 16-831 (2026 Fall) 官方讲义与论文阅读清单（Guanya Shi）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "机器人模仿学习（BC/DAgger）与扩散策略架构解析",
+          "hours": 12,
+          "method": "讲授+论文导读",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "面向决策的视觉表征与高维连续控制强化学习实战",
+          "hours": 12,
+          "method": "视频+代码实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "域随机化、系统辨识与仿真到现实迁移（Sim2Real）机制",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "安全多任务机器人学习综合项目与结课展示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时作业",
+          "content": "4 次机器人学习与策略训练编程作业",
+          "weightPct": 60,
+          "criteria": "代码规范性与仿真验证表现"
+        },
+        {
+          "component": "期末项目",
+          "content": "具身决策综合研究项目报告与 Demo",
+          "weightPct": 40,
+          "criteria": "问题定义深度与实证充分性"
+        }
+      ]
     }
   },
   {
@@ -190,6 +430,68 @@
       ],
       "hours": "每周讲课 2 次，每次 80 分钟",
       "assessment": "官网列出 5 次实现作业，通过 Gradescope 提交；作业包含语言模型、系统优化、规模规律、数据和对齐。"
+    },
+    "shortSummary": "从零构建现代大语言模型，涵盖分词、Transformer、分布式训练与对齐评估。",
+    "attachment4": {
+      "prerequisites": "深度学习系统、Python/PyTorch 编程、计算机体系结构基础",
+      "objectives": {
+        "knowledge": "掌握现代 LLM 分词器、高性能注意力内核、规模定律、分布式并行训练与后训练对齐原理。",
+        "ability": "能够手写完整 Transformer 训练与推理管线，并定位 GPU 算子与显存瓶颈。",
+        "literacy": "具备大规模基础模型（含 VLA 语言底座）工程化训练的严谨实验与算力核算习惯。"
+      },
+      "textbooks": [
+        "Stanford CS 336 官方讲义与 GitHub 开源作业框架"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "BPE 分词器与从零实现高效 Transformer 架构",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "GPU 内存层级、Triton 算子优化与分布式训练系统",
+          "hours": 12,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 3,
+          "content": "Scaling Laws、预训练语料清洗配比实验分析",
+          "hours": 14,
+          "method": "视频+实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 4,
+          "content": "指令微调（SFT）、偏好对齐（RLHF/DPO）与综合评估",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "基础模型实现",
+          "content": "分词器与 Transformer 架构从零实现作业（A1/A2）",
+          "weightPct": 40,
+          "criteria": "单测通过率与显存/吞吐指标"
+        },
+        {
+          "component": "系统与规模规律",
+          "content": "分布式并行、数据清洗与 Scaling Laws 实验（A3/A4）",
+          "weightPct": 40,
+          "criteria": "实验严谨性与加速比表现"
+        },
+        {
+          "component": "对齐与报告",
+          "content": "模型后训练对齐作业与技术分析报告（A5）",
+          "weightPct": 20,
+          "criteria": "对齐效果与实验总结完整性"
+        }
+      ]
     }
   },
   {
@@ -200,10 +502,10 @@
     "organization": "Stanford Robotics Lab",
     "category": "机器人与控制",
     "instructor": "Oussama Khatib",
-    "credits": 2,
+    "credits": 3,
     "recommendedSem": "3-2",
-    "videoHours": 16,
-    "practiceHours": 16,
+    "videoHours": 24,
+    "practiceHours": 24,
     "url": "https://cs.stanford.edu/groups/manips/teaching/cs225a/index.html",
     "platform": "Stanford CS225A 课程主页",
     "summary": "系统讲解操作空间动力学控制（OSC）、力控与柔性体交互实验，巩固机械臂底层控制能力。",
@@ -228,6 +530,69 @@
       ],
       "hours": "每周讲课 2 次，每次 80 分钟",
       "assessment": "作业 40%，期末项目进度、更新和演示 50%，期末项目报告 10%"
+    },
+    "shortSummary": "系统讲授操作空间动力学控制（OSC）、零空间多任务与机械臂力位混合仿真实验。",
+    "attachment4": {
+      "prerequisites": "机器人运动学与动力学基础、线性代数、C++/Python 编程",
+      "objectives": {
+        "knowledge": "掌握机械臂操作空间动力学方程、冗余自由度零空间投影与柔顺阻抗控制理论。",
+        "ability": "能够在物理仿真器中开发多任务优先级的机械臂力/位混合控制器完成交互任务。",
+        "literacy": "培养控制稳定性分析思维与规范的机器人实验项目迭代协作能力。"
+      },
+      "textbooks": [
+        "Oussama Khatib, Stanford CS 225A 讲义与 Sai2 仿真手册",
+        "Siciliano 等，Robotics: Modelling, Planning and Control"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "刚体动力学、雅可比矩阵与操作空间惯性矩阵建模",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "操作空间控制（OSC）与冗余机器人零空间多任务分层",
+          "hours": 12,
+          "method": "编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "接触力控、混合力/位控制与柔顺交互策略仿真实验",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "机械臂复杂交互综合项目开发、演示与报告撰写",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "操作空间控制与多任务层次编程实验",
+          "weightPct": 40,
+          "criteria": "控制器稳定性与跟踪精度"
+        },
+        {
+          "component": "项目阶段展示",
+          "content": "期末机器人交互项目开题、中期与现场 Demo",
+          "weightPct": 50,
+          "criteria": "任务完成质量与鲁棒性"
+        },
+        {
+          "component": "期末报告",
+          "content": "控制架构设计与仿真实验分析报告",
+          "weightPct": 10,
+          "criteria": "理论阐释与报告规范度"
+        }
+      ]
     }
   },
   {
@@ -251,7 +616,7 @@
       "Lyapunov",
       "LQR"
     ],
-    "assessmentNote": "在线视频笔记 30% + 控制仿真实验 40% + 期末案例展示 30%",
+    "assessmentNote": "作业 35%–40% + 期中考试 30% + 期末项目 30%–35%",
     "officialSyllabus": {
       "sourceUrl": "https://underactuated.csail.mit.edu/",
       "instructor": "Russ Tedrake",
@@ -265,6 +630,70 @@
       ],
       "references": [
         "https://catalog.mit.edu/schools/engineering/electrical-engineering-computer-science/"
+      ],
+      "hours": "MIT 官方 3-0-9（12 units）：每周讲课 3 小时、课外学习与项目 9 小时",
+      "assessment": "作业 35%–40%，期中考试 30%，期末项目 30%–35%（无期末笔试）"
+    },
+    "shortSummary": "研究欠驱动系统非线性动力学、轨迹优化与李雅普诺夫反馈稳定控制。",
+    "attachment4": {
+      "prerequisites": "经典力学/动力学、线性代数、微分方程与优化基础",
+      "objectives": {
+        "knowledge": "掌握非线性动力系统相图、极限环、庞加莱映射、动态规划与 SOS/Lyapunov 稳定性验证方法。",
+        "ability": "能够使用直接配点/iLQR 求解欠驱动系统轨迹，并合成带稳定域保证的反馈控制器。",
+        "literacy": "建立以严格数学分析支撑复杂足式/飞行运控设计的工程直觉。"
+      },
+      "textbooks": [
+        "Russ Tedrake, Underactuated Robotics (MIT 开源电子教材与 Drake 代码库)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "非线性系统相图、分岔与倒立摆/Acrobot 能量控制",
+          "hours": 12,
+          "method": "讲授+Notebook",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "价值迭代动态规划、LQR 与有限时域稳定域分析",
+          "hours": 12,
+          "method": "视频+实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "直接配点、微分平坦与足式/接触隐式轨迹优化实战",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "欠驱动机器人综合控制项目建模、仿真与结课报告",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "Drake 非线性控制与轨迹优化系列 Notebook 作业",
+          "weightPct": 35,
+          "criteria": "公式推导与仿真达标率"
+        },
+        {
+          "component": "期中考试",
+          "content": "非线性动力学与最优控制原理期中考核",
+          "weightPct": 30,
+          "criteria": "核心概念与推导准确性"
+        },
+        {
+          "component": "期末项目",
+          "content": "自主选定欠驱动系统的优化控制项目与报告",
+          "weightPct": 35,
+          "criteria": "数学严谨性与实验验证"
+        }
       ]
     }
   },
@@ -307,6 +736,62 @@
       "references": [
         "https://raw.githubusercontent.com/Optimal-Control-16-745/syllabus/main/syllabus.pdf"
       ]
+    },
+    "shortSummary": "结合数值最优控制与凸二次规划 MPC，实现足式与复杂机构实时运动规划。",
+    "attachment4": {
+      "prerequisites": "多变量微积分、线性代数、刚体动力学基础、Julia/Python",
+      "objectives": {
+        "knowledge": "理解数值积分、李群姿态优化（SO(3)/SE(3)）、iLQR/DDP、SQP 与凸模型预测控制。",
+        "ability": "能够手写快速数值轨迹优化求解器并在仿真器中驱动四足/机械臂完成高动态动作。",
+        "literacy": "形成高精度数值计算、实时性约束核算与规范代码单元测试习惯。"
+      },
+      "textbooks": [
+        "CMU 16-745 Optimal Control & RL 官方讲义与 Julia/Python 示例库（Zac Manchester）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "连续系统离散化、RK 数值积分与自动微分动力学",
+          "hours": 12,
+          "method": "讲授+代码",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "无限/有限时域 LQR、凸二次规划与实时 MPC 求解",
+          "hours": 12,
+          "method": "编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "iLQR/DDP、直接配点及三维旋转群流形轨迹优化",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "高动态机器人优化控制/RL 混合项目演示与报告",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业与小测",
+          "content": "4 次数值最优控制编程作业 40% + 课堂小测与参与 10%",
+          "weightPct": 50,
+          "criteria": "求解精度与收效速度"
+        },
+        {
+          "component": "课程项目",
+          "content": "机器人最优控制/MPC 综合仿真项目报告与演示",
+          "weightPct": 50,
+          "criteria": "系统动力学保真度与创新性"
+        }
+      ]
     }
   },
   {
@@ -347,6 +832,62 @@
       "references": [
         "https://www.vorlesungen.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?abschnittId=111307&lang=de&semkez=2024W"
       ]
+    },
+    "shortSummary": "讲授浮基多刚体正逆动力学推导及足式/移动操作机器人全身控制算法。",
+    "attachment4": {
+      "prerequisites": "理论力学（静/动力学）、线性代数、微分方程、MATLAB/Python",
+      "objectives": {
+        "knowledge": "掌握空间运动学、欧拉-牛顿与拉格朗日浮基多体动力学以及零力矩/全身控制模型。",
+        "ability": "能够构建四足与移动操作机器人的动力学模型与基于 QP 的全身控制（WBC）仿真链路。",
+        "literacy": "具备严谨的机构物理建模能力与面向实机稳定运行的动力学校验意识。"
+      },
+      "textbooks": [
+        "ETH Zurich RSL Robot Dynamics 官方讲义与 MATLAB/Python 习题集（Marco Hutter）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "三维旋转参数化（旋转矩阵/四元数/轴角）与多体运动学",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "浮基刚体正逆动力学与关节空间惯性阵递归算法（RNEA/CRBA）",
+          "hours": 12,
+          "method": "习题+编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "接触力约束下的全身动力学控制（WBC）与状态估计仿真",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "足式与飞行多体系统综合建模测验及专题总结汇报",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "习题与阶段测验",
+          "content": "多体建模 MATLAB 习题与阶段测验等价评定",
+          "weightPct": 30,
+          "criteria": "推导与数值仿真正确率"
+        },
+        {
+          "component": "综合考核",
+          "content": "核心刚体动力学、全身控制建模分析与报告汇报",
+          "weightPct": 70,
+          "criteria": "物理方程严谨性与计算精确度"
+        }
+      ]
     }
   },
   {
@@ -370,7 +911,7 @@
       "轨迹规划",
       "机构控制"
     ],
-    "assessmentNote": "Coursera 测验 30% + 机器人运动学/控制代码实践 40% + 汇报 30%",
+    "assessmentNote": "关联 Northwestern ME 449：Coursera 30%–50% + 仿真 20%–30% + 测验 20%–40% + 项目 15%–20%",
     "officialSyllabus": {
       "sourceUrl": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics",
       "instructor": "Kevin Lynch",
@@ -386,6 +927,69 @@
       "references": [
         "https://www.robotics.northwestern.edu/education-and-outreach/index.html",
         "https://www.coursera.org/specializations/modernrobotics/"
+      ],
+      "assessment": "关联 Northwestern 实体课 ME 449：Coursera 30%–50%，仿真编程 20%–30%，测验 20%–40%，项目 15%–20%"
+    },
+    "shortSummary": "以李群李代数和旋量理论为主线，建立机器人运动学、动力学与控制核心数学体系。",
+    "attachment4": {
+      "prerequisites": "高等数学、线性代数、基础编程（Python / MATLAB）",
+      "objectives": {
+        "knowledge": "理解 SE(3) 指数坐标、旋量轴、空间雅可比、牛顿-欧拉动力学与运动规划基础理论。",
+        "ability": "能够基于 Modern Robotics 开源代码库编写完整移动操作机械臂轨迹控制仿真程序。",
+        "literacy": "形成统一的几何视角表达空间运动与受力的规范数学素养。"
+      },
+      "textbooks": [
+        "Kevin Lynch & Frank Park, Modern Robotics: Mechanics, Planning, and Control (Cambridge Univ. Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "刚体位姿、李群 SE(3) 与旋量理论指数积公式",
+          "hours": 12,
+          "method": "讲授+Coursera",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "速度旋量、力旋量对偶与正向/逆向运动学数值迭代",
+          "hours": 12,
+          "method": "视频+编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "开链机械臂动力学、时间最优轨迹生成与力位反馈控制",
+          "hours": 14,
+          "method": "仿真实验",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "youBot 移动操作全栈 CoppeliaSim 综合大项目汇报",
+          "hours": 10,
+          "method": "项目展示",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "在线测验与学习",
+          "content": "Coursera 专项测验与概念小测考核",
+          "weightPct": 40,
+          "criteria": "模块测验通过率"
+        },
+        {
+          "component": "代码与仿真实践",
+          "content": "Modern Robotics 运动学/动力学函数库与仿真验证",
+          "weightPct": 35,
+          "criteria": "接口正确性与轨迹误差"
+        },
+        {
+          "component": "综合项目",
+          "content": "移动操作机器人综合规划控制项目及技术汇报",
+          "weightPct": 25,
+          "criteria": "仿真完成质量与文档规范度"
+        }
       ]
     }
   },
@@ -401,7 +1005,7 @@
     "recommendedSem": "3-1",
     "videoHours": 24,
     "practiceHours": 24,
-    "url": "https://www.cds.caltech.edu/~murray/courses/cds110/fa02/",
+    "url": "https://www.cds.caltech.edu/~murray/wiki/CDS_110/ChE_105,_Spring_2024",
     "platform": "Caltech 开源电子书 / Python Control",
     "summary": "从传递函数、状态空间到频域鲁棒性分析，构建系统的现代反馈控制理论框架。",
     "topics": [
@@ -410,19 +1014,77 @@
       "PID与LQG",
       "鲁棒控制"
     ],
-    "assessmentNote": "Python 控制仿真作业 40% + 测验 30% + 展示 30%",
+    "assessmentNote": "每周作业（含 Python Control 仿真）60% + 期中与期末综合考核 40%",
     "officialSyllabus": {
-      "sourceUrl": "https://www.cds.caltech.edu/~murray/courses/cds110/fa02/",
-      "term": "2002 秋",
+      "sourceUrl": "https://www.cds.caltech.edu/~murray/wiki/CDS_110/ChE_105,_Spring_2024",
+      "term": "2024 春",
       "instructor": "Richard M. Murray",
-      "summary": "介绍反馈系统的分析与设计，结合状态空间方法和经典频域控制。",
+      "summary": "在时域与频域下讲授反馈控制系统的建模、分析、观测器设计与鲁棒性能权衡（Spring 2024，结合 Python Control 开展计算练习）。",
       "topics": [
-        "动态系统建模",
-        "稳定性",
-        "状态反馈",
-        "频率响应与环路设计"
+        "状态空间模型",
+        "能控性与能观性",
+        "LQR 与 MPC",
+        "观测器设计",
+        "频域鲁棒性与 PID 抗饱和"
       ],
-      "hours": "每周两次讲课，分别为 1 小时和 2 小时；另有选听的辅导课"
+      "hours": "Caltech 官方 9 units（3-0-6）：每周讲课 3 小时、课外练习 6 小时",
+      "assessment": "每周作业（含 Python Control 仿真）60%，期中与期末综合考核 40%"
+    },
+    "shortSummary": "涵盖状态空间与频域反馈控制（LQR/观测器/MPC/PID 鲁棒设计）的现代控制基础课。",
+    "attachment4": {
+      "prerequisites": "微积分、线性代数、常微分方程、Python 科学计算基础",
+      "objectives": {
+        "knowledge": "掌握线性/非线性局部线性化模型、极点配置、LQR/MPC、Bode/Nyquist 频域特性与敏感度权衡。",
+        "ability": "能够运用 python-control 工具箱分析系统能控能观性并完成带抗饱和的反馈环路设计。",
+        "literacy": "深入理解不确定性与干扰下工程系统性能极限与鲁棒设计哲学。"
+      },
+      "textbooks": [
+        "Karl J. Åström & Richard M. Murray, Feedback Systems (2nd Ed., Princeton Univ. Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "动态系统输入输出、平衡点线性化与状态空间能控能观性",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "全状态反馈极点配置、LQR 与状态观测器双自由度设计",
+          "hours": 12,
+          "method": "视频+仿真",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "传递函数、Bode/Nyquist 稳定性判据与四灵敏度函数环路成形",
+          "hours": 14,
+          "method": "Python仿真",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "有限时域滚动优化 MPC、PID 抗饱和与课程综合考核",
+          "hours": 10,
+          "method": "考核展示",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "每周作业与仿真",
+          "content": "状态空间与频域设计理论习题及 python-control 仿真练习",
+          "weightPct": 60,
+          "criteria": "推导完整性与闭环响应指标"
+        },
+        {
+          "component": "综合考核",
+          "content": "反馈控制理论期中、期末分析及大作业汇报",
+          "weightPct": 40,
+          "criteria": "鲁棒权衡分析深度与正确性"
+        }
+      ]
     }
   },
   {
@@ -446,7 +1108,7 @@
       "CVXPY",
       "内点法"
     ],
-    "assessmentNote": "CVXPY 编程练习 40% + 习题 30% + 汇报 30%",
+    "assessmentNote": "Gradescope 周作业 + 期中考试 + 24h 开卷 Take-home 期末",
     "officialSyllabus": {
       "sourceUrl": "https://web.stanford.edu/class/ee364a/",
       "term": "2026 夏",
@@ -459,31 +1121,71 @@
         "数值求解",
         "CVXPY"
       ],
-      "hours": "每周讲课 2 次，每次 2 小时"
+      "hours": "每周讲课 2 次，每次 2 小时",
+      "assessment": "Gradescope 周作业，期中考试，24 小时开卷 Take-home Final"
+    },
+    "shortSummary": "讲授凸集、凸函数、拉格朗日对偶与 CVXPY 建模，筑牢运动规划优化数学底座。",
+    "attachment4": {
+      "prerequisites": "线性代数（矩阵分解与特征值）、多元微积分",
+      "objectives": {
+        "knowledge": "能够严格判别凸集与凸函数，推导各类规划（LP/QP/SOCP/SDP）的 KKT 条件与对偶问题。",
+        "ability": "能够将机器人控制、估计与机器学习实际问题转化为标准凸优化模型并用 CVXPY 高效求解。",
+        "literacy": "形成严格的数学建模直觉，能辨析非凸问题的凸松弛近似边界。"
+      },
+      "textbooks": [
+        "Stephen Boyd & Lieven Vandenberghe, Convex Optimization (Cambridge Univ. Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "仿射集、凸集、保凸运算与凸函数一二阶判据",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "LP/QP/SOCP/SDP 标准凸优化问题识别与对偶理论推导",
+          "hours": 12,
+          "method": "视频+习题",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "逼近拟合、统计估计与轨迹规划凸松弛 CVXPY 编程实验",
+          "hours": 14,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "牛顿法、内点法数值原理与综合凸建模考核汇报",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时作业",
+          "content": "每周凸优化理论证明与 CVXPY 建模编程作业",
+          "weightPct": 40,
+          "criteria": "证明严谨度与数值解精度"
+        },
+        {
+          "component": "阶段考核",
+          "content": "凸优化识别与对偶转换专题测验",
+          "weightPct": 30,
+          "criteria": "解题速度与建模准确度"
+        },
+        {
+          "component": "综合期末考核",
+          "content": "综合凸建模与求解开卷分析大作业及答辩",
+          "weightPct": 30,
+          "criteria": "复杂工程建模能力"
+        }
+      ]
     }
-  },
-  {
-    "id": "FC-ISAAC-SIM2REAL",
-    "name": "仿真与实机迁移",
-    "originalTitle": "GPU-Accelerated Physics Simulation & Sim2Real (Isaac Lab / MuJoCo)",
-    "university": "NVIDIA / MIT / ETH",
-    "organization": "NVIDIA / MIT / ETH",
-    "category": "具身智能",
-    "instructor": "Isaac Lab & MuJoCo Open Curriculum",
-    "credits": 3,
-    "recommendedSem": "3-1",
-    "videoHours": 16,
-    "practiceHours": 32,
-    "url": "https://isaac-sim.github.io/IsaacLab/",
-    "platform": "Isaac Lab / MuJoCo 官方文档与教程",
-    "summary": "基于 GPU 并行物理引擎（Isaac Lab / MuJoCo），实践域随机化与策略从仿真向真机的高效迁移。",
-    "topics": [
-      "Isaac Lab",
-      "MuJoCo",
-      "域随机化",
-      "Sim2Real"
-    ],
-    "assessmentNote": "仿真环境搭建 50% + 策略迁移实验 20% + 组会展示 30%"
   },
   {
     "id": "FC-ETH-3DVISION",
@@ -506,7 +1208,7 @@
       "点云处理",
       "三维感知"
     ],
-    "assessmentNote": "3D重建代码作业 40% + 笔记 30% + 展示 30%",
+    "assessmentNote": "论文报告 25% + 期末项目与 Demo 75%（无传统笔试）",
     "officialSyllabus": {
       "sourceUrl": "https://cvg.ethz.ch/lectures/3D-vision/",
       "term": "2026 春",
@@ -522,6 +1224,64 @@
       "hours": "课程目录列每周 3 小时课程与 1 小时自主学习环节",
       "references": [
         "https://www.vvz.ethz.ch/Vorlesungsverzeichnis/sucheLehrangebot.view?abschnittId=120343&ansicht=1&lang=en&seite=0&semkez=2026S"
+      ],
+      "assessment": "论文报告 25%，期末项目与 Demo 75%（无传统笔试）"
+    },
+    "shortSummary": "深入多视几何、SfM/SLAM 与隐式 3D 场景重建（NeRF/3DGS），强化空间感知能力。",
+    "attachment4": {
+      "prerequisites": "线性代数、计算机视觉或图像处理基础、Python/C++ 编程",
+      "objectives": {
+        "knowledge": "系统掌握相机标定、对极几何、SfM 稀疏建图、稠密立体匹配及神经辐射场三维表征。",
+        "ability": "能够从多视角图像序列中恢复相机位姿与稠密三维几何结构，完成三维重建项目开发。",
+        "literacy": "培养研读前沿 3D 视觉顶会论文并将算法快速工程化演示的科研能力。"
+      },
+      "textbooks": [
+        "ETH Zurich CVG 3D Vision 官方讲义与阅读清单（Marc Pollefeys / Daniel Baráth）",
+        "Hartley & Zisserman, Multiple View Geometry in Computer Vision"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "透视相机模型、镜头标定与局部特征检测匹配",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "对极几何、PnP、三角化与 Bundle Adjustment 光束平差",
+          "hours": 12,
+          "method": "视频+代码",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "多视稠密立体匹配、点云配准与神经场景重建实践",
+          "hours": 14,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "前沿 3D 视觉论文精读报告与期末重建项目 Demo 展示",
+          "hours": 10,
+          "method": "汇报展示",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "论文精读报告",
+          "content": "指定 3D 视觉顶会论文深度解读与书面评述",
+          "weightPct": 25,
+          "criteria": "技术拆解深度与批判性思考"
+        },
+        {
+          "component": "期末项目与 Demo",
+          "content": "三维重建/感知实战系统代码、实验消融与 Demo 演示",
+          "weightPct": 75,
+          "criteria": "重建精度、完整度与展示效果"
+        }
       ]
     }
   },
@@ -564,6 +1324,68 @@
       "references": [
         "https://cs231n.stanford.edu/2026/schedule.html"
       ]
+    },
+    "shortSummary": "系统讲授图像识别、目标检测、语义分割、ViT 与视觉生成等深度学习核心技术。",
+    "attachment4": {
+      "prerequisites": "Python 编程基础、线性代数与多元微积分、机器学习入门",
+      "objectives": {
+        "knowledge": "掌握卷积神经网络、反向传播、注意力机制、Vision Transformer、目标检测与扩散生成模型原理。",
+        "ability": "能够从零编写神经网络正向/反向算子，并基于 PyTorch 构建训练各类计算机视觉任务模型。",
+        "literacy": "掌握深度学习实验调参规范、消融对照习惯与清晰可视化的结果分析习惯。"
+      },
+      "textbooks": [
+        "Stanford CS 231n 官方课程笔记与公开作业手册"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "线性分类器、计算图与反向传播手动算子推导",
+          "hours": 12,
+          "method": "讲授+编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "卷积网络架构演进、批量归一化与 PyTorch 训练实践",
+          "hours": 12,
+          "method": "视频+实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "目标检测、语义分割、Vision Transformer 与自监督/扩散模型",
+          "hours": 14,
+          "method": "实践操作",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "视觉感知综合性研究小项目与组会汇报展示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "3 次从零手写层与 PyTorch 视觉网络作业",
+          "weightPct": 45,
+          "criteria": "梯度检验正确率与指标达标"
+        },
+        {
+          "component": "期中考核",
+          "content": "深度视觉架构与优化理论核心测验",
+          "weightPct": 20,
+          "criteria": "概念理解与公式推理"
+        },
+        {
+          "component": "期末项目",
+          "content": "视觉检测/分割/生成专题项目与展示",
+          "weightPct": 35,
+          "criteria": "数据集评测效果与创新性"
+        }
+      ]
     }
   },
   {
@@ -602,43 +1424,62 @@
       ],
       "hours": "每周 1 次讲课和 1 次习题课，各 105 分钟",
       "assessment": "期末考试 70%，课程项目 30%；习题不计分"
-    }
-  },
-  {
-    "id": "FC-GAMES201",
-    "name": "高级物理引擎",
-    "originalTitle": "GAMES 201: Advanced Physics Engines",
-    "university": "GAMES",
-    "organization": "GAMES 图形学社区",
-    "category": "仿真与物理",
-    "instructor": "Yuanming Hu (胡渊鸣)",
-    "credits": 2,
-    "recommendedSem": "3-1",
-    "videoHours": 16,
-    "practiceHours": 16,
-    "url": "https://games-cn.org/games201/",
-    "platform": "GAMES / Bilibili / GitHub",
-    "summary": "基于 Taichi 并行编程实现 MPM 物质点法、流体、布料与软体机器人高并发仿真。",
-    "topics": [
-      "Taichi",
-      "MPM仿真",
-      "GPU并行",
-      "物理求解器"
-    ],
-    "assessmentNote": "Taichi 仿真代码 50% + 笔记 20% + 展示 30%",
-    "officialSyllabus": {
-      "sourceUrl": "https://games-cn.org/games201/",
-      "term": "2020 年公开课",
-      "instructor": "胡渊鸣",
-      "summary": "通过 Taichi 及编程示例练习现代物理引擎的设计和实现。",
-      "topics": [
-        "Taichi 编程",
-        "弹簧质点系统与积分",
-        "刚体和软体",
-        "流体",
-        "材料点法"
+    },
+    "shortSummary": "基于连续介质力学实现刚体、弹性体与可微物理仿真，赋能高精度具身物理引擎开发。",
+    "attachment4": {
+      "prerequisites": "微积分、线性代数、数值分析、C++ 或 Python 数值编程",
+      "objectives": {
+        "knowledge": "理解隐式欧拉/辛积分、刚体约束求解、线/非线性有限元弹性体、流体与可微物理仿真原理。",
+        "ability": "能够编写稳定高效的 C++/Python 物理仿真内核，支持刚柔耦合碰撞检测与梯度回传。",
+        "literacy": "深入认识仿真步长、数值阻尼与接触摩擦建模误差对 Sim2Real 策略迁移的影响。"
+      },
+      "textbooks": [
+        "ETH Zurich CRL Physically-Based Simulation 官方讲义与 C++ 框架（Stelian Coros / Bernhard Thomaszewski）"
       ],
-      "hours": "10 节课，每周 1 节，每节 1 小时"
+      "modules": [
+        {
+          "index": 1,
+          "content": "常微分方程数值时间积分与弹簧-质点系统稳定性",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "连续介质应变张量、超弹性材料与有限元（FEM）离散实现",
+          "hours": 12,
+          "method": "编程实践",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "刚体动力学、符号距离场碰撞处理与可微仿真梯度推导",
+          "hours": 14,
+          "method": "仿真开发",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "软体/刚柔耦合综合仿真器项目演示与原理考核",
+          "hours": 10,
+          "method": "考核展示",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "仿真器项目",
+          "content": "多物理场实时仿真模块编码实现与性能对比展示",
+          "weightPct": 30,
+          "criteria": "物理真实感与实时帧率"
+        },
+        {
+          "component": "理论与综合考核",
+          "content": "时间积分稳定性、有限元与碰撞求解综合笔试/汇报",
+          "weightPct": 70,
+          "criteria": "力学推导与数值精度理解"
+        }
+      ]
     }
   },
   {
@@ -677,6 +1518,63 @@
       ],
       "hours": "每周两次讲课，分别为 105 分钟和 45 分钟；另有习题课",
       "assessment": "期末考试 2 小时，官网另列有补考安排。"
+    },
+    "shortSummary": "严格推导李群 SE(3)、极线几何、Bundle Adjustment 与直接法视觉里程计。",
+    "attachment4": {
+      "prerequisites": "高等数学、线性代数、基本概率统计与 MATLAB/C++/Python 编程",
+      "objectives": {
+        "knowledge": "掌握单应/基础/本质矩阵几何意义、李群 SE(3) 微分扰动模型、BA 与直接法视觉里程计。",
+        "ability": "能够独立编写直接法与特征法双目/单目位姿估计管线完成轨迹精度验证。",
+        "literacy": "构建几何视觉推导中矩阵李代数与数值优化高度一致的严格思维。"
+      },
+      "textbooks": [
+        "TUM CVG Multiple View Geometry 官方讲义（Daniel Cremers）",
+        "Yi Ma 等，An Invitation to 3-D Vision (Springer)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "李群 SO(3)/SE(3)、李代数及三维刚体运动数学基础",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "透视投影、图像特征提取匹配与双视图极线几何重建",
+          "hours": 12,
+          "method": "视频+习题",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "Levenberg-Marquardt 光束平差与直接法视觉里程计编码",
+          "hours": 14,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "几何视觉完整定位推导测验与算法复现汇报",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时习题与代码",
+          "content": "李群推导及直接法视觉里程计复现实验",
+          "weightPct": 30,
+          "criteria": "位姿估计轨迹误差"
+        },
+        {
+          "component": "综合考核",
+          "content": "多视角几何数学理论与应用分析综合测验",
+          "weightPct": 70,
+          "criteria": "公式推导完整性与准确性"
+        }
+      ]
     }
   },
   {
@@ -714,43 +1612,62 @@
       ],
       "hours": "平均每周讲课 3 小时，实验及组会等 5 小时，学习与作业 4 小时",
       "assessment": "两次测验各 20%，实验表现、报告及展示 40%，作业 15%，课堂参与 5%"
-    }
-  },
-  {
-    "id": "FC-MIT-2830J",
-    "name": "制造过程控制",
-    "originalTitle": "2.830J: Control of Manufacturing Processes",
-    "university": "MIT OCW",
-    "organization": "MIT Mechanical Engineering (OCW)",
-    "category": "传统制造",
-    "instructor": "David Hardt & Duane Boning",
-    "credits": 2,
-    "recommendedSem": "4-1",
-    "videoHours": 16,
-    "practiceHours": 16,
-    "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/",
-    "platform": "MIT OpenCourseWare",
-    "summary": "运用统计过程控制（SPC）与实验设计（DOE）监控半导体及离散制造环节波动。",
-    "topics": [
-      "统计过程控制",
-      "DOE实验设计",
-      "良率监控",
-      "工艺稳健性"
-    ],
-    "assessmentNote": "数据分析实践 40% + 测验 30% + 汇报 30%",
-    "officialSyllabus": {
-      "sourceUrl": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/syllabus/",
-      "term": "2008 春",
-      "instructor": "David Hardt / Duane Boning",
-      "summary": "对制造过程进行测量和建模，使用统计与反馈方法分析工艺波动并改进过程。",
-      "topics": [
-        "过程建模",
-        "统计过程控制",
-        "实验设计",
-        "反馈调节"
+    },
+    "shortSummary": "围绕成型与产线工艺设计，探讨智能制造装备控制与规模生产成本质量权衡。",
+    "attachment4": {
+      "prerequisites": "工程制图/CAD 基础、机械制造工艺概论",
+      "objectives": {
+        "knowledge": "掌握注射成型、热成型、CNC 加工精度控制与多工位产线节拍平衡工程分析方法。",
+        "ability": "能够应用面向制造的设计（DFM）与统计公差分析准则优化机器人核心结构件可制造性。",
+        "literacy": "树立成本、良率、周期与柔性生产系统权衡取舍的大工程观。"
+      },
+      "textbooks": [
+        "MIT 2.008 OCW 官方讲义与制造实验指导书（Jung-Hoon Chun / David Hardt）"
       ],
-      "hours": "每周讲课 2 次，每次 90 分钟",
-      "assessment": "习题 50%，测验 40%，课堂参与 10%"
+      "modules": [
+        {
+          "index": 1,
+          "content": "聚合物注塑成型、热成型与精密模具流动物理机理",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "制造过程闭环控制、误差预算与 CNC 工艺路径规范",
+          "hours": 12,
+          "method": "视频+案例",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "面向制造的设计（DFM）结构件公差分析与工艺仿真实践",
+          "hours": 14,
+          "method": "案例实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "批量生产系统成本/良率核算与综合方案设计汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "测验与作业",
+          "content": "阶段制造理论测验 40% + 作业与讨论 20%",
+          "weightPct": 60,
+          "criteria": "工艺物理建模与分析准确性"
+        },
+        {
+          "component": "工艺设计项目",
+          "content": "批量制造系统方案设计与 DFM 展示报告",
+          "weightPct": 40,
+          "criteria": "可制造性改进深度与可行性"
+        }
+      ]
     }
   },
   {
@@ -789,6 +1706,63 @@
       "assessment": "学校课程目录列为替代性期末考核，具体比例以当期大纲为准。",
       "references": [
         "https://www2.eecs.berkeley.edu/Scheduling/EE/schedule-f.html"
+      ],
+      "hours": "每周 3 小时讲授 + 3 小时实验"
+    },
+    "shortSummary": "讲解嵌入式实时调度、有限状态机建模、传感器闭环与信息物理系统安全验证。",
+    "attachment4": {
+      "prerequisites": "数字逻辑基础、C 语言编程、基本微处理器概念",
+      "objectives": {
+        "knowledge": "掌握时间自动机、混合系统建模、实时操作系统多任务调度（RMS/EDF）与时序逻辑验证。",
+        "ability": "能够设计硬件中断安全、响应确定且可形式化检验的嵌入式传感器-执行器闭环控制软件。",
+        "literacy": "筑牢机器人真机部署场景下的实时性底线思维与安全边界意识。"
+      },
+      "textbooks": [
+        "Edward Lee & Sanjit Seshia, Introduction to Embedded Systems: A Cyber-Physical Systems Approach (MIT Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "连续动态与离散状态机耦合的混合信息物理系统（CPS）建模",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "嵌入式中断、总线通讯（I2C/CAN/SPI）与实时多任务调度算法",
+          "hours": 12,
+          "method": "视频+实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "传感器-控制器物理闭环固件开发与硬件在环测试实战",
+          "hours": 14,
+          "method": "实践操作",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "线性时序逻辑（LTL）形式化安全验证与 CPS 项目展示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "实验与作业",
+          "content": "嵌入式硬件接口、RTOS 调度与建模实验作业",
+          "weightPct": 50,
+          "criteria": "实时响应指标与无竞态实现"
+        },
+        {
+          "component": "综合项目与考核",
+          "content": "传感器闭环 CPS 安全系统设计与结课验证汇报",
+          "weightPct": 50,
+          "criteria": "安全验证完备度与系统稳定性"
+        }
       ]
     }
   },
@@ -826,7 +1800,64 @@
         "分布式训练",
         "端侧部署"
       ],
-      "assessment": "5 次实验合计 75%，期末项目 25%，参与额外加分；课程不设笔试。"
+      "assessment": "5 次实验合计 75%，期末项目 25%，参与额外加分；课程不设笔试。",
+      "hours": "MIT 官方 3-0-9（12 units）：每周讲课 3 小时、课外实验与项目 9 小时"
+    },
+    "shortSummary": "系统学习神经网络剪枝、整数量化与机载算力加速，赋能端侧轻量视觉与 VLA 模型。",
+    "attachment4": {
+      "prerequisites": "深度学习基础、PyTorch 编程、基础计算机体系结构知识",
+      "objectives": {
+        "knowledge": "掌握模型剪枝、训练后量化（PTQ）与量化感知训练（QAT）、知识蒸馏及 KV-Cache 压缩机理。",
+        "ability": "能够将视觉骨干网或大语言模型高效量化与内核编译优化，部署至机载 GPU/MCU 端侧算力平台。",
+        "literacy": "形成具身智能真机部署对低延迟、低功耗与高能效比严格把控的工程意识。"
+      },
+      "textbooks": [
+        "MIT 6.5940 官方讲义与 GitHub 高效 AI 系统实验（Song Han）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "网络非结构化/结构化剪枝与低比特量化数学原理",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "神经架构搜索（NAS）、知识蒸馏与轻量视觉模型压缩实验",
+          "hours": 12,
+          "method": "视频+实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "大语言模型与 VLA 量化部署（AWQ/SmoothQuant）与推理加速",
+          "hours": 14,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "端侧受限设备高效深度学习综合加速项目演示与汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "核心编程实验",
+          "content": "5 次模型剪枝、量化、LLM 与系统压缩优化实验",
+          "weightPct": 75,
+          "criteria": "精度保留率与真实推理加速比"
+        },
+        {
+          "component": "期末专题项目",
+          "content": "端侧机载视觉/VLA 模型部署项目报告与展示",
+          "weightPct": 25,
+          "criteria": "端侧延迟实测与工程完成度"
+        }
+      ]
     }
   },
   {
@@ -868,44 +1899,1914 @@
       "references": [
         "https://ethz.ch/content/dam/ethz/special-interest/mavt/robotics-n-intelligent-systems/asl-dam/documents/lectures/autonomous_mobile_robots/spring-2021/Summary%202021.pdf"
       ]
+    },
+    "shortSummary": "聚焦移动机器人的运动学建模、多传感器融合、SLAM 建图与局部/全局自主导航。",
+    "attachment4": {
+      "prerequisites": "线性代数、概率统计、Python/ROS 基础",
+      "objectives": {
+        "knowledge": "掌握轮式与全向移动平台运动学、概率传感器建模、EKF/粒子滤波定位与栅格建图方法。",
+        "ability": "能够整合传感器测量、状态估计与局部避障路径规划算法，实现移动平台仿真自主导航。",
+        "literacy": "形成室外与室内非结构化环境中传感器噪声鲁棒处理与系统集成思维。"
+      },
+      "textbooks": [
+        "Roland Siegwart 等，Introduction to Autonomous Mobile Robots (2nd Ed., MIT Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "轮式移动平台差速/阿克曼运动学与闭环轨迹跟踪控制",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "IMU/激光雷达/视觉里程计测量模型与特征提取方法",
+          "hours": 12,
+          "method": "视频+习题",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "卡尔曼/粒子滤波（MCL）定位、占用栅格建图与 SLAM 框架实战",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "图搜索/势场/DWA 避障规划完整导航系统汇报与综合考核",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "作业与仿真练习",
+          "content": "移动机器人定位、建图与避障仿真测验实践",
+          "weightPct": 40,
+          "criteria": "定位精度与避障安全性"
+        },
+        {
+          "component": "综合考核",
+          "content": "自主导航完整理论分析与工程栈汇报考核",
+          "weightPct": 60,
+          "criteria": "全栈系统分析与理论准确性"
+        }
+      ]
     }
   },
   {
-    "id": "FC-GT-MFG",
-    "name": "数字化制造",
-    "originalTitle": "Digital Manufacturing & Design Technology",
-    "university": "SUNY / Georgia Tech",
-    "organization": "SUNY / Georgia Tech (Coursera)",
-    "category": "传统制造",
-    "instructor": "Coursera Industry Specialization",
-    "credits": 2,
-    "recommendedSem": "3-2",
-    "videoHours": 16,
-    "practiceHours": 16,
-    "url": "https://www.coursera.org/specializations/digital-manufacturing-design-technology",
-    "platform": "Coursera",
-    "summary": "梳理数字化工厂CAD/CAM协同、工业数据流转与智能制造供应链集成概论。",
+    "id": "FC-ETH-263-5911",
+    "name": "机器人学习与基础模型",
+    "originalTitle": "263-5911-00L: Robot Learning: From Foundation Models to Fundamentals",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich CVG",
+    "category": "具身智能",
+    "instructor": "Oier Mees",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cvg.ethz.ch/lectures/Robot-Learning/",
+    "platform": "ETH CVG 官网 / 2026 春官方视频门户",
+    "shortSummary": "融合模仿学习、强化学习与机器人视觉-语言-动作（VLA）基础模型的前沿课程。",
+    "summary": "系统讲授经典策略学习基石至前沿视觉-语言-动作（VLA）机器人基础模型，结合 2026 春官方视频门户完成模仿学习与泛化操作实战。",
     "topics": [
-      "CAD/CAM协同",
-      "数字化工厂",
-      "工艺数字化",
-      "工业流程"
+      "VLA基础模型",
+      "模仿学习",
+      "机器人强化学习",
+      "具身通用策略"
     ],
-    "assessmentNote": "Coursera 证书测验 40% + 案例分析 30% + 汇报 30%",
+    "assessmentNote": "编程实验作业 40% + 前沿论文报告 20% + 研究项目与展示 40%",
     "officialSyllabus": {
-      "sourceUrl": "https://www.coursera.org/specializations/digital-manufacturing-design-technology",
-      "instructor": "Ken English 等",
-      "summary": "SUNY 与 University at Buffalo 的在线专项系列，共 9 门短课，涵盖生产数字化和设计技术。",
+      "sourceUrl": "https://cvg.ethz.ch/lectures/Robot-Learning/",
+      "term": "2026 春",
+      "instructor": "Oier Mees",
+      "summary": "覆盖机器人学习核心原理与现代基础模型方法，包含模仿学习、强化学习、视觉语言导航及 VLA 多任务泛化架构。",
       "topics": [
-        "数字线程",
-        "数字化设计与制造",
-        "工业物联网",
-        "制造数据与安全"
+        "模仿学习与策略表征",
+        "深度强化学习与世界模型",
+        "多模态表征与 VLM 对齐",
+        "视觉-语言-动作（VLA）基础模型"
       ],
-      "hours": "平台估计整个系列约 4 个月，每周约 10 小时",
-      "references": [
-        "https://engineering.buffalo.edu/home/academics/beyond/online/courses/digital-manufacturing.html"
+      "hours": "ETH 官方每周讲课与配套习题/仿真项目，含 2026 春公开视频课程门户",
+      "assessment": "官网列明含多轮编程实验、文献研读及综合机器人学习大项目（具体以当学期 ETH VVZ 为准）。"
+    },
+    "attachment4": {
+      "prerequisites": "深度学习与计算机视觉基础、PyTorch、线性代数与概率统计",
+      "objectives": {
+        "knowledge": "理解从经典行为克隆到现代 Diffusion Policy 及大规模 VLA 基础模型的技术演进脉络。",
+        "ability": "能够微调并部署开源视觉-语言-动作模型在仿真任务中完成多指令泛化控制。",
+        "literacy": "具备评估具身基础模型在跨场景、跨本体泛化与数据飞轮方面的科研洞察力。"
+      },
+      "textbooks": [
+        "ETH Zurich 263-5911-00L (2026 Spring) 官方讲义与视频门户资料（Oier Mees）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "机器人学习基石：行为克隆、复合误差与动作块扩散策略",
+          "hours": 12,
+          "method": "讲授+官方视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "强化学习策略改进、奖励塑形与仿真策略微调实践",
+          "hours": 12,
+          "method": "视频+编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "视觉-语言-动作（VLA）架构、OXE 数据集与微调适配实验",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "多任务泛化机器人基础模型项目评测、报告与学术汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时与编程",
+          "content": "模仿/RL/VLA 阶段性仿真复现编程作业",
+          "weightPct": 40,
+          "criteria": "代码可读性与策略任务成功率"
+        },
+        {
+          "component": "论文研讨",
+          "content": "具身基础模型核心论文精读评述",
+          "weightPct": 20,
+          "criteria": "技术剖析准确度"
+        },
+        {
+          "component": "期末项目",
+          "content": "跨任务 VLA 微调与仿真验证报告展示",
+          "weightPct": 40,
+          "criteria": "泛化结果分析与展示表现"
+        }
       ]
-    }
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-MIT-68200",
+    "name": "计算感觉运动学习",
+    "originalTitle": "6.8200 / 6.S897: Computational Sensorimotor Learning",
+    "university": "MIT",
+    "organization": "MIT CSAIL",
+    "category": "具身智能",
+    "instructor": "Pulkit Agrawal",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://pulkitag.github.io/6.8200/",
+    "platform": "MIT CSAIL 课程主页 / PyTorch",
+    "shortSummary": "探索 DAgger、交互感知与仿真向真机（Sim2Real）迁移的具身感觉运动学习课程。",
+    "summary": "聚焦机器人感觉-运动闭环智能，深入 DAgger 在线模仿、触觉/视觉表征与高鲁棒 Sim2Real 迁移，强化 PyTorch 仿真训练与研究实践。",
+    "topics": [
+      "感觉运动闭环",
+      "DAgger",
+      "Sim2Real",
+      "触觉/视觉策略"
+    ],
+    "assessmentNote": "PyTorch 编程作业 50% + 研究项目 40% + 论文汇报与周报 10%",
+    "officialSyllabus": {
+      "sourceUrl": "https://pulkitag.github.io/6.8200/",
+      "term": "MIT 近年秋季常设课程",
+      "instructor": "Pulkit Agrawal",
+      "summary": "研究如何让具身智能体通过主动交互感知学习运动技能，覆盖模仿学习（DAgger）、强化学习、视觉预测与 Sim2Real 系统部署。",
+      "topics": [
+        "感觉运动学习基础",
+        "DAgger 与交互式模仿学习",
+        "策略优化与内在探索",
+        "仿真向现实迁移（Sim2Real）"
+      ],
+      "hours": "每周两节研究型讲授与研讨（MIT 12 units 标准工作量）",
+      "assessment": "PyTorch 编程作业 50%，研究项目 40%，论文汇报与周报 10%"
+    },
+    "attachment4": {
+      "prerequisites": "深度学习与 PyTorch 熟练掌握、机器学习、基础微积分与概率论",
+      "objectives": {
+        "knowledge": "深刻理解感觉-运动闭环表征、交互式模仿（DAgger）、特权教师-学生蒸馏与 Sim2Real 机理。",
+        "ability": "能够采用 PyTorch 独立编写教师-学生策略蒸馏管线并在仿真中完成视觉感知移动操作迁移。",
+        "literacy": "形成阅读顶尖具身科研论文并设计严谨验证假设的研究规范。"
+      },
+      "textbooks": [
+        "MIT 6.8200 官方大纲讲义与论文阅读清单（Pulkit Agrawal）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "感觉运动系统哲学、自监督视觉表征与 BC/DAgger 算法",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "PyTorch 连续决策策略与特权学生-教师蒸馏实战",
+          "hours": 14,
+          "method": "PyTorch实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "系统辨识、自适应控制与高鲁棒 Sim2Real 迁移方法",
+          "hours": 12,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "传感器闭环研究项目论文撰写、周报汇总与成果演示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "PyTorch 作业",
+          "content": "DAgger/RL/Sim2Real 系列 PyTorch 编程作业",
+          "weightPct": 50,
+          "criteria": "代码实现正确性与收敛指标"
+        },
+        {
+          "component": "研究项目",
+          "content": "独立感觉运动学习研究课题报告与演示",
+          "weightPct": 40,
+          "criteria": "实验设计严谨度与突破性"
+        },
+        {
+          "component": "文献与周报",
+          "content": "每周论文精读汇报与实验进展周报",
+          "weightPct": 10,
+          "criteria": "讨论深度与按期完成率"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-GT-CS8803-DLM",
+    "name": "机器人深度学习",
+    "originalTitle": "CS 8803 (DLM): Deep Learning for Robotics",
+    "university": "Georgia Tech",
+    "organization": "Georgia Tech IRIM",
+    "category": "具身智能",
+    "instructor": "Danfei Xu",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://sites.google.com/view/gt-cs-8803-dlm-spring-2024",
+    "platform": "Georgia Tech 课程主页 / GitHub",
+    "shortSummary": "覆盖 6D 位姿估计、触觉抓取、任务与运动规划（TAMP）及跨本体学习。",
+    "summary": "聚焦机器人感知到长程操作的深度学习体系，深入 6D 物体位姿估计、视触觉抓取、神经任务运动规划（TAMP）与跨本体技能泛化。",
+    "topics": [
+      "6D位姿与抓取",
+      "TAMP",
+      "跨本体学习",
+      "长程操作"
+    ],
+    "assessmentNote": "编程实验作业 40% + 论文研读讨论 20% + 期末操作项目 40%",
+    "officialSyllabus": {
+      "sourceUrl": "https://sites.google.com/view/gt-cs-8803-dlm-spring-2024",
+      "term": "2024 春",
+      "instructor": "Danfei Xu",
+      "summary": "研究深度学习方法如何破解机器人长程操作与跨本体泛化难题，包含 6D 位姿感知、触觉抓取、学习型 TAMP 及基础模型应用。",
+      "topics": [
+        "机器人 6D 位姿与表征",
+        "基于视觉与触觉的抓取合成",
+        "学习增强任务与运动规划（TAMP）",
+        "跨本体机器人学习"
+      ],
+      "hours": "每周两次专题讲座与编程实验，含研究课题研讨环节",
+      "assessment": "官网采用编程实验、前沿论文研读与期末机器人深度学习研究项目综合评定。"
+    },
+    "attachment4": {
+      "prerequisites": "深度学习、计算机视觉基础、机器人运动学初步、PyTorch",
+      "objectives": {
+        "knowledge": "理解面向机器人操作的 6D 位姿估计、学习型 TAMP 符号约束衔接及跨本体动作空间映射。",
+        "ability": "能够搭建多阶段桌面整理仿真任务管道，融合视觉抓取网络与符号运动规划器。",
+        "literacy": "提升跨模态机器人系统缺陷定位与科研项目分工表达能力。"
+      },
+      "textbooks": [
+        "Georgia Tech CS 8803-DLM 官方讲义与开源实验仓库（Danfei Xu）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "6D 物体位姿估计、SE(3) 等变网络与视触觉表征",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "数据驱动 6-DoF 抓取采样网络训练与仿真评估",
+          "hours": 12,
+          "method": "PyTorch实践",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "长程任务与运动规划（TAMP）及跨本体动作迁移实战",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "长程桌面操作综合课题实验分析与会议格式汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程实验",
+          "content": "6D 位姿估计与抓取规划深度学习实验",
+          "weightPct": 40,
+          "criteria": "算法精度与仿真运行稳定度"
+        },
+        {
+          "component": "论文研讨",
+          "content": "TAMP 与跨本体学习前沿文献评析",
+          "weightPct": 20,
+          "criteria": "关键洞察与对比思考质量"
+        },
+        {
+          "component": "期末项目",
+          "content": "长程机器人深度学习专题报告与展示",
+          "weightPct": 40,
+          "criteria": "复杂任务成功率与创新性"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS330",
+    "name": "深度多任务与元学习",
+    "originalTitle": "CS 330: Deep Multi-Task and Meta Learning",
+    "university": "Stanford",
+    "organization": "Stanford IRIS / SAIL",
+    "category": "具身智能",
+    "instructor": "Chelsea Finn",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://cs330.stanford.edu/",
+    "platform": "Stanford CS330 / YouTube / PyTorch",
+    "shortSummary": "围绕多任务表示、MAML/上下文元学习与小样本快速适应，破解多任务策略泛化难题。",
+    "summary": "讲授多任务梯度冲突协调、基于优化与摊销的元学习（MAML/In-Context）及具身小样本适应方法，配套 3–4 次 PyTorch 作业与研究项目。",
+    "topics": [
+      "元学习",
+      "多任务学习",
+      "小样本适应",
+      "上下文学习"
+    ],
+    "assessmentNote": "3–4 次 PyTorch 作业 50% + 期末研究项目 50%",
+    "officialSyllabus": {
+      "sourceUrl": "https://cs330.stanford.edu/",
+      "term": "Stanford 秋季常设课程",
+      "instructor": "Chelsea Finn",
+      "summary": "研究如何让机器学习与机器人模型利用跨任务经验实现零/少样本快速泛化，覆盖多任务架构、MAML 元学习与终身学习。",
+      "topics": [
+        "多任务优化与表征共享",
+        "黑盒/上下文元学习",
+        "基于优化的双层元学习（MAML）",
+        "贝叶斯元学习与元强化学习",
+        "终身与持续学习"
+      ],
+      "hours": "每周两次讲课与专题研讨，官方配置 3 units 研究生级学分负荷",
+      "assessment": "官网列明 3–4 次 PyTorch 编程作业（含梯度元学习与多任务实现）结合期末研究项目评定。"
+    },
+    "attachment4": {
+      "prerequisites": "深度学习与神经网络基础（如 CS 229/231n）、PyTorch、微积分梯度计算",
+      "objectives": {
+        "knowledge": "掌握多任务损失平衡、元梯度二阶微分（MAML）、上下文学习及元强化学习核心机制。",
+        "ability": "能够使用 PyTorch 实现高阶元梯度训练与少样本任务适应模型并在分布外任务中定量验证。",
+        "literacy": "形成面向少样本开放环境快速自适应与持续演化的算法抽象思维。"
+      },
+      "textbooks": [
+        "Stanford CS 330 官方课程讲义与开源作业库（Chelsea Finn）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "多任务学习架构设计、梯度冲突解决与负迁移分析",
+          "hours": 10,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "黑盒/度量元学习及 Transformer 上下文少样本学习实现",
+          "hours": 12,
+          "method": "PyTorch作业",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "双层优化元学习（MAML）、元强化学习与非平稳环境探索",
+          "hours": 16,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "面向具身多任务少样本适应的期末研究项目报告与答辩",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "PyTorch 作业",
+          "content": "3–4 次多任务与元学习核心算法编程作业",
+          "weightPct": 50,
+          "criteria": "代码单元测试与收敛对比效果"
+        },
+        {
+          "component": "研究项目",
+          "content": "多任务/元学习方向研究型大项目报告与展示",
+          "weightPct": 50,
+          "criteria": "任务设计合理性与消融充分度"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS381",
+    "name": "具身智能体感觉运动学习",
+    "originalTitle": "CS 381 / EE 381: Sensorimotor Learning for Embodied Agents",
+    "university": "Stanford",
+    "organization": "Stanford REAL Lab",
+    "category": "具身智能",
+    "instructor": "Shuran Song",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&q=CS381",
+    "platform": "Stanford REAL Lab / ExploreCourses",
+    "shortSummary": "探讨物理具身 AI 与静态互联网 AI 差异，涵盖多感官策略与持续适应研究研讨。",
+    "summary": "聚焦物理世界中自主具身智能体的现代学习算法，深入分析具身智能与静态互联网 AI 本质差异，融合论文角色辩论研讨与前沿顶点课题。",
+    "topics": [
+      "具身智能原理",
+      "多感官交互",
+      "论文研讨",
+      "持续物理适应"
+    ],
+    "assessmentNote": "前沿论文交互研讨 40% + 具身顶点研究项目 60%",
+    "officialSyllabus": {
+      "sourceUrl": "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&q=CS381",
+      "term": "Stanford 2024–2026 学年研究生研讨课（核实当季 ExploreCourses 开设状态）",
+      "instructor": "Shuran Song",
+      "summary": "探索自主机器人作为物理具身智能体的先进机器学习方法，重点分析视觉、触觉及深度等原始传感输入到物理动作的映射与持续适应。",
+      "topics": [
+        "具身 AI 与互联网 AI 的本质分野",
+        "面向动作的主动感知与可供性（Affordance）",
+        "柔性物体与复杂交互控制学习",
+        "软硬件协同物理适应"
+      ],
+      "hours": "Stanford ExploreCourses 标准 3 units 研究生专题研讨与研究实验",
+      "assessment": "由学生分饰作者/审稿人角色的论文辩论讨论与涵盖提案、展示和终稿的顶点研究项目构成。"
+    },
+    "attachment4": {
+      "prerequisites": "机器学习、计算机视觉或机器人学基础，熟练使用 PyTorch",
+      "objectives": {
+        "knowledge": "系统辨析互联网大模型范式与物理具身闭环系统在数据分布、物理反馈及硬件共进化上的本质差异。",
+        "ability": "能够独立构思具身交互算法假设并在仿真环境中实施完整的对照验证实验。",
+        "literacy": "通过模拟学术审稿人与作者辩论，训练严谨批判性思维与顶会论文写作规范。"
+      },
+      "textbooks": [
+        "Stanford CS 381 / EE 381 官方论文清单与 REAL@Stanford 开源工具包"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "具身 AI vs 互联网 AI：主动感知、具身数据收集与可供性表示",
+          "hours": 12,
+          "method": "讲授+文献研讨",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "多传感融合（视觉/深度/触觉）与柔性交互物体操作前沿拆解",
+          "hours": 12,
+          "method": "角色辩论+分析",
+          "objective": "知识+素养"
+        },
+        {
+          "index": 3,
+          "content": "顶点课题算法原型的 PyTorch 仿真实现与失败案例定位",
+          "hours": 14,
+          "method": "研究实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "顶点研究项目提案汇报、终期会议格式论文撰写与答辩",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "论文深度研讨",
+          "content": "按作者/审稿人分工开展前沿论文评述与辩论",
+          "weightPct": 40,
+          "criteria": "批判分析深度与讨论贡献"
+        },
+        {
+          "component": "顶点研究项目",
+          "content": "课题开题提案、仿真代码实现与终期报告演示",
+          "weightPct": 60,
+          "criteria": "实验设计严谨度与实证质量"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS326",
+    "name": "高级机器人操作专题",
+    "originalTitle": "CS 326: Topics in Advanced Robotic Manipulation",
+    "university": "Stanford",
+    "organization": "Stanford IPRL",
+    "category": "具身智能",
+    "instructor": "Jeannette Bohg",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://web.stanford.edu/class/cs326/",
+    "platform": "Stanford IPRL 课程主页",
+    "shortSummary": "聚焦视触觉融合感知、灵巧多指手操作规划、论文正反辩论及会议格式研究项目。",
+    "summary": "深入机器人灵巧操作前沿科学问题，涵盖视触觉多模态感知、接触丰富操作规划与灵巧手控制，采用论文正反辩论与会议标准研究项目制。",
+    "topics": [
+      "视触觉感知",
+      "灵巧手操作",
+      "接触规划",
+      "论文正反辩论"
+    ],
+    "assessmentNote": "论文精读与正反辩论 35% + 课堂参与 15% + 会议格式研究项目 50%",
+    "officialSyllabus": {
+      "sourceUrl": "https://web.stanford.edu/class/cs326/",
+      "term": "Stanford 2024–2026 学年专题课",
+      "instructor": "Jeannette Bohg",
+      "summary": "深入剖析自主机械臂操作的关键瓶颈与前沿方案，覆盖触觉传感、操作技能表示、力控制与多步骤规划，辅以正反辩论与研究项目。",
+      "topics": [
+        "视触觉传感与力觉表征",
+        "灵巧手与工具使用操作",
+        "接触隐式规划与反应式控制",
+        "可变形物及长程操作泛化"
+      ],
+      "hours": "Stanford 3–4 units 专题讲座、论文正反辩论课与研究实践",
+      "assessment": "官网列明含多轮主题论文正反方辩论点评及严格按顶会模板提交的期末研究项目。"
+    },
+    "attachment4": {
+      "prerequisites": "机器人学基础（如 CS 223A/225A/237A）与机器学习/CV 基础",
+      "objectives": {
+        "knowledge": "理解面向复杂接触的视触觉传感器融合模型、灵巧手抓取稳定性及反应式操作架构。",
+        "ability": "能够针对开放式灵巧操作问题复现前沿基线方法并完成改进型对比实验。",
+        "literacy": "通过正反方学术辩论深入掌握科研方法论局限性识别与规范顶会论文行文能力。"
+      },
+      "textbooks": [
+        "Stanford CS 326 官方讲义与灵巧操作顶会论文集（Jeannette Bohg）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "机械手与视触觉感知物理原理、触觉仿真表征建模",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "接触丰富操作技能学习与灵巧操纵运动生成论文辩论",
+          "hours": 12,
+          "method": "正反辩论+研讨",
+          "objective": "知识+素养"
+        },
+        {
+          "index": 3,
+          "content": "灵巧操作/视触觉基线复现与改进仿真实验验证",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "CoRL/RSS 会议格式研究项目论文提交与成果展示",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "正反论文辩论",
+          "content": "专题文献对比解读及正反方辩论陈述",
+          "weightPct": 35,
+          "criteria": "技术论证力度与反驳深度"
+        },
+        {
+          "component": "平时研讨",
+          "content": "课前阅读综述与课堂同行问答",
+          "weightPct": 15,
+          "criteria": "思考深度与参与度"
+        },
+        {
+          "component": "会议研究项目",
+          "content": "顶会格式操作研究论文及实验视频",
+          "weightPct": 50,
+          "criteria": "实验严谨度与创新价值"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-CMU-16741",
+    "name": "机器人操作力学",
+    "originalTitle": "16-741: Mechanics of Manipulation",
+    "university": "CMU",
+    "organization": "CMU Robotics Institute",
+    "category": "机器人与控制",
+    "instructor": "Matthew Mason / Zackory Erickson",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://zackory.com/16741-25",
+    "platform": "CMU Robotics Institute 课程主页",
+    "shortSummary": "夯实抓取几何约束、摩擦锥与接触静/动力学物理机理，衔接力感知操作。",
+    "summary": "以经典操作力学专著为纲，严格推导多面体抓持形式/力封闭、库仑摩擦锥、准静态推滑力学与被动柔顺机理，并完成 IEEE 标准报告视频项目。",
+    "topics": [
+      "接触力学",
+      "力/形封闭",
+      "摩擦锥分析",
+      "准静态推滑"
+    ],
+    "assessmentNote": "力学理论作业 40% + 期中考核 20% + IEEE 项目报告与视频 40%",
+    "officialSyllabus": {
+      "sourceUrl": "https://zackory.com/16741-25",
+      "term": "2025 春 / 近年秋季常设（12 units）",
+      "instructor": "Zackory Erickson / Matthew Mason",
+      "summary": "系统讲授机器人抓持与物理环境交互的运动学、静力学与动力学，研究如何巧用几何约束、重力与摩擦力完成稳健操作。",
+      "topics": [
+        "位形空间与螺旋运动学约束",
+        "形式封闭与力封闭抓取合成",
+        "Coulomb 摩擦锥与不确定性边界",
+        "准静态推动与在手（In-hand）操作动力学"
+      ],
+      "hours": "CMU 官方 12 units（每周两节 80 分钟讲课及力学推导/项目实践）",
+      "assessment": "官方考核涵盖力学推导与编程作业、阶段测验及采用 IEEE 会议报告与展示视频格式的期末项目。"
+    },
+    "attachment4": {
+      "prerequisites": "刚体静力学与动力学、线性代数、三维空间几何、Python",
+      "objectives": {
+        "knowledge": "严密掌握平面/三维力旋量、凸包力封闭判据、摩擦极限面与准静态滑动微分方程。",
+        "ability": "能够计算多指接触抓取矩阵并编写接触摩擦状态预测与推进仿真代码。",
+        "literacy": "形成扎实的接触物理第一性原理直觉，严格遵循 IEEE 工程研究报告与演示规范。"
+      },
+      "textbooks": [
+        "Matthew T. Mason, Mechanics of Robotic Manipulation (MIT Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "旋量接触几何约束、形状封闭与线性规划抓取合成",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "Coulomb 摩擦锥、力封闭判定与极限面（Limit Surface）理论",
+          "hours": 12,
+          "method": "推导+作业",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "准静态推滑轨迹与刚柔接触交互稳定性仿真编码验证",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "操作力学专题 IEEE 会议论文撰写、演示视频录制与汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "理论与仿真作业",
+          "content": "抓取约束、摩擦锥与接触求解计算作业",
+          "weightPct": 40,
+          "criteria": "力学推导与数值验证正确度"
+        },
+        {
+          "component": "阶段考核",
+          "content": "接触力学核心原理分析笔试测验",
+          "weightPct": 20,
+          "criteria": "物理概念阐释严谨度"
+        },
+        {
+          "component": "IEEE 期末项目",
+          "content": "IEEE 格式操作力学研究报告与实验视频",
+          "weightPct": 40,
+          "criteria": "理论结合实验深度与视频呈现"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS227A",
+    "name": "机器人感知",
+    "originalTitle": "CS 227A / EE 227: Robot Perception",
+    "university": "Stanford",
+    "organization": "Stanford REAL Lab",
+    "category": "计算机视觉",
+    "instructor": "Shuran Song",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&q=CS227A",
+    "platform": "Stanford REAL Lab / ExploreCourses",
+    "shortSummary": "贯穿视觉/触觉/声学硬件机理与传感器到动作管线实现，从零构建闭环抓取感知栈。",
+    "summary": "系统讲授相机、深度、触觉与声学等机器人传感器物理机理及原始信号解译算法，通过递进式作业从零搭建完整视觉抓放仿真闭环并对比模块化与端到端架构。",
+    "topics": [
+      "多模态传感器",
+      "深度与触觉感知",
+      "抓放系统闭环",
+      "模块化vs端到端"
+    ],
+    "assessmentNote": "递进系统编程作业 55% + 瓶颈分析笔记 15% + 期末项目报告 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://explorecourses.stanford.edu/search?view=catalog&filter-coursestatus-Active=on&q=CS227A",
+      "term": "Stanford 近年秋季/春季研究生课（3–4 units）",
+      "instructor": "Shuran Song",
+      "summary": "全面覆盖视觉、触觉与声学传感器原理、噪声信号处理、三维场景理解及模块化与端到端感知-决策架构迭代评估。",
+      "topics": [
+        "机器人多模态传感硬件",
+        "深度点云与状态提取",
+        "三维场景理解与可供性",
+        "模块化感知规划 vs 端到端策略"
+      ],
+      "hours": "每周讲课结合连续递进式 Python 机器人感知系统仿真编码作业",
+      "assessment": "递进式编码构建仿真视觉机器人闭环系统为主体，4 units 选修附扩展研究提案与书面报告。"
+    },
+    "attachment4": {
+      "prerequisites": "Python 编程熟练掌握、线性代数与数据结构基础",
+      "objectives": {
+        "knowledge": "掌握视觉相机、深度成像、视触觉及声学传感成像物理机理与场景语义-几何提取方法。",
+        "ability": "能够从零编写包含点云分割、目标定位与抓取生成的全栈仿真机械臂抓放系统并诊断瓶颈。",
+        "literacy": "具备横向评测模块化感知流水线与端到端神经网络优劣势的客观工程视野。"
+      },
+      "textbooks": [
+        "Stanford CS 227A / EE 227 官方讲义与 Python 仿真工程底座（Shuran Song）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "视觉、RGB-D 深度相机、视触觉及声学传感物理与标定原理",
+          "hours": 10,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "含噪传感流处理、点云配准分割与三维语义表征实现",
+          "hours": 14,
+          "method": "Python编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "仿真机械臂抓放全栈闭环集成与端到端策略对比实验",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "感知系统瓶颈定位改进报告与期末拓展提案答辩",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "系统编码作业",
+          "content": "递进式搭建完整视觉抓放机器人感知管线",
+          "weightPct": 55,
+          "criteria": "闭环抓放成功率和运行效率"
+        },
+        {
+          "component": "瓶颈诊断分析",
+          "content": "模块化与端到端系统失效模式分析文档",
+          "weightPct": 15,
+          "criteria": "故障分析精准度"
+        },
+        {
+          "component": "期末项目报告",
+          "content": "扩展感知系统改进方案论文与演示",
+          "weightPct": 30,
+          "criteria": "方案设计与验证说服力"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-UPENN-MEAM5170",
+    "name": "机器人控制与优化",
+    "originalTitle": "MEAM 5170: Control and Optimization with Applications in Robotics",
+    "university": "UPenn",
+    "organization": "UPenn GRASP Lab",
+    "category": "机器人与控制",
+    "instructor": "Michael Posa",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://www.seas.upenn.edu/~posa/meam517/MEAM517_Syllabus.pdf",
+    "platform": "UPenn GRASP Lab / Drake / PDF 讲义",
+    "shortSummary": "专注非光滑接触混合动力学建模、轨迹优化及足式与操作高动态 MPC。",
+    "summary": "以非光滑刚体接触与混合系统控制为特色，系统覆盖 Lyapunov 稳定、直接配点轨迹优化、线性互补接触约束与足式/灵巧操作实机级 MPC。",
+    "topics": [
+      "非光滑接触",
+      "轨迹优化",
+      "足式/操作MPC",
+      "混合系统稳定"
+    ],
+    "assessmentNote": "作业 30% + 期中考试 30% + 期末项目 35% + 课堂参与 5%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.seas.upenn.edu/~posa/meam517/MEAM517_Syllabus.pdf",
+      "term": "UPenn 秋季常设核心课",
+      "instructor": "Michael Posa",
+      "summary": "结合优化与 Lyapunov 理论设计复杂机器人动力学与接触控制算法，聚焦欠驱动、混合跳跃及带摩擦接触的运动生成。",
+      "topics": [
+        "刚体与混合接触动力学",
+        "LQR 与 Lyapunov 稳定性",
+        "直接配点与接触隐式轨迹优化",
+        "在线接触 MPC 控制"
+      ],
+      "hours": "UPenn 1.0 CU（每周讲授结合理论推演与 Drake/Python 数值优化编程）",
+      "assessment": "作业 30%，期中考试 30%，期末项目 35%，课堂参与 5%"
+    },
+    "attachment4": {
+      "prerequisites": "线性代数、常微分方程、刚体动力学、Python 编程",
+      "objectives": {
+        "knowledge": "掌握线性互补接触（LCP）、混合系统跳跃映射、直接配点优化及接触 MPC 控制原理。",
+        "ability": "能够针对含多点碰撞摩擦的双足/四足或推滑机构建立优化轨迹求解与稳定反馈控制器。",
+        "literacy": "理解接触不连续性导致的数值梯度非光滑挑战及其工程正则化解法。"
+      },
+      "textbooks": [
+        "UPenn MEAM 5170 官方大纲讲义与参考资料（Michael Posa, GRASP Lab）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "拉格朗日动力学建模、线性互补接触与混合系统表示",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "LQR、SOS/Lyapunov 吸引域估计与反馈稳定控制作业",
+          "hours": 12,
+          "method": "数值计算实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "直接配点、接触隐式轨迹优化与在线接触 MPC 仿真",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "足式或带接触操作优化控制项目实现、期中复盘与答辩",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时作业",
+          "content": "理论推导与数值轨迹优化编程作业",
+          "weightPct": 30,
+          "criteria": "求解器收敛与约束满足精度"
+        },
+        {
+          "component": "期中考试",
+          "content": "接触建模与稳定控制核心原理笔试",
+          "weightPct": 30,
+          "criteria": "动力学与优化推导正确率"
+        },
+        {
+          "component": "期末项目与参与",
+          "content": "期末接触 MPC 项目 35% + 讨论参与 5%",
+          "weightPct": 40,
+          "criteria": "系统动态表现与汇报质量"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-UCB-CS287",
+    "name": "高级机器人学",
+    "originalTitle": "CS 287: Advanced Robotics",
+    "university": "UC Berkeley",
+    "organization": "UC Berkeley EECS",
+    "category": "机器人与控制",
+    "instructor": "Pieter Abbeel",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/",
+    "platform": "UC Berkeley EECS 公开讲义与视频",
+    "shortSummary": "深挖 iLQR/DDP、序列凸规划（SCP）、MDP 与信念空间部分可观规划控制。",
+    "summary": "以不确定性与最优化控制为主轴，系统讲授 LQR、iLQR/DDP、序列凸规划（SCP）、MDP 动态规划以及信念空间 POMDP 控制，含 5 次深度编程作业。",
+    "topics": [
+      "iLQR与DDP",
+      "序列凸规划",
+      "MDP/POMDP",
+      "信念空间规划"
+    ],
+    "assessmentNote": "5 次编程作业 60% + 开放项目 30% + 期中考试 10%",
+    "officialSyllabus": {
+      "sourceUrl": "https://people.eecs.berkeley.edu/~pabbeel/cs287-fa19/",
+      "term": "Fall 2019 完整公开版（3 units）",
+      "instructor": "Pieter Abbeel",
+      "summary": "聚焦机器人决策与控制中的核心算法，涵盖离散/连续 MDP、LQR/DDP 最优控制、序列凸优化及部分可观信念空间规划与学习。",
+      "topics": [
+        "MDP 与价值/策略迭代",
+        "LQR、iLQR 与微分动态规划（DDP）",
+        "序列凸规划（SCP）碰撞避障轨迹优化",
+        "EKF/UKF/粒子滤波及信念空间规划"
+      ],
+      "hours": "UC Berkeley 3 units：每周 3 小时讲课 + 6 小时编程作业与项目",
+      "assessment": "5 次编程作业 60%，开放研究项目 30%，期中考试 10%"
+    },
+    "attachment4": {
+      "prerequisites": "人工智能/机器学习初步、线性代数、概率统计、Python",
+      "objectives": {
+        "knowledge": "掌握 MDP、iLQR/DDP 二阶轨迹优化、序列凸规划（SCP）与 POMDP 信念空间规划理论。",
+        "ability": "能够独立编写 DDP 求解器、SCP 无碰撞运动规划器及粒子/信念滤波控制仿真系统。",
+        "literacy": "理解随机不确定环境下规划与控制统一表述的严格算法框架。"
+      },
+      "textbooks": [
+        "UC Berkeley CS 287 官方视频、讲义与 5 套编程实验手册（Pieter Abbeel）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "MDP 值迭代/策略迭代及连续状态近似动态规划",
+          "hours": 10,
+          "method": "讲授+作业",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "LQR、iLQR 与微分动态规划（DDP）二阶最优控制实现",
+          "hours": 14,
+          "method": "视频+编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "序列凸规划（SCP）高维机械臂避障与信念空间 POMDP 规划",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "机器人不确定性规划开放研究项目设计与成果演示",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程作业",
+          "content": "5 次涵盖 MDP/iLQR/SCP/信念规划的核心代码作业",
+          "weightPct": 60,
+          "criteria": "算例求解准确率与运行效率"
+        },
+        {
+          "component": "开放项目",
+          "content": "高级机器人最优/不确定规划开放课题报告与 Demo",
+          "weightPct": 30,
+          "criteria": "算法创新性与验证完整性"
+        },
+        {
+          "component": "期中考试",
+          "content": "最优控制与状态空间规划基础理论测验",
+          "weightPct": 10,
+          "criteria": "公式推导正确率"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-ETH-151-0563",
+    "name": "动态规划与最优控制",
+    "originalTitle": "151-0563-01L: Dynamic Programming and Optimal Control",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich IDSC",
+    "category": "机器人与控制",
+    "instructor": "Raffaello D'Andrea",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://www.idsc.ethz.ch/",
+    "platform": "ETH IDSC / 开源视频与习题",
+    "shortSummary": "严密讲授 Bellman 最优性原理、离散最短路、无限时域迭代与随机最优控制。",
+    "summary": "以 Bertsekas 经典理论体系为纲，严密推导有限与无限时域动态规划、确定/随机最短路、价值与策略迭代，并结合多机器人调度场景开展编程实战。",
+    "topics": [
+      "Bellman方程",
+      "值/策略迭代",
+      "无限时域DP",
+      "连续最优控制"
+    ],
+    "assessmentNote": "习题与编程挑战 30% + 核心原理与最优控制案例综合考核 70%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.idsc.ethz.ch/",
+      "term": "ETH 秋季常设核心课（4 ECTS）",
+      "instructor": "Raffaello D'Andrea",
+      "summary": "系统讲授序贯决策与最优控制的数学和算法工具，覆盖动态规划算法、最短路、无限时域折扣/平均代价及连续时间庞特里亚金极小值原理。",
+      "topics": [
+        "动态规划基本原理与最优性",
+        "确定性系统与最短路径算法",
+        "无限时域值迭代、策略迭代与线性规划解法",
+        "近似动态规划（ADP）与连续时间最优控制"
+      ],
+      "hours": "4 ECTS：每周 2 小时讲课 + 1 小时习题与编程练习",
+      "assessment": "以期末综合考试及课程经典编程挑战习题考核（按 ETH IDSC 官方大纲标准）"
+    },
+    "attachment4": {
+      "prerequisites": "微积分、线性代数、基础概率论与编程能力",
+      "objectives": {
+        "knowledge": "掌握 Bellman 原理收敛性条件、值迭代/策略迭代算子压缩性质及庞特里亚金极小值原理。",
+        "ability": "能够对高维离散/随机决策系统推导 Bellman 方程，并编写状态裁剪与近似动态规划求解程序。",
+        "literacy": "建立从数学第一性原理审视强化学习与启发式规划算法的严密逻辑根基。"
+      },
+      "textbooks": [
+        "Dimitri P. Bertsekas, Dynamic Programming and Optimal Control (Vol. I & II)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "有限时域动态规划算法、基本性质与状态增广技巧",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "确定性最短路（Dijkstra/A*/Label Correcting）及连续变分推导",
+          "hours": 12,
+          "method": "习题+编程",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "无限时域随机折扣问题、值/策略迭代及近似动态规划实现",
+          "hours": 14,
+          "method": "编程实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "仓储多机调度编程挑战总结与最优控制理论综合考核",
+          "hours": 10,
+          "method": "考核展示",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "习题与编程",
+          "content": "动态规划推导习题与近似 DP 编程挑战赛",
+          "weightPct": 30,
+          "criteria": "最优策略求得质量与收敛速度"
+        },
+        {
+          "component": "综合考核",
+          "content": "最优性定理推导与典型控制问题求解综合评定",
+          "weightPct": 70,
+          "criteria": "数学证明严密性与建模正确度"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-UPENN-MEAM6200",
+    "name": "自主飞行与高级机器人",
+    "originalTitle": "MEAM 6200: Advanced Robotics",
+    "university": "UPenn",
+    "organization": "UPenn GRASP Lab",
+    "category": "机器人与控制",
+    "instructor": "Vijay Kumar",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://catalog.upenn.edu/courses/meam/",
+    "platform": "UPenn GRASP Lab / Python 仿真栈",
+    "shortSummary": "以旋翼自主飞行为载体，贯穿 SE(3) 几何控制、Minimum Snap 轨迹与视觉惯性导航全栈。",
+    "summary": "以空中机器人高速自主穿行复杂障碍为核心工程线索，深入几何姿态控制、微分平坦与最小急动（Minimum Snap）轨迹生成，贯通三大渐进式系统工程项目。",
+    "topics": [
+      "几何姿态控制",
+      "Minimum Snap轨迹",
+      "自主飞行全栈",
+      "视觉惯性导航"
+    ],
+    "assessmentNote": "作业 15% + 考试 35% + 三大系统项目 50%",
+    "officialSyllabus": {
+      "sourceUrl": "https://catalog.upenn.edu/courses/meam/",
+      "term": "UPenn 春季经典研究生课",
+      "instructor": "Vijay Kumar",
+      "summary": "讲授高速移动与飞行机器人的几何运动控制、平滑走廊轨迹优化及机载感知规划全系统工程集成。",
+      "topics": [
+        "SO(3)/SE(3) 几何非线性姿态位置控制",
+        "三维网格图搜索与安全凸多面体飞行走廊",
+        "微分平坦性与 Minimum Snap 样条规划",
+        "视觉惯性状态估计（VIO）全栈联调"
+      ],
+      "hours": "每周两次专题讲授与 GRASP Lab 高耦合 Python 系统级仿真开发实验",
+      "assessment": "作业 15%，考试 35%，三大递进式自主飞行机器人系统项目 50%"
+    },
+    "attachment4": {
+      "prerequisites": "多变量微积分、线性代数、刚体动力学基础与 Python 编程",
+      "objectives": {
+        "knowledge": "掌握基于 SO(3) 李群的非线性几何控制、微分平坦理论与安全凸走廊多项式轨迹优化原理。",
+        "ability": "能够从零编写包含控制、3D A*/RRT* 规划、Minimum Snap 优化与 VIO 融合的三维飞行全栈程序。",
+        "literacy": "磨炼跨感知-规划-控制模块的软件架构解耦、集成联调与抗扰实测素养。"
+      },
+      "textbooks": [
+        "UPenn MEAM 6200 官方讲义与 RotorPy 开源系统项目库（Vijay Kumar）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "无人机动力学建模与 SO(3)/SE(3) 非线性几何追踪控制项目",
+          "hours": 12,
+          "method": "讲授+项目1",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "三维点云占有栅格建图、图搜索及安全多面体轨迹规划项目",
+          "hours": 12,
+          "method": "视频+项目2",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "视觉惯性状态估计（ESKF/VIO）与未知迷宫全栈自主穿行联调",
+          "hours": 14,
+          "method": "系统项目3",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "三大系统极限穿行性能对比、核心控制理论笔试与成果展示",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "平时作业",
+          "content": "三维旋转与微分平坦数学基础作业",
+          "weightPct": 15,
+          "criteria": "代数推导完整与准确性"
+        },
+        {
+          "component": "综合考试",
+          "content": "几何控制、轨迹规划与状态估计原理考试",
+          "weightPct": 35,
+          "criteria": "理论理解深度"
+        },
+        {
+          "component": "三大系统项目",
+          "content": "几何控制、三维规划与 VIO 全栈自主穿行项目",
+          "weightPct": 50,
+          "criteria": "飞行速度、无碰撞率与系统完成度"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS237A",
+    "name": "机器人自主原理 I",
+    "originalTitle": "CS 237A: Principles of Robot Autonomy I",
+    "university": "Stanford",
+    "organization": "Stanford ASL",
+    "category": "机器人与控制",
+    "instructor": "Marco Pavone / Jeannette Bohg",
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://online.stanford.edu/courses/cs237a-principles-robot-autonomy-i",
+    "platform": "Stanford Online / ROS2 / Gazebo",
+    "shortSummary": "系统讲授移动机器人运动学、控制、基于 ROS2 的路径规划与 SLAM 核心工程栈。",
+    "summary": "以自主移动机器人的感知-规划-控制闭环为主干，融合运动学建模、微分平坦轨线跟踪、采样规划与 SLAM 定位建图，并在 ROS2 中完成真实自主栈集成。",
+    "topics": [
+      "ROS2工程栈",
+      "运动规划",
+      "SLAM定位",
+      "自主闭环控制"
+    ],
+    "assessmentNote": "ROS2 编程作业 50% + 期中考核 20% + 自主仿真项目 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://online.stanford.edu/courses/cs237a-principles-robot-autonomy-i",
+      "term": "2025–2026 学年（Stanford AA 174A / CS 237A）",
+      "instructor": "Marco Pavone / Jeannette Bohg",
+      "summary": "讲授自主机器人系统的核心算法，涵盖运动建模与控制、采样运动规划、计算机视觉/激光定位建图及 ROS2 软件框架实践。",
+      "topics": [
+        "机器人运动控制与微分平坦",
+        "图搜索与基于采样的规划（RRT*/PRM）",
+        "卡尔曼/粒子滤波与 2D/3D SLAM",
+        "ROS2 分布式通讯与机器人集成"
+      ],
+      "hours": "Stanford 3 units：每周 2 次讲授（每次 80 分钟）结合 ROS2 编程实验",
+      "assessment": "系列 ROS2 自主导航作业、期中理论测验及闭环自主机器人项目演示。"
+    },
+    "attachment4": {
+      "prerequisites": "Python/C++ 基础、微积分与线性代数、基础概率概念",
+      "objectives": {
+        "knowledge": "掌握自主机器人完整软件架构（状态估计、几何建图、路径规划与反馈控制）的算法协同接口。",
+        "ability": "能够利用 ROS2 构建模块化节点通信图，在仿真环境中端到端部署移动自主导航功能栈。",
+        "literacy": "建立标准化的多节点实时调试、坐标变换（TF2）与工程版本协同素养。"
+      },
+      "textbooks": [
+        "Stanford AA 174A / CS 237A 官方讲义与 ROS2 实验仓库（Marco Pavone）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "移动机器人运动学与微分平坦非线性轨迹跟踪控制",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "ROS2 节点架构与环境图搜索、RRT/PRM 碰撞避障规划",
+          "hours": 12,
+          "method": "ROS2实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "传感融合（EKF/ICP/粒子滤波）与栅格 SLAM 建图定位实战",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "全栈自主机器人状态机任务执行演示与阶段考核总结",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "ROS2 作业",
+          "content": "控制、规划与定位建图系列 ROS2 编程作业",
+          "weightPct": 50,
+          "criteria": "节点功能正常性与轨迹定位精度"
+        },
+        {
+          "component": "理论测验",
+          "content": "自主算法基础概念与数学推导考核",
+          "weightPct": 20,
+          "criteria": "基础概念准确度"
+        },
+        {
+          "component": "自主仿真项目",
+          "content": "复杂动态场景自主机器人全栈演示报告",
+          "weightPct": 30,
+          "criteria": "系统集成完备度"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-STAN-CS237B",
+    "name": "机器人自主原理 II",
+    "originalTitle": "CS 237B: Principles of Robot Autonomy II",
+    "university": "Stanford",
+    "organization": "Stanford IPRL / ILIAD",
+    "category": "具身智能",
+    "instructor": "Jeannette Bohg / Dorsa Sadigh",
+    "recommendedSem": "3-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://web.stanford.edu/class/cs237b/",
+    "platform": "Stanford IPRL / CS 237B 课程主页",
+    "shortSummary": "延续 CS 237A，深入接触力控操作、POMDP、人机协同交互与安全学习策略。",
+    "summary": "聚焦复杂物理交互与开放人机环境下的高阶自主智能，覆盖接触力学与操作规划、不确定性决策、主动人机交互（HRI）意图推断及安全学习控制策略。",
+    "topics": [
+      "接触操作控制",
+      "人机交互HRI",
+      "POMDP决策",
+      "安全学习策略"
+    ],
+    "assessmentNote": "进阶编程与作业 45% + 论文研读测验 15% + 高阶自主项目 40%",
+    "officialSyllabus": {
+      "sourceUrl": "https://web.stanford.edu/class/cs237b/",
+      "term": "Stanford 春季常设高阶课程",
+      "instructor": "Jeannette Bohg / Dorsa Sadigh",
+      "summary": "在 CS 237A 基础上深入物理操作与社会交互环境中的机器人自主性，覆盖力控操作、POMDP 与主动信息收集、人机意图推断（HRI）与验证安全学习。",
+      "topics": [
+        "机器人力控与接触操作规划",
+        "部分可观规划（POMDP）与主动感知",
+        "人机协同建模（IRL/博弈交互）",
+        "控制屏障函数（CBF）与安全机器人学习"
+      ],
+      "hours": "Stanford 3–4 units 讲授结合高阶交互决策仿真编程与研究项目",
+      "assessment": "进阶算法作业、课堂研讨及人机/交互操作项目报告展示。"
+    },
+    "attachment4": {
+      "prerequisites": "CS 237A 或同等机器人学、最优控制与机器学习基础",
+      "objectives": {
+        "knowledge": "掌握人类行为意图推断（逆强化学习/博弈）、控制屏障函数（CBF）安全过滤与交互式抓取控制理论。",
+        "ability": "能够在有人机协同或未知接触不确定性场景下编写兼顾安全性与意图响应性的交互策略。",
+        "literacy": "树立以人为本的机器人伦理、物理安全兜底保障意识与人机系统评价标准。"
+      },
+      "textbooks": [
+        "Stanford CS 237B 官方讲义与开放交互论文库（Jeannette Bohg / Dorsa Sadigh）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "物理接触操作控制、阻抗交互与不确定性抓取规划",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "不确定性序列决策（POMDP）与主动信息收集策略编程",
+          "hours": 12,
+          "method": "编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "人机协作（HRI）意图建模与控制屏障函数（CBF）安全学习",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "高阶安全交互/人机协同意图自适应项目演示与汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "进阶编程作业",
+          "content": "POMDP/交互建模与安全滤波核心编程练习",
+          "weightPct": 45,
+          "criteria": "安全边界严格性及响应精度"
+        },
+        {
+          "component": "研读与测验",
+          "content": "交互操作与安全控制理论研讨及测验",
+          "weightPct": 15,
+          "criteria": "分析清晰度"
+        },
+        {
+          "component": "高阶自主项目",
+          "content": "交互/协作自主机器人研究型课题报告与演示",
+          "weightPct": 40,
+          "criteria": "安全性与系统创新程度"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-ETH-151-0662",
+    "name": "机器人编程与 ROS2",
+    "originalTitle": "151-0662-00L: Programming for Robotics – Introduction to ROS / ROS2",
+    "university": "ETH Zurich",
+    "organization": "ETH Zurich RSL",
+    "category": "数理与系统",
+    "instructor": "Marco Hutter",
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://rsl.ethz.ch/education-students/lectures/ros.html",
+    "platform": "ETH RSL 官网 / ROS2 / Gazebo",
+    "shortSummary": "通过 URDF/TF2/Gazebo 与 C++ rclcpp 实战，奠定标准化机器人仿真与开发平台能力。",
+    "summary": "以工业与科研通行的 ROS/ROS2 软件架构为载体，系统实战 C++ rclcpp 节点、TF2 坐标树、URDF 建模与 Gazebo 物理仿真，成为最稳妥合规的机器人仿真开发平台课。",
+    "topics": [
+      "ROS2 / rclcpp",
+      "URDF与TF2",
+      "Gazebo仿真",
+      "工程平台实战"
+    ],
+    "assessmentNote": "5 次渐进式 ROS2 实操考核作业 60% + 自主仿真实战综合验收 40%",
+    "officialSyllabus": {
+      "sourceUrl": "https://rsl.ethz.ch/education-students/lectures/ros.html",
+      "term": "ETH 春季常设模块课（151-0662-00L，2 ECTS 浓缩版扩充至 48h 实战）",
+      "instructor": "Marco Hutter / Robotic Systems Lab",
+      "summary": "手把手讲授 ROS/ROS2 机器人系统架构与工程化编程，涵盖 C++ 客户端库、主题/服务/动作通讯、URDF/Xacro、TF2 与 Gazebo 闭环仿真集成。",
+      "topics": [
+        "ROS2 体系结构与 C++ rclcpp 开发",
+        "TF2 坐标变换树与 URDF/Xacro 机器人建模",
+        "Gazebo 传感器与执行器物理仿真插件",
+        "RViz 可视化、Rosbag 回放与感知控制集成"
+      ],
+      "hours": "ETH 官方密集课程配合完整阶梯式 C++/ROS2/Gazebo 实验周实战",
+      "assessment": "按阶段递进式 ROS2 仿真编程大作业（基于真实仿真器验收闭环表现）。"
+    },
+    "attachment4": {
+      "prerequisites": "C++ 或 Python 编程基础、Linux 命令行常用操作",
+      "objectives": {
+        "knowledge": "熟练掌握 ROS2 节点通信机制（Topic/Service/Action）、URDF 物理模型规范与 TF2 树原理。",
+        "ability": "能够独立编写规范的 C++ rclcpp 控制器与传感器驱动包，在 Gazebo 仿真器中调通全机闭环运行。",
+        "literacy": "形成规范模块化机器人软件工程包管理、单元测试与 Rosbag 数据复现排查习惯。"
+      },
+      "textbooks": [
+        "ETH Zurich RSL Programming for Robotics (ROS/ROS2) 官方讲义与实验模板"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "Linux 工具链、CMake/Colcon 构建及 ROS2 核心通讯模型",
+          "hours": 10,
+          "method": "讲授+演练",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "C++ rclcpp 话题/服务/动作节点编码与参数生命周期管理",
+          "hours": 12,
+          "method": "编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "URDF/Xacro 机械与足式建模、TF2 广播监听与 Gazebo 仿真集成",
+          "hours": 16,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "激光/视觉避障状态估计节点全机 Gazebo 闭环综合演示验收",
+          "hours": 10,
+          "method": "项目验收",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "渐进 ROS2 实验",
+          "content": "5 次涵盖通讯、TF2、URDF 与 Gazebo 的编码作业",
+          "weightPct": 60,
+          "criteria": "编译无警告与节点按预期闭环"
+        },
+        {
+          "component": "综合仿真实战",
+          "content": "Gazebo 机器人自主闭环软件栈答辩验收",
+          "weightPct": 40,
+          "criteria": "模块解耦性与实时稳健表现"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-CMU-16833",
+    "name": "机器人定位与建图",
+    "originalTitle": "16-833: Robot Localization and Mapping",
+    "university": "CMU",
+    "organization": "CMU Robotics Institute",
+    "category": "计算机视觉",
+    "instructor": "Michael Kaess",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://www.cs.cmu.edu/~kaess/teaching/16833_f22/",
+    "platform": "CMU RI 课程主页 / GTSAM / C++",
+    "shortSummary": "深挖非线性最小二乘、流形旋转李群优化与增量因子图求解器（iSAM）。",
+    "summary": "剖析现代高精 SLAM 后端核心优化数学，深入贝叶斯滤波、稀疏非线性最小二乘（QR/Cholesky）、李群流形旋转估计与增量平滑建图（iSAM/GTSAM）。",
+    "topics": [
+      "因子图SLAM",
+      "iSAM增量求解",
+      "李群流形优化",
+      "稀疏最小二乘"
+    ],
+    "assessmentNote": "SLAM 编程与推导作业 50% + 论文研读测验 20% + 期末 SLAM 项目 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://www.cs.cmu.edu/~kaess/teaching/16833_f22/",
+      "term": "CMU 近年秋季/春季常设课（12 units）",
+      "instructor": "Michael Kaess",
+      "summary": "探究机器人状态估计与同步定位建图（SLAM）的概率图模型和数值线性代数核心优化算法，涵盖线性/非线性平滑、流形优化与 iSAM2。",
+      "topics": [
+        "贝叶斯滤波与信息矩阵平滑",
+        "稀疏线性代数（QR/Cholesky 变元消去序）",
+        "SO(3)/SE(3) 流形优化与外参标定",
+        "增量平滑与因子图求解（iSAM / GTSAM）"
+      ],
+      "hours": "CMU 12 units（每周两节 80 分钟讲课配合 C++/MATLAB/GTSAM 算法作业）",
+      "assessment": "由 SLAM 算法手写实现与理论作业、文献分析及综合 SLAM 研究或系统项目构成。"
+    },
+    "attachment4": {
+      "prerequisites": "线性代数、概率论、多元微积分、C++ 或 MATLAB/Python 编程",
+      "objectives": {
+        "knowledge": "理解因子图、变量消元序（COLAMD）、非线性最小二乘 Gauss-Newton 及流形局部切空间增量平滑机理。",
+        "ability": "能够不依赖封装后端从零编写稀疏 SLAM 求解器，并用 GTSAM 实现视觉-惯性/激光雷达因子图系统。",
+        "literacy": "形成高精度三维状态估计的稀疏图优化直观理解与数值稳定性排查素养。"
+      },
+      "textbooks": [
+        "CMU 16-833 官方讲义与 GTSAM 技术指南（Michael Kaess / Frank Dellaert）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "贝叶斯滤波、全状态平滑（Full SLAM）与因子图表示",
+          "hours": 10,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "稀疏矩阵 QR/Cholesky 消元与 Gauss-Newton 非线性求解实现",
+          "hours": 14,
+          "method": "编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "李群流形 3D ICP、回环检测与增量贝叶斯树（iSAM2）实战",
+          "hours": 14,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "真实/公开数据集视觉惯性/激光 SLAM 后端项目实验与汇报",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "SLAM 编程作业",
+          "content": "EKF/稀疏最小二乘/ICP 与因子图构建编程作业",
+          "weightPct": 50,
+          "criteria": "ATE 轨迹精度与求解耗时"
+        },
+        {
+          "component": "理论与文献",
+          "content": "稀疏平滑线性代数推导与文献测验",
+          "weightPct": 20,
+          "criteria": "推导准确度"
+        },
+        {
+          "component": "期末 SLAM 项目",
+          "content": "多传感因子图 SLAM 研究项目报告与演示",
+          "weightPct": 30,
+          "criteria": "建图稳定性与闭环表现"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-CMU-16782",
+    "name": "机器人规划与决策",
+    "originalTitle": "16-782: Planning and Decision-making in Robotics",
+    "university": "CMU",
+    "organization": "CMU Robotics Institute",
+    "category": "机器人与控制",
+    "instructor": "Maxim Likhachev",
+    "recommendedSem": "3-1",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "http://www.cs.cmu.edu/~maxim/classes/robotplanning_grad/",
+    "platform": "CMU RI 课程主页 / C++",
+    "shortSummary": "精研启发式图搜索（WA*/ARA*/D* Lite）、高维采样运动规划及 POMDP 决策。",
+    "summary": "围绕大尺度高维机器人规划算法体系展开，涵盖确定性图搜索、实时增量重规划（D* Lite/ARA*）、运动基元、高维机械臂采样规划与不确定性 MDP/POMDP 求解，并配重度 C++ 实战。",
+    "topics": [
+      "图搜索(ARA*/D*)",
+      "运动基元规划",
+      "高维C空间采样",
+      "POMDP决策"
+    ],
+    "assessmentNote": "C++ 规划算法作业 55% + 期中考核 15% + 期末大项目 30%",
+    "officialSyllabus": {
+      "sourceUrl": "http://www.cs.cmu.edu/~maxim/classes/robotplanning_grad/",
+      "term": "CMU 秋季常设核心课（12 units）",
+      "instructor": "Maxim Likhachev",
+      "summary": "讲授地面、空中、人形与多机器人系统的核心规划与决策技术，兼顾有界次优图搜索完备性保证与高维空间实时求解。",
+      "topics": [
+        "加权 A*、Anytime (ARA*) 与增量重规划 (D* Lite)",
+        "运动基元（Motion Primitives）非完整规划",
+        "RRT/PRM 高维机械臂构型空间规划",
+        "不确定性与部分可观决策（MDP/POMDP）及多机规划"
+      ],
+      "hours": "CMU 12 units（每周两节 80 分钟讲课与高性能 C++ 规划作业）",
+      "assessment": "含多个硬核 C++ 规划算法作业（高维动态迷宫与多关节机械臂规划）及团队机器人规划期末项目。"
+    },
+    "attachment4": {
+      "prerequisites": "数据结构与算法、C++ 熟练编程、基础离散数学与概率论",
+      "objectives": {
+        "knowledge": "严密理解启发式搜索一致/可采纳性、有界次优重规划（ARA*/D* Lite）及采样规划概率完备性。",
+        "ability": "能够编写毫秒级 C++ 启发式搜寻与机械臂高维位形空间无碰撞规划求解器。",
+        "literacy": "培养对规划问题计算复杂度与实时算力限制做出精确算法权衡的严谨工程素养。"
+      },
+      "textbooks": [
+        "Steven M. LaValle, Planning Algorithms (Cambridge Univ. Press, 在线开源)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "Dijkstra、A*、加权 A* 与 Anytime 重规划算法（ARA*/MHA*）",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "未知环境增量重规划（D* Lite）与动力学运动基元 C++ 编程",
+          "hours": 14,
+          "method": "C++编程实验",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "多自由度机械臂高维构型空间 RRT/PRM/BiRRT 规划实现",
+          "hours": 12,
+          "method": "仿真实践",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "符号任务规划（TAMP/PDDL）、POMDP 综合规划项目与考核汇报",
+          "hours": 10,
+          "method": "考核汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "C++ 规划作业",
+          "content": "动态追逃启发式搜索、D* Lite 与多关节机械臂规划",
+          "weightPct": 55,
+          "criteria": "运行速度、路径次优界与内存控制"
+        },
+        {
+          "component": "阶段考核",
+          "content": "搜索最优性与完备性原理理论测验",
+          "weightPct": 15,
+          "criteria": "算法性质推导正确度"
+        },
+        {
+          "component": "期末项目",
+          "content": "复杂环境多机器人或 TAMP 规划综合项目展示",
+          "weightPct": 30,
+          "criteria": "系统规划成功率与工程质量"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-UW-CSE571",
+    "name": "概率机器人学",
+    "originalTitle": "CSE 571: Probabilistic Robotics",
+    "university": "UW",
+    "organization": "University of Washington CSE",
+    "category": "机器人与控制",
+    "instructor": "Dieter Fox / Abhishek Gupta",
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://courses.cs.washington.edu/courses/cse571/",
+    "platform": "UW CSE 课程主页 / Python",
+    "shortSummary": "以权威经典教材讲透贝叶斯滤波、蒙特卡洛定位、SLAM 与高斯过程不确定性建模。",
+    "summary": "立足权威教材《Probabilistic Robotics》，深入卡尔曼/扩展卡尔曼/粒子滤波、FastSLAM 与概率运动规划控制，配 3 次编程作业、讨论与团队研发项目。",
+    "topics": [
+      "贝叶斯滤波",
+      "粒子滤波MCL",
+      "概率SLAM",
+      "不确定性决策"
+    ],
+    "assessmentNote": "3 次作业 45% + 团队项目 45% + 课堂讨论与参与 10%",
+    "officialSyllabus": {
+      "sourceUrl": "https://courses.cs.washington.edu/courses/cse571/",
+      "term": "UW 近年常设研究生核心课",
+      "instructor": "Dieter Fox / Abhishek Gupta",
+      "summary": "以概率模型严格统一表达传感器噪声、运动不确定性与机器人状态推断决策，结合滤波定位、SLAM 与前沿具身不确定性学习。",
+      "topics": [
+        "递归贝叶斯估计、EKF 与 UKF",
+        "运动与测量概率模型及粒子滤波（MCL）",
+        "占用栅格建图、FastSLAM 与 GraphSLAM",
+        "POMDP 及具身操作中的不确定性策略学习"
+      ],
+      "hours": "每周两次专题讲授搭配 Python 滤波建图编程与研究团队项目",
+      "assessment": "3 次作业 45%，团队项目 45%，讨论 10%"
+    },
+    "attachment4": {
+      "prerequisites": "概率论与数理统计、线性代数、Python 编程",
+      "objectives": {
+        "knowledge": "深刻理解传感器物理观测概率似然模型与递归贝叶斯后验信念更新公式推导。",
+        "ability": "能够手写 EKF、粒子滤波蒙特卡洛定位及 GraphSLAM 建图程序在含噪仿真地图上稳健运行。",
+        "literacy": "形成对感知噪声与动力学随机干扰进行显式置信度定量刻画的概率思维。"
+      },
+      "textbooks": [
+        "Sebastian Thrun, Wolfram Burgard, Dieter Fox, Probabilistic Robotics (MIT Press)"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "递归贝叶斯滤波框架、高斯滤波（KF/EKF/UKF）严格推导",
+          "hours": 12,
+          "method": "讲授+视频",
+          "objective": "知识目标"
+        },
+        {
+          "index": 2,
+          "content": "激光/视觉观测模型与自适应粒子滤波（AMCL）定位编程",
+          "hours": 12,
+          "method": "编程作业1-2",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "占用栅格建图、FastSLAM 及非高斯 POMDP 不确定性规划",
+          "hours": 14,
+          "method": "作业3+仿真",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "团队概率机器人或具身不确定性控制项目报告与展示讨论",
+          "hours": 10,
+          "method": "汇报交流",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "编程与理论作业",
+          "content": "3 次覆盖 EKF/MCL/SLAM 算法的编程与理论作业",
+          "weightPct": 45,
+          "criteria": "轨迹定位误差与推导完整性"
+        },
+        {
+          "component": "团队研究项目",
+          "content": "概率感知/决策团队研究项目提案、实验与演示",
+          "weightPct": 45,
+          "criteria": "实验稳健度与团队协作产出"
+        },
+        {
+          "component": "讨论与参与",
+          "content": "前沿概率与具身论文课堂讨论参与",
+          "weightPct": 10,
+          "criteria": "讨论参与质效"
+        }
+      ]
+    },
+    "credits": 3
+  },
+  {
+    "id": "FC-UMICH-EECS498",
+    "name": "深度学习计算机视觉",
+    "originalTitle": "EECS 498-007 / 598-005: Deep Learning for Computer Vision",
+    "university": "UMich",
+    "organization": "University of Michigan EECS",
+    "category": "计算机视觉",
+    "instructor": "Justin Johnson",
+    "recommendedSem": "2-2",
+    "videoHours": 24,
+    "practiceHours": 24,
+    "url": "https://web.eecs.umich.edu/~justincj/teaching/eecs498/",
+    "platform": "UMich 官网 / YouTube / PyTorch",
+    "shortSummary": "现代视觉深度学习体系硬核课，高强度从零实现目标检测、ViT 与生成建模底层代码。",
+    "summary": "以全套现代 PyTorch 视觉体系全面升级深度视觉训练，涵盖全手写优化器/卷积层、单双阶段目标检测器、Transformer 注意力与图像/3D 生成模型，强调 60–80h 从零底层代码实战。",
+    "topics": [
+      "手写PyTorch底层",
+      "目标检测器",
+      "Transformer注意力",
+      "现代生成模型"
+    ],
+    "assessmentNote": "6 次底层 PyTorch 编程作业 70% + 期末视觉研发项目 30%",
+    "officialSyllabus": {
+      "sourceUrl": "https://web.eecs.umich.edu/~justincj/teaching/eecs498/",
+      "term": "UMich 完整公开版（4 credits / 本研衔接）",
+      "instructor": "Justin Johnson",
+      "summary": "深入现代深度学习计算机视觉架构与底层代码实现，要求学生使用 PyTorch 张量从零手写神经网络模块、检测器、Attention 与生成网络。",
+      "topics": [
+        "线性分类与手动自动微分优化器",
+        "卷积层、残差网络及全手写反向传播",
+        "单双阶段目标检测（YOLO/Faster R-CNN）与分割",
+        "注意力机制、Vision Transformer 与 VAE/GAN/3D 视觉"
+      ],
+      "hours": "官方课程配全套高清讲课视频与合计约 60–80 小时从零 PyTorch 底层编码作业",
+      "assessment": "官方考核由 6 次全栈 PyTorch 编程实现作业搭配视觉研究期末项目构成。"
+    },
+    "attachment4": {
+      "prerequisites": "Python 熟练编程、微积分与线性代数、基础机器学习概念",
+      "objectives": {
+        "knowledge": "透彻理解深度视觉各类网络算子的正向/反向矩阵微积分、多尺度特征金字塔、ViT 与生成模型原理。",
+        "ability": "能够绕开黑箱高层库，直接利用底层 PyTorch 张量运算独立编写现代视觉检测、分割与 Transformer 系统。",
+        "literacy": "养成高度严谨的张量形状核查、数值梯度检验与大型视觉代码工程组织习惯。"
+      },
+      "textbooks": [
+        "UMich EECS 498-007 / 598-005 官方讲义、全套视频及 PyTorch 底层 Notebook 作业（Justin Johnson）"
+      ],
+      "modules": [
+        {
+          "index": 1,
+          "content": "PyTorch 底层张量加速、手动梯度推导与优化器从零实现",
+          "hours": 10,
+          "method": "讲授+编程1-2",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 2,
+          "content": "手写高效卷积、批归一化（BN）、ResNet 架构与实验调优",
+          "hours": 12,
+          "method": "视频+编程3",
+          "objective": "知识+能力"
+        },
+        {
+          "index": 3,
+          "content": "手写图像标注 RNN/Transformer 注意力及 YOLO/R-CNN 检测器实现",
+          "hours": 16,
+          "method": "编程4-5",
+          "objective": "能力+素养"
+        },
+        {
+          "index": 4,
+          "content": "VAE/GAN/扩散视觉生成实验与期末现代视觉研发项目展示",
+          "hours": 10,
+          "method": "编程6+汇报",
+          "objective": "整体目标"
+        }
+      ],
+      "gradingRubric": [
+        {
+          "component": "PyTorch 底层作业",
+          "content": "6 次从零手写卷积、检测、ViT 与生成网络编程作业",
+          "weightPct": 70,
+          "criteria": "数值梯度校验与 Benchmark 评测指标"
+        },
+        {
+          "component": "期末研发项目",
+          "content": "视觉检测/分割/生成专题探索报告与实验展示",
+          "weightPct": 30,
+          "criteria": "代码底层完成度与实验结论可靠性"
+        }
+      ]
+    },
+    "credits": 3
   }
 ]

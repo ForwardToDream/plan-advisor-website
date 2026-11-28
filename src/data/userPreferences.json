@@ -71,143 +71,233 @@
       "weight": 99,
       "reason": "具身操作核心代表课"
     },
+    "FC-ETH-263-5911": {
+      "name": "机器人学习与基础模型",
+      "category": "具身智能",
+      "weight": 98,
+      "reason": "机器人基础模型与VLA前沿核心"
+    },
     "FC-CMU-16831": {
       "name": "机器人学习导论",
       "category": "具身智能",
-      "weight": 98,
-      "reason": "机器人学习与VLA前沿核心"
-    },
-    "FC-ISAAC-SIM2REAL": {
-      "name": "仿真与实机迁移",
-      "category": "具身智能",
       "weight": 97,
-      "reason": "具身仿真与Sim2Real关键链路"
+      "reason": "机器人学习与Sim2Real前沿核心"
+    },
+    "FC-MIT-68200": {
+      "name": "计算感觉运动学习",
+      "category": "具身智能",
+      "weight": 96,
+      "reason": "感觉运动闭环与DAgger/Sim2Real核心"
     },
     "FC-STAN-CS224R": {
       "name": "机器人强化学习",
       "category": "具身智能",
       "weight": 95,
-      "reason": "具身智能/机器人学习核心"
+      "reason": "具身策略与离线强化学习核心"
     },
     "FC-UCB-CS285": {
       "name": "深度强化学习",
       "category": "具身智能",
       "weight": 94,
-      "reason": "具身策略学习核心课程"
+      "reason": "深度强化学习连续控制基石课"
+    },
+    "FC-STAN-CS326": {
+      "name": "高级机器人操作专题",
+      "category": "具身智能",
+      "weight": 93,
+      "reason": "视触觉感知与灵巧手操作前沿专题"
+    },
+    "FC-GT-CS8803-DLM": {
+      "name": "机器人深度学习",
+      "category": "具身智能",
+      "weight": 92,
+      "reason": "6D位姿、TAMP与跨本体深度学习核心"
     },
     "FC-ETH-ROBDYN": {
       "name": "机器人动力学",
       "category": "具身智能",
-      "weight": 92,
-      "reason": "足式与移动操作具身动力学"
+      "weight": 91,
+      "reason": "足式与移动操作浮基动力学核心"
+    },
+    "FC-STAN-CS227A": {
+      "name": "机器人感知",
+      "category": "计算机视觉",
+      "weight": 90,
+      "reason": "多传感机器人闭环感知实战核心"
+    },
+    "FC-UMICH-EECS498": {
+      "name": "深度学习计算机视觉",
+      "category": "计算机视觉",
+      "weight": 89,
+      "reason": "现代深度视觉从零手写实现高口碑课"
     },
     "FC-STAN-CS231N": {
       "name": "视觉深度学习",
       "category": "计算机视觉",
-      "weight": 91,
-      "reason": "CV深度学习核心基础"
+      "weight": 88,
+      "reason": "CV深度学习架构经典基础"
     },
     "FC-ETH-3DVISION": {
       "name": "三维视觉",
       "category": "计算机视觉",
-      "weight": 90,
-      "reason": "具身三维空间感知核心"
+      "weight": 87,
+      "reason": "具身三维重建与空间感知核心"
+    },
+    "FC-STAN-CS381": {
+      "name": "具身智能体感觉运动学习",
+      "category": "具身智能",
+      "weight": 86,
+      "reason": "物理具身智能体研讨与顶点研究课"
+    },
+    "FC-UPENN-MEAM5170": {
+      "name": "机器人控制与优化",
+      "category": "机器人与控制",
+      "weight": 85,
+      "reason": "非光滑接触与足式/操作MPC核心"
+    },
+    "FC-STAN-CS330": {
+      "name": "深度多任务与元学习",
+      "category": "具身智能",
+      "weight": 84,
+      "reason": "多任务与元学习少样本自适应核心"
     },
     "FC-MIT-65940": {
       "name": "端侧深度学习",
       "category": "人工智能",
-      "weight": 88,
-      "reason": "机载端侧高效AI部署"
+      "weight": 83,
+      "reason": "机载端侧视觉/VLA轻量化加速"
     },
     "FC-STAN-CS336": {
       "name": "大语言模型",
       "category": "人工智能",
-      "weight": 86,
-      "reason": "大模型/VLA语言底座基础"
+      "weight": 82,
+      "reason": "大模型/VLA语言底座从零工程课"
+    },
+    "FC-ETH-151-0662": {
+      "name": "机器人编程与 ROS2",
+      "category": "数理与系统",
+      "weight": 81,
+      "reason": "ROS2/URDF/Gazebo合规工程平台替代课"
+    },
+    "FC-STAN-CS237A": {
+      "name": "机器人自主原理 I",
+      "category": "机器人与控制",
+      "weight": 80,
+      "reason": "ROS2/规划/SLAM自主机器人闭环栈"
+    },
+    "FC-STAN-CS237B": {
+      "name": "机器人自主原理 II",
+      "category": "具身智能",
+      "weight": 79,
+      "reason": "接触控制、POMDP与安全人机交互进阶"
+    },
+    "FC-CMU-16833": {
+      "name": "机器人定位与建图",
+      "category": "计算机视觉",
+      "weight": 78,
+      "reason": "因子图SLAM与iSAM流形优化硬核课"
+    },
+    "FC-CMU-16782": {
+      "name": "机器人规划与决策",
+      "category": "机器人与控制",
+      "weight": 77,
+      "reason": "C++图搜索、运动基元与POMDP规划课"
     },
     "FC-TUM-MVG": {
       "name": "多视角几何",
       "category": "计算机视觉",
-      "weight": 84,
-      "reason": "三维几何视觉数学基础"
+      "weight": 76,
+      "reason": "三维几何视觉与直接法VO数学基石"
     },
-    "FC-ETH-AMR": {
-      "name": "自主移动机器人",
+    "FC-UCB-CS287": {
+      "name": "高级机器人学",
       "category": "机器人与控制",
-      "weight": 81,
-      "reason": "移动机器人导航工程全栈"
+      "weight": 75,
+      "reason": "iLQR/DDP/SCP与信念空间高阶规划课"
     },
     "FC-CMU-16745": {
       "name": "最优控制与强化学习",
       "category": "机器人与控制",
-      "weight": 80,
-      "reason": "MPC与数值轨迹优化"
+      "weight": 74,
+      "reason": "数值最优控制与凸MPC足式规划"
     },
     "FC-MIT-68210": {
       "name": "欠驱动机器人",
       "category": "机器人与控制",
-      "weight": 79,
-      "reason": "欠驱动与运控核心理论"
+      "weight": 73,
+      "reason": "欠驱动非线性动力学与反馈控制理论"
+    },
+    "FC-CMU-16741": {
+      "name": "机器人操作力学",
+      "category": "机器人与控制",
+      "weight": 72,
+      "reason": "接触力学、摩擦锥与灵巧抓取物理根基"
+    },
+    "FC-ETH-AMR": {
+      "name": "自主移动机器人",
+      "category": "机器人与控制",
+      "weight": 71,
+      "reason": "移动机器人导航建图工程全栈"
+    },
+    "FC-UW-CSE571": {
+      "name": "概率机器人学",
+      "category": "机器人与控制",
+      "weight": 70,
+      "reason": "概率机器人贝叶斯滤波与MCL基石课"
+    },
+    "FC-UPENN-MEAM6200": {
+      "name": "自主飞行与高级机器人",
+      "category": "机器人与控制",
+      "weight": 69,
+      "reason": "SE(3)几何控制与VIO自主飞行全栈项目"
+    },
+    "FC-ETH-151-0563": {
+      "name": "动态规划与最优控制",
+      "category": "机器人与控制",
+      "weight": 68,
+      "reason": "动态规划Bellman理论与最优控制数学根基"
     },
     "FC-STAN-CS225A": {
       "name": "实验机器人学",
       "category": "机器人与控制",
-      "weight": 76,
-      "reason": "机械臂底层力控实验"
+      "weight": 67,
+      "reason": "操作空间控制OSC与力控仿真实验（3cr升级）"
     },
     "FC-NW-MODROB": {
       "name": "现代机器人学",
       "category": "机器人与控制",
-      "weight": 74,
-      "reason": "机器人数学基础课"
+      "weight": 66,
+      "reason": "旋量理论与李群运动学基础（关联ME 449）"
     },
     "FC-ETH-PBS": {
       "name": "图形学物理仿真",
       "category": "仿真与物理",
-      "weight": 72,
-      "reason": "可微与柔体物理仿真"
-    },
-    "FC-GAMES201": {
-      "name": "高级物理引擎",
-      "category": "仿真与物理",
-      "weight": 70,
-      "reason": "并行物理仿真引擎实战"
+      "weight": 65,
+      "reason": "连续介质刚柔体与可微物理仿真"
     },
     "FC-STAN-EE364A": {
       "name": "凸优化",
       "category": "数理与系统",
-      "weight": 69,
-      "reason": "规划与学习底层优化数学"
+      "weight": 64,
+      "reason": "凸优化与CVXPY轨迹建模数学底座"
     },
     "FC-CALTECH-CDS110": {
       "name": "反馈控制理论",
       "category": "机器人与控制",
-      "weight": 66,
-      "reason": "经典与现代反馈控制基础"
+      "weight": 63,
+      "reason": "现代状态空间与频域反馈控制基础"
     },
     "FC-UCB-EECS149": {
       "name": "嵌入式与 CPS",
       "category": "数理与系统",
-      "weight": 64,
-      "reason": "嵌入式CPS系统基础"
-    },
-    "FC-GT-MFG": {
-      "name": "数字化制造",
-      "category": "传统制造",
-      "weight": 32,
-      "reason": "偏传统数字化制造概论"
+      "weight": 62,
+      "reason": "实时调度与嵌入式CPS硬件闭环安全"
     },
     "FC-MIT-2008": {
       "name": "设计与制造",
       "category": "传统制造",
       "weight": 30,
-      "reason": "偏传统制造工艺"
-    },
-    "FC-MIT-2830J": {
-      "name": "制造过程控制",
-      "category": "传统制造",
-      "weight": 28,
-      "reason": "偏传统制造过程控制"
+      "reason": "偏传统机械制造工艺与产线系统"
     }
   },
   "futureImCourseWeights": {
