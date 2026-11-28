@@ -16,6 +16,7 @@ import {
   getConflictingSchoolCode,
   getFixedMajorSchoolCodes,
   IM_OVERLAP_RANKING_MIN_CREDITS,
+  isCreditDisplayPass,
   PERSONALIZED_CREDIT_CAP,
   PRACTICE_MIN_CREDITS,
   resolveSelectedCoreCourses,
@@ -208,7 +209,7 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
     {
       id: 'exact-60',
       label: '总学分',
-      status: totalMajorCredits >= 59.99 && totalMajorCredits <= 60.51 ? 'pass' : 'error',
+      status: isCreditDisplayPass(totalMajorCredits) ? 'pass' : 'error',
       value: `${totalMajorCredits} / 60`,
       tooltip: '专业模块需凑满 60 学分',
     },

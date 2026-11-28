@@ -1,5 +1,6 @@
 import indexBundleUrl from '../data/courseCatalogIndex.gz.bin?url';
 import recordsBundleUrl from '../data/courseCatalogRecords.gz.bin?url';
+import { createGzipJsonReader } from './gzipJson';
 
 export type CourseField = string | number | boolean | string[] | null;
 
@@ -41,7 +42,7 @@ type WorkerRpcMessage =
   | { id: number; ok: true; data: unknown }
   | { id: number; ok: false; error: string };
 
-const bundleCache = new Map<string, Promise<unknown>>();
+const readGzipJson = createGzipJsonReader();
 const courseCache = new Map<string, CourseCatalogRecord>();
 const pendingCourseRequests = new Map<string, Promise<CourseCatalogRecord>>();
 let cachedIndexData: CourseCatalogIndex | undefined;
@@ -137,37 +138,19 @@ function callCatalogWorker<T>(
   });
 }
 
-function readGzipJson<T>(url: string): Promise<T> {
-  const cached = bundleCache.get(url);
-  if (cached) return cached as Promise<T>;
-
-  const request = (async () => {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Course catalog: ${response.status}`);
+async function runWithWorkerFallback<T>(
+  runWorker: () => Promise<T>,
+  runFallback: () => Promise<T>,
+  shouldRethrow?: (err: unknown) => boolean,
+): Promise<T> {
+  if (canUseCatalogWorker()) {
+    try {
+      return await runWorker();
+    } catch (err) {
+      if (shouldRethrow?.(err)) throw err;
     }
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('Current browser does not support native gzip decompression');
-    }
-    const compressedStream =
-      response.body ??
-      new ReadableStream<Uint8Array<ArrayBuffer>>({
-        async start(controller) {
-          controller.enqueue(new Uint8Array(await response.arrayBuffer()));
-          controller.close();
-        },
-      });
-    const decompressedStream = (compressedStream as ReadableStream<BufferSource>).pipeThrough(
-      new DecompressionStream('gzip'),
-    );
-    return (await new Response(decompressedStream).json()) as T;
-  })().catch((error: unknown) => {
-    bundleCache.delete(url);
-    throw error;
-  });
-
-  bundleCache.set(url, request);
-  return request;
+  }
+  return runFallback();
 }
 
 export function getCachedCatalogCourse(code: string): CourseCatalogRecord | undefined {
@@ -183,24 +166,13 @@ export async function readCourseCatalogIndex(): Promise<CourseCatalogIndex> {
   if (cachedIndexPromise) return cachedIndexPromise;
 
   const request = (async () => {
-    let result: CourseCatalogIndex;
-    if (canUseCatalogWorker()) {
-      try {
-        result = await callCatalogWorker<CourseCatalogIndex>('index', indexBundleUrl);
-      } catch {
+    const result = await runWithWorkerFallback(
+      () => callCatalogWorker<CourseCatalogIndex>('index', indexBundleUrl),
+      async () => {
         const bundle = await readGzipJson<CourseCatalogIndexBundle>(indexBundleUrl);
-        result = {
-          courses: bundle.courses,
-          unlinkedCount: bundle.unlinkedCount,
-        };
-      }
-    } else {
-      const bundle = await readGzipJson<CourseCatalogIndexBundle>(indexBundleUrl);
-      result = {
-        courses: bundle.courses,
-        unlinkedCount: bundle.unlinkedCount,
-      };
-    }
+        return { courses: bundle.courses, unlinkedCount: bundle.unlinkedCount };
+      },
+    );
     cachedIndexData = result;
     return result;
   })().catch((err) => {
@@ -221,22 +193,14 @@ export async function readCatalogCourse(code: string): Promise<CourseCatalogReco
   if (inflight) return inflight;
 
   const request = (async () => {
-    let record: CourseCatalogRecord | undefined;
-    if (canUseCatalogWorker()) {
-      try {
-        record = await callCatalogWorker<CourseCatalogRecord>('course', recordsBundleUrl, code);
-      } catch (err) {
-        // Re-throw genuine not-found errors without redoing full fetch on main thread
-        if (err instanceof Error && err.message.startsWith('Course not found:')) {
-          throw err;
-        }
+    const record = await runWithWorkerFallback<CourseCatalogRecord | undefined>(
+      () => callCatalogWorker<CourseCatalogRecord>('course', recordsBundleUrl, code),
+      async () => {
         const records = await readGzipJson<Record<string, CourseCatalogRecord>>(recordsBundleUrl);
-        record = records[code];
-      }
-    } else {
-      const records = await readGzipJson<Record<string, CourseCatalogRecord>>(recordsBundleUrl);
-      record = records[code];
-    }
+        return records[code];
+      },
+      (err) => err instanceof Error && err.message.startsWith('Course not found:'),
+    );
     if (!record) throw new Error(`Course not found: ${code}`);
     courseCache.set(code, record);
     return record;
@@ -251,18 +215,10 @@ export async function readCatalogCourse(code: string): Promise<CourseCatalogReco
 export async function readUnlinkedCourseSources(): Promise<CourseSource[]> {
   if (cachedUnlinkedPromise) return cachedUnlinkedPromise;
 
-  const request = (async () => {
-    if (canUseCatalogWorker()) {
-      try {
-        return await callCatalogWorker<CourseSource[]>('unlinked', indexBundleUrl);
-      } catch {
-        const bundle = await readGzipJson<CourseCatalogIndexBundle>(indexBundleUrl);
-        return bundle.unlinked;
-      }
-    }
-    const bundle = await readGzipJson<CourseCatalogIndexBundle>(indexBundleUrl);
-    return bundle.unlinked;
-  })().catch((err) => {
+  const request = runWithWorkerFallback(
+    () => callCatalogWorker<CourseSource[]>('unlinked', indexBundleUrl),
+    async () => (await readGzipJson<CourseCatalogIndexBundle>(indexBundleUrl)).unlinked,
+  ).catch((err) => {
     cachedUnlinkedPromise = null;
     throw err;
   });
@@ -292,15 +248,10 @@ export function preloadCourseCatalogRecords(): Promise<void> {
 
   warmupRecordsPromise = (async () => {
     try {
-      if (canUseCatalogWorker()) {
-        try {
-          await callCatalogWorker('warm-records', recordsBundleUrl);
-          return;
-        } catch {
-          /* fall through to main thread warm only if worker unavailable */
-        }
-      }
-      await readGzipJson<Record<string, CourseCatalogRecord>>(recordsBundleUrl);
+      await runWithWorkerFallback(
+        () => callCatalogWorker('warm-records', recordsBundleUrl),
+        () => readGzipJson<Record<string, CourseCatalogRecord>>(recordsBundleUrl),
+      );
     } catch {
       /* ignore silent prefetch failures */
     } finally {
@@ -312,7 +263,7 @@ export function preloadCourseCatalogRecords(): Promise<void> {
 
 /** Reset caches cleanly between isolated Vitest cases. */
 export function __resetCourseCatalogCachesForTest(): void {
-  bundleCache.clear();
+  readGzipJson.clear();
   courseCache.clear();
   pendingCourseRequests.clear();
   cachedIndexData = undefined;

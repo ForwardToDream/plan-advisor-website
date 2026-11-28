@@ -1,3 +1,5 @@
+import { createGzipJsonReader } from './gzipJson';
+
 type WorkerRequest = {
   id: number;
   type: 'index' | 'unlinked' | 'course' | 'warm-index' | 'warm-records';
@@ -14,40 +16,7 @@ const workerScope = globalThis as unknown as {
   postMessage: (message: WorkerResponse) => void;
 };
 
-const decodedCache = new Map<string, Promise<unknown>>();
-
-function readGzipJsonInWorker<T>(url: string): Promise<T> {
-  const cached = decodedCache.get(url);
-  if (cached) return cached as Promise<T>;
-
-  const request = (async () => {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Course catalog: ${response.status}`);
-    }
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('Current browser does not support native gzip decompression');
-    }
-    const compressedStream =
-      response.body ??
-      new ReadableStream<Uint8Array<ArrayBuffer>>({
-        async start(controller) {
-          controller.enqueue(new Uint8Array(await response.arrayBuffer()));
-          controller.close();
-        },
-      });
-    const decompressedStream = (compressedStream as ReadableStream<BufferSource>).pipeThrough(
-      new DecompressionStream('gzip'),
-    );
-    return (await new Response(decompressedStream).json()) as T;
-  })().catch((error: unknown) => {
-    decodedCache.delete(url);
-    throw error;
-  });
-
-  decodedCache.set(url, request);
-  return request;
-}
+const readGzipJsonInWorker = createGzipJsonReader();
 
 workerScope.onmessage = async (event: MessageEvent<WorkerRequest>) => {
   const { id, type, url, code } = event.data;

@@ -29,6 +29,7 @@ import {
   scheduleIdleWarmup,
 } from '../../services/prefetchManager';
 import { CARD_CONTENT_SX, PAGE_CONTAINER_SX, WORKSPACE_GRID_SX } from '../../theme/layout';
+import { isCreditDisplayPass } from '../../services/smartSolver';
 import { CoreModuleCard } from './CoreModuleCard';
 import { ProjectModuleCard } from './ProjectModuleCard';
 import { FocusCoursesCard } from './FocusCoursesCard';
@@ -66,8 +67,7 @@ export const MinimalAdvisorPage: React.FC = () => {
   useEffect(() => scheduleIdleWarmup(), []);
 
   const creditLabel = `${evaluated.totalMajorCredits} / 60`;
-  const isCreditDisplayOk =
-    evaluated.totalMajorCredits >= 59.99 && evaluated.totalMajorCredits <= 60.51;
+  const isCreditDisplayOk = isCreditDisplayPass(evaluated.totalMajorCredits);
   const cloudTooltip =
     state.cloud.status === 'synced'
       ? `${state.cloud.realtime ? '实时已同步' : '已同步'}${state.cloud.revision ? ` #${state.cloud.revision}` : ''}`

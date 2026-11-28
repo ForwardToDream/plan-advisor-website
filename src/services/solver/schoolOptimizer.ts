@@ -305,6 +305,33 @@ export function solveSchoolSubset(
   return { chosen, score: evaluate(chosen) };
 }
 
+function buildPlannedSemesterLoad(
+  courses: ReadonlyArray<{ sem: SemesterCode; credits: number; fixedCompleted?: boolean }>,
+  includeFixedNonMajor: boolean,
+): Record<SemesterCode, number> {
+  const load = getFixedNonMajorLoad(includeFixedNonMajor);
+  for (const course of courses) {
+    if (course.sem !== '跨学期' && !course.fixedCompleted) {
+      load[course.sem] = Number(((load[course.sem] ?? 0) + course.credits).toFixed(2));
+    }
+  }
+  return load;
+}
+
+function buildOverriddenSemesters(
+  chosen: Map<string, SemesterCode>,
+  poolByCode: Map<string, CuratedSchoolCourse>,
+  existing?: Record<string, SemesterCode>,
+): Record<string, SemesterCode> | undefined {
+  const next: Record<string, SemesterCode> = { ...(existing ?? {}) };
+  for (const [code, sem] of chosen.entries()) {
+    if (existing || poolByCode.get(code)?.sem !== sem) {
+      next[code] = sem;
+    }
+  }
+  return Object.keys(next).length > 0 ? next : undefined;
+}
+
 /** Fill the remaining credits using the preference model while retaining existing selections. */
 export function autoBalanceSchoolPlan(
   plan: AdvisorPlanState,
@@ -328,13 +355,13 @@ export function autoBalanceSchoolPlan(
     occupied.add(conflictCode);
   }
 
-  const candidates = AdvisorRepository.getCuratedSchoolPool().filter((c) => !occupied.has(c.code));
-  const baseSemLoad = getFixedNonMajorLoad(prefs.goals.mainSemesterBalance.includeFixedNonMajor);
-  for (const course of evaluated.courses) {
-    if (course.sem !== '跨学期' && !course.fixedCompleted) {
-      baseSemLoad[course.sem] = Number(((baseSemLoad[course.sem] ?? 0) + course.credits).toFixed(2));
-    }
-  }
+  const schoolPool = AdvisorRepository.getCuratedSchoolPool();
+  const schoolPoolByCode = new Map(schoolPool.map((c) => [c.code, c]));
+  const candidates = schoolPool.filter((c) => !occupied.has(c.code));
+  const baseSemLoad = buildPlannedSemesterLoad(
+    evaluated.courses,
+    prefs.goals.mainSemesterBalance.includeFixedNonMajor,
+  );
 
   const neededPractice = Math.max(0, prefs.goals.policyGoals.minPracticeCredits - evaluated.practiceCredits);
   const neededOverlap = Math.max(
@@ -351,14 +378,9 @@ export function autoBalanceSchoolPlan(
     prefs,
   );
 
-  const addedCodes = Array.from(chosen.keys());
-  const nextSemesters: Record<string, SemesterCode> = { ...(plan.schoolCourseSemesters ?? {}) };
-  for (const [code, sem] of chosen.entries()) {
-    nextSemesters[code] = sem;
-  }
   return {
-    schoolCourseCodes: [...plan.schoolCourseCodes, ...addedCodes],
-    schoolCourseSemesters: Object.keys(nextSemesters).length > 0 ? nextSemesters : undefined,
+    schoolCourseCodes: [...plan.schoolCourseCodes, ...Array.from(chosen.keys())],
+    schoolCourseSemesters: buildOverriddenSemesters(chosen, schoolPoolByCode, plan.schoolCourseSemesters),
   };
 }
 
@@ -406,12 +428,10 @@ export function rebalanceSchoolCoursesForPlan(
   const schoolPoolByCode = new Map(schoolPool.map((c) => [c.code, c]));
   const candidates = schoolPool.filter((c) => !occupied.has(c.code));
 
-  const baseSemLoad = getFixedNonMajorLoad(prefs.goals.mainSemesterBalance.includeFixedNonMajor);
-  for (const course of priorityEval.courses) {
-    if (course.sem !== '跨学期' && !course.fixedCompleted) {
-      baseSemLoad[course.sem] = Number(((baseSemLoad[course.sem] ?? 0) + course.credits).toFixed(2));
-    }
-  }
+  const baseSemLoad = buildPlannedSemesterLoad(
+    priorityEval.courses,
+    prefs.goals.mainSemesterBalance.includeFixedNonMajor,
+  );
 
   const neededPractice = Math.max(
     0,
@@ -432,21 +452,12 @@ export function rebalanceSchoolCoursesForPlan(
     prefs,
   );
 
-  const schoolCourseCodes = Array.from(chosen.keys());
-  const schoolCourseSemesters: Record<string, SemesterCode> = {};
-  for (const [code, sem] of chosen.entries()) {
-    if (schoolPoolByCode.get(code)?.sem !== sem) {
-      schoolCourseSemesters[code] = sem;
-    }
-  }
-
   return {
     plan: {
       ...plan,
       activePresetId: null,
-      schoolCourseCodes,
-      schoolCourseSemesters:
-        Object.keys(schoolCourseSemesters).length > 0 ? schoolCourseSemesters : undefined,
+      schoolCourseCodes: Array.from(chosen.keys()),
+      schoolCourseSemesters: buildOverriddenSemesters(chosen, schoolPoolByCode),
       customSchoolCourses: undefined,
     },
     adjusted: true,

@@ -7,7 +7,7 @@ import {
   SemesterCode,
   UserPreferences,
 } from '../types/advisor';
-import { AdvisorRepository, restoreCatalogSchoolCourse } from '../services/advisorRepository';
+import { AdvisorRepository } from '../services/advisorRepository';
 import {
   autoBalanceSchoolPlan,
   buildDefaultPresetPlan,
@@ -17,14 +17,12 @@ import {
   evaluateAdvisorPlan,
   getAllCoreManagedCodes,
   getConflictingSchoolCode,
-  getFixedMajorSchoolCodes,
   getLinkedCoreIds,
   isCoreManagedCourseCode,
   isFixedMajorSchoolCourseCode,
   normalizeSelectedCoreIds,
   rebalanceSchoolCoursesForPlan,
   resolveCoreCourse,
-  stripExcludedSchoolDuplicates,
 } from '../services/smartSolver';
 import {
   CloudSyncStatus,
@@ -32,20 +30,15 @@ import {
   mergePreferencesWithDefaults,
 } from '../services/cloudSync';
 import { readLocalSnapshot } from './localPersistence';
+import {
+  filterRecordByKey,
+  getForeignNameMap,
+  hasCompleteSavedPlan,
+  LEGACY_PRESET_IDS,
+  restoreSavedPlan,
+} from './planRestoration';
 
-const LEGACY_PRESET_IDS = new Set([
-  'research_max',
-  'balanced_recommended',
-  'solid_mfg',
-  'manipulation_vla',
-  'locomotion_mpc',
-  'vision_sim2real',
-]);
-const LEGACY_PRESET_PROJECT_TITLES = new Set([
-  '机械臂抓取与语言条件操作策略',
-  '足式机器人步态与抗扰运动控制',
-  '具身视觉定位与三维场景重建',
-]);
+export { hasCompleteSavedPlan, restoreSavedPlan };
 
 export interface CloudState {
   status: CloudSyncStatus;
@@ -90,138 +83,6 @@ export type AdvisorAction =
     }
   | { type: 'SHOW_TOAST'; message: string; severity?: 'success' | 'info' | 'warning' }
   | { type: 'CLOSE_TOAST' };
-
-let foreignNameMapCache: Map<string, string> | null = null;
-function getForeignNameMap(): Map<string, string> {
-  if (!foreignNameMapCache) {
-    foreignNameMapCache = new Map(AdvisorRepository.getForeignTrackPool().map(({ id, name }) => [id, name]));
-  }
-  return foreignNameMapCache;
-}
-
-export function hasCompleteSavedPlan(saved: Partial<AdvisorPlanState> | undefined): boolean {
-  return Boolean(
-    saved &&
-      typeof saved === 'object' &&
-      Array.isArray(saved.selectedCoreIds) &&
-      Array.isArray(saved.projects) &&
-      saved.projects.length > 0 &&
-      Array.isArray(saved.foreignCourses) &&
-      Array.isArray(saved.schoolCourseCodes) &&
-      (saved.thesisCredits === 10 || saved.thesisCredits === 13),
-  );
-}
-
-function normalizeRestoredProjects(projects: AdvisorPlanState['projects']) {
-  return projects.map((project, index) => ({
-    id: project.id,
-    title:
-      project.id === 'proj-1' && 'stages' in project && LEGACY_PRESET_PROJECT_TITLES.has(project.title)
-        ? defaultProjectTitle(index + 1)
-        : project.title,
-    credits: project.credits,
-  }));
-}
-
-function normalizeRestoredForeign(
-  foreignCourses: AdvisorPlanState['foreignCourses'],
-  foreignNamesById: Map<string, string>,
-) {
-  return foreignCourses.map((course) => {
-    const name = course.catalogId ? foreignNamesById.get(course.catalogId) : undefined;
-    return name ? { ...course, name } : course;
-  });
-}
-
-function normalizeCustomSchoolCourses(customSchoolCourses: AdvisorPlanState['customSchoolCourses']) {
-  return customSchoolCourses && typeof customSchoolCourses === 'object'
-    ? Object.fromEntries(
-        Object.entries(customSchoolCourses).map(([code, course]) => [
-          code,
-          restoreCatalogSchoolCourse(code, course),
-        ]),
-      )
-    : undefined;
-}
-
-export function restoreSavedPlan(
-  saved: Partial<AdvisorPlanState> | undefined,
-  fallbackPlanOrGetter: AdvisorPlanState | (() => AdvisorPlanState),
-  foreignNamesById: Map<string, string> = getForeignNameMap(),
-): AdvisorPlanState {
-  const coreManagedCodes = getAllCoreManagedCodes();
-  const fixedSchoolCodes = getFixedMajorSchoolCodes();
-  const sanitizeSchoolFields = (
-    codes: string[],
-    semesters?: Record<string, SemesterCode>,
-    customs?: Record<string, CuratedSchoolCourse>,
-  ) => {
-    const cleanCodes = stripExcludedSchoolDuplicates(
-      codes.filter((code) => !coreManagedCodes.has(code) && !fixedSchoolCodes.has(code)),
-    );
-    const keepSet = new Set(cleanCodes);
-    const cleanSemesters =
-      semesters && typeof semesters === 'object'
-        ? Object.fromEntries(Object.entries(semesters).filter(([code]) => keepSet.has(code)))
-        : undefined;
-    const cleanCustoms =
-      customs && typeof customs === 'object'
-        ? normalizeCustomSchoolCourses(
-            Object.fromEntries(Object.entries(customs).filter(([code]) => keepSet.has(code))),
-          )
-        : undefined;
-    return {
-      schoolCourseCodes: cleanCodes,
-      schoolCourseSemesters:
-        cleanSemesters && Object.keys(cleanSemesters).length > 0 ? cleanSemesters : undefined,
-      customSchoolCourses:
-        cleanCustoms && Object.keys(cleanCustoms).length > 0 ? cleanCustoms : undefined,
-    };
-  };
-
-  if (hasCompleteSavedPlan(saved)) {
-    const complete = saved as AdvisorPlanState;
-    const schoolFields = sanitizeSchoolFields(
-      complete.schoolCourseCodes,
-      complete.schoolCourseSemesters,
-      complete.customSchoolCourses,
-    );
-    return {
-      activePresetId: complete.activePresetId === 'preference_auto' ? 'preference_auto' : null,
-      selectedCoreIds: normalizeSelectedCoreIds(complete.selectedCoreIds),
-      preferPracticeCore: false,
-      projects: normalizeRestoredProjects(complete.projects),
-      foreignCourses: normalizeRestoredForeign(complete.foreignCourses, foreignNamesById),
-      ...schoolFields,
-      thesisCredits: complete.thesisCredits,
-    };
-  }
-
-  const fallbackPlan =
-    typeof fallbackPlanOrGetter === 'function' ? fallbackPlanOrGetter() : fallbackPlanOrGetter;
-  if (!saved || !Array.isArray(saved.selectedCoreIds)) return fallbackPlan;
-
-  const schoolFields = sanitizeSchoolFields(
-    Array.isArray(saved.schoolCourseCodes) ? saved.schoolCourseCodes : fallbackPlan.schoolCourseCodes,
-    saved.schoolCourseSemesters,
-    saved.customSchoolCourses,
-  );
-
-  return {
-    ...fallbackPlan,
-    ...saved,
-    activePresetId: saved.activePresetId === 'preference_auto' ? 'preference_auto' : null,
-    selectedCoreIds: normalizeSelectedCoreIds(saved.selectedCoreIds),
-    preferPracticeCore: false,
-    projects: Array.isArray(saved.projects)
-      ? normalizeRestoredProjects(saved.projects)
-      : fallbackPlan.projects,
-    foreignCourses: Array.isArray(saved.foreignCourses)
-      ? normalizeRestoredForeign(saved.foreignCourses, foreignNamesById)
-      : fallbackPlan.foreignCourses,
-    ...schoolFields,
-  };
-}
 
 export function loadInitialState(): AdvisorState {
   const foreignNamesById = getForeignNameMap();
@@ -269,6 +130,13 @@ export function loadInitialState(): AdvisorState {
   };
 }
 
+function warningState(state: AdvisorState, message: string): AdvisorState {
+  return {
+    ...state,
+    toast: { open: true, message, severity: 'warning' },
+  };
+}
+
 function applyPriorityPlanChange(
   state: AdvisorState,
   nextPlan: AdvisorPlanState,
@@ -282,15 +150,7 @@ function applyPriorityPlanChange(
   }
   const { plan: rebalancedPlan, overflow } = rebalanceSchoolCoursesForPlan(nextPlan, state.preferences);
   if (overflow) {
-    return {
-      ...state,
-      plan: rebalancedPlan,
-      toast: {
-        open: true,
-        message: '优先模块超 60 学分',
-        severity: 'warning',
-      },
-    };
+    return warningState({ ...state, plan: rebalancedPlan }, '优先模块超 60 学分');
   }
   const after = evaluateAdvisorPlan(rebalancedPlan);
   return {
@@ -329,36 +189,23 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
       const curCr = computeCoreCredits(state.plan.selectedCoreIds);
       const addCr = resolveCoreCourse(core).credits;
       if (Number((curCr + addCr).toFixed(2)) > CORE_CREDIT_CAP) {
-        return {
-          ...state,
-          toast: {
-            open: true,
-            message: `核心课上限 ${CORE_CREDIT_CAP} cr`,
-            severity: 'warning',
-          },
-        };
+        return warningState(state, `核心课上限 ${CORE_CREDIT_CAP} cr`);
       }
       const nextSelectedCoreIds = normalizeSelectedCoreIds([...state.plan.selectedCoreIds, ...linkedIds]);
       const coreManagedCodes = getAllCoreManagedCodes();
-      const nextSemesters = state.plan.schoolCourseSemesters
-        ? Object.fromEntries(
-            Object.entries(state.plan.schoolCourseSemesters).filter(([code]) => !coreManagedCodes.has(code)),
-          )
-        : undefined;
-      const nextCustomCourses = state.plan.customSchoolCourses
-        ? Object.fromEntries(
-            Object.entries(state.plan.customSchoolCourses).filter(([code]) => !coreManagedCodes.has(code)),
-          )
-        : undefined;
       return applyPriorityPlanChange(state, {
         ...state.plan,
         activePresetId: null,
         selectedCoreIds: nextSelectedCoreIds,
         schoolCourseCodes: state.plan.schoolCourseCodes.filter((code) => !coreManagedCodes.has(code)),
-        schoolCourseSemesters:
-          nextSemesters && Object.keys(nextSemesters).length > 0 ? nextSemesters : undefined,
-        customSchoolCourses:
-          nextCustomCourses && Object.keys(nextCustomCourses).length > 0 ? nextCustomCourses : undefined,
+        schoolCourseSemesters: filterRecordByKey(
+          state.plan.schoolCourseSemesters,
+          (code) => !coreManagedCodes.has(code),
+        ),
+        customSchoolCourses: filterRecordByKey(
+          state.plan.customSchoolCourses,
+          (code) => !coreManagedCodes.has(code),
+        ),
       });
     }
 
@@ -430,52 +277,31 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
 
     case 'TOGGLE_SCHOOL_COURSE': {
       if (isFixedMajorSchoolCourseCode(action.code)) {
-        return {
-          ...state,
-          toast: {
-            open: true,
-            message: '该课程为已完成固定课，不可增删',
-            severity: 'warning',
-          },
-        };
+        return warningState(state, '该课程为已完成固定课，不可增删');
       }
-      const exists = state.plan.schoolCourseCodes.includes(action.code);
-      if (exists) {
-        const nextSemesters = { ...(state.plan.schoolCourseSemesters ?? {}) };
-        delete nextSemesters[action.code];
-        const nextCustom = { ...(state.plan.customSchoolCourses ?? {}) };
-        delete nextCustom[action.code];
+      if (state.plan.schoolCourseCodes.includes(action.code)) {
         return {
           ...state,
           plan: {
             ...state.plan,
             activePresetId: null,
             schoolCourseCodes: state.plan.schoolCourseCodes.filter((c) => c !== action.code),
-            schoolCourseSemesters: Object.keys(nextSemesters).length > 0 ? nextSemesters : undefined,
-            customSchoolCourses: Object.keys(nextCustom).length > 0 ? nextCustom : undefined,
+            schoolCourseSemesters: filterRecordByKey(
+              state.plan.schoolCourseSemesters,
+              (c) => c !== action.code,
+            ),
+            customSchoolCourses: filterRecordByKey(
+              state.plan.customSchoolCourses,
+              (c) => c !== action.code,
+            ),
           },
         };
       }
-
       if (isCoreManagedCourseCode(action.code)) {
-        return {
-          ...state,
-          toast: {
-            open: true,
-            message: '该课程属于专业核心课，请在核心课模块选择',
-            severity: 'warning',
-          },
-        };
+        return warningState(state, '该课程属于专业核心课，请在核心课模块选择');
       }
       if (getConflictingSchoolCode(action.code, state.plan.schoolCourseCodes)) {
-        return {
-          ...state,
-          toast: {
-            open: true,
-            message: '已选同名互斥课程，请先移出另一版本',
-            severity: 'warning',
-          },
-        };
+        return warningState(state, '已选同名互斥课程，请先移出另一版本');
       }
 
       const nextSemesters = action.semester
@@ -532,15 +358,7 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
     case 'REBALANCE_SCHOOL_BY_PREFERENCE': {
       const { plan: rebalancedPlan, overflow } = rebalanceSchoolCoursesForPlan(state.plan, state.preferences);
       if (overflow) {
-        return {
-          ...state,
-          plan: rebalancedPlan,
-          toast: {
-            open: true,
-            message: '优先模块超 60 学分',
-            severity: 'warning',
-          },
-        };
+        return warningState({ ...state, plan: rebalancedPlan }, '优先模块超 60 学分');
       }
       const after = evaluateAdvisorPlan(rebalancedPlan);
       return {

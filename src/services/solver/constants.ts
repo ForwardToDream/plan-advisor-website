@@ -5,6 +5,13 @@ export const CORE_CREDIT_CAP = 10.0;
 export const PERSONALIZED_CREDIT_CAP = 50.0;
 export const PRACTICE_MIN_CREDITS = 37.5; // 150 * 25%
 export const IM_OVERLAP_RANKING_MIN_CREDITS = 90.0;
+export const CREDIT_DISPLAY_MIN = 59.99;
+export const CREDIT_DISPLAY_MAX = 60.51;
+
+/** Visual pass check allowing 60.0–60.5 credits without error while keeping solver math strict at 60.0. */
+export function isCreditDisplayPass(totalMajorCredits: number): boolean {
+  return totalMajorCredits >= CREDIT_DISPLAY_MIN && totalMajorCredits <= CREDIT_DISPLAY_MAX;
+}
 
 export interface FixedMajorSchoolCourse {
   code: string;
@@ -163,11 +170,6 @@ export function getAllCoreManagedCodes(): Set<string> {
 
 export function isCoreManagedCourseCode(code: string): boolean {
   return getAllCoreManagedCodes().has(code);
-}
-
-/** Return all core-managed codes blocked from appearing or being selected in personalized school courses. */
-export function getOccupiedCoreCodes(_selectedCoreIds?: string[]): Set<string> {
-  return getAllCoreManagedCodes();
 }
 
 /** Return school codes that conflict with already selected mutually exclusive school courses. */

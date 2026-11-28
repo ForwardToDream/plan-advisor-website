@@ -86,10 +86,4 @@ export const AdvisorRepository = {
   getUserPreferences(): UserPreferences {
     return userPreferencesJson as UserPreferences;
   },
-  getCoursePreferenceWeight(code: string): number {
-    return getSchoolCourseWeight(userPreferencesJson as UserPreferences, code);
-  },
-  getForeignCoursePreferenceWeight(id: string): number {
-    return getForeignCourseWeight(userPreferencesJson as UserPreferences, id);
-  },
 };
