@@ -1,11 +1,7 @@
 import React from 'react';
 import { Box } from '@mui/material';
 
-/** Vertical rainbow bar gradient indicating a user-designated core school course. */
-export const CORE_RAINBOW_GRADIENT =
-  'linear-gradient(180deg, #ef4444 0%, #f59e0b 25%, #10b981 50%, #3b82f6 75%, #8b5cf6 100%)';
-
-/** Detailed royal crown icon used in add/detail controls for user-designated core courses. */
+/** Detailed royal crown icon used for user-designated core courses. */
 export const CrownIcon: React.FC<{
   filled?: boolean;
   size?: number;
@@ -22,7 +18,10 @@ export const CrownIcon: React.FC<{
       height: size,
       display: 'block',
       flexShrink: 0,
-      color: filled ? '#d97706' : 'text.secondary',
+      color: (theme) =>
+        filled
+          ? (theme.palette.mode === 'dark' ? '#34d399' : '#047857')
+          : 'text.secondary',
     }}
   >
     {title && <title>{title}</title>}

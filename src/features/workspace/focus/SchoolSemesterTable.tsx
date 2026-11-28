@@ -15,7 +15,7 @@ import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import { AdvisorRepository } from '../../../services/advisorRepository';
 import { preloadSchoolCatalog, preloadSchoolDetail } from '../../../services/prefetchManager';
 import { getFutureImTagStyles } from '../../../theme/advisorTheme';
-import { CORE_RAINBOW_GRADIENT } from '../../../components/CrownIcon';
+import { CrownIcon } from '../../../components/CrownIcon';
 import type { SemesterCode, SolvedCourse } from '../../../types/advisor';
 
 export interface SchoolSemesterGroup {
@@ -97,21 +97,8 @@ export const SchoolSemesterTable: React.FC<{
                             : undefined
                         }
                         label={
-                          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6, maxWidth: '100%' }}>
-                            {isCore && (
-                              <Box
-                                component="span"
-                                aria-label="核心课"
-                                title="核心课"
-                                sx={{
-                                  width: 5,
-                                  height: 14,
-                                  borderRadius: '3px',
-                                  background: CORE_RAINBOW_GRADIENT,
-                                  flexShrink: 0,
-                                }}
-                              />
-                            )}
+                          <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.55, maxWidth: '100%' }}>
+                            {isCore && <CrownIcon filled size={14} title="核心课" />}
                             <Box component="span" sx={{ minWidth: 0 }}>
                               {course.name} ·{' '}
                               <Box component="span" sx={{ whiteSpace: 'nowrap' }}>

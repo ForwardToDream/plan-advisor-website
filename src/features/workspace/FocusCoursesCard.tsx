@@ -21,7 +21,7 @@ import { getFutureImTagStyles } from '../../theme/advisorTheme';
 import { CARD_CONTENT_SX, useCompactViewport } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
 import type { ForeignEntry, SemesterCode, SolvedCourse } from '../../types/advisor';
-import { CORE_RAINBOW_GRADIENT } from '../../components/CrownIcon';
+import { CrownIcon } from '../../components/CrownIcon';
 import { SchoolSemesterTable } from './focus/SchoolSemesterTable';
 
 const SchoolCourseDialog = lazy(() =>
@@ -188,18 +188,8 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
             size="small"
             variant="outlined"
             label={
-              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.55 }}>
-                <Box
-                  component="span"
-                  aria-hidden="true"
-                  sx={{
-                    width: 4,
-                    height: 11,
-                    borderRadius: '2px',
-                    background: CORE_RAINBOW_GRADIENT,
-                    flexShrink: 0,
-                  }}
-                />
+              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.5 }}>
+                <CrownIcon filled size={13} />
                 核心课
               </Box>
             }

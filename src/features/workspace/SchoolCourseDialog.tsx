@@ -304,14 +304,16 @@ export function SchoolCourseDialog({
               aria-label={crownLabel}
               disabled={addingCode === code}
               onClick={() => { void handleSelectCourse(code, true); }}
-              sx={{
+              sx={(theme) => ({
                 border: 1,
-                borderColor: '#d97706',
-                bgcolor: 'rgba(217, 119, 6, 0.10)',
+                borderColor: 'success.main',
+                bgcolor: theme.palette.mode === 'dark' ? 'rgba(52, 211, 153, 0.14)' : 'rgba(4, 120, 87, 0.10)',
                 borderRadius: 2,
-                '&:hover': { bgcolor: 'rgba(217, 119, 6, 0.20)' },
+                '&:hover': {
+                  bgcolor: theme.palette.mode === 'dark' ? 'rgba(52, 211, 153, 0.24)' : 'rgba(4, 120, 87, 0.18)',
+                },
                 '&.Mui-disabled': { bgcolor: 'action.disabledBackground', borderColor: 'divider' },
-              }}
+              })}
             >
               <CrownIcon filled size={16} />
             </IconButton>
@@ -414,12 +416,19 @@ export function SchoolCourseDialog({
               aria-label={crownToggleLabel}
               aria-pressed={isCore}
               onClick={() => dispatch({ type: 'TOGGLE_CORE', coreId: detailCode })}
-              sx={{
+              sx={(theme) => ({
                 border: 1,
-                borderColor: isCore ? '#d97706' : 'divider',
-                bgcolor: isCore ? 'rgba(217, 119, 6, 0.12)' : 'transparent',
+                borderColor: isCore ? 'success.main' : 'divider',
+                bgcolor: isCore
+                  ? (theme.palette.mode === 'dark' ? 'rgba(52, 211, 153, 0.14)' : 'rgba(4, 120, 87, 0.10)')
+                  : 'transparent',
                 borderRadius: 2,
-              }}
+                '&:hover': {
+                  bgcolor: isCore
+                    ? (theme.palette.mode === 'dark' ? 'rgba(52, 211, 153, 0.24)' : 'rgba(4, 120, 87, 0.18)')
+                    : 'action.hover',
+                },
+              })}
             >
               <CrownIcon filled={isCore} size={17} />
             </IconButton>
