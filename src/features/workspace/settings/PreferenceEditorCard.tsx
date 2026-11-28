@@ -419,7 +419,7 @@ export const PreferenceEditorCard: React.FC = () => {
                 <WeightSliderRow
                   key={core.id}
                   title={core.name}
-                  subtitle={`${core.code} · ${core.credits}cr · ${semText}${core.isGradBridging ? ' · 本研衔接' : ''}${core.zeroLec ? ' · 实践' : ''}`}
+                  subtitle={`${core.code} · ${core.credits}cr · ${semText}${core.isGradBridging ? ' · 本研衔接' : ''}`}
                   value={weight}
                   onCommit={(next) =>
                     updatePrefs((prev) => ({

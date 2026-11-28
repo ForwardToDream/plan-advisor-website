@@ -222,15 +222,6 @@ export const CoreModuleCard: React.FC = React.memo(() => {
                         sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
                       />
                     )}
-                    {core.zeroLec && (
-                      <Chip
-                        size="small"
-                        label="实践"
-                        color={selected ? 'primary' : 'default'}
-                        variant="outlined"
-                        sx={{ height: 18, fontSize: 10, flexShrink: 0 }}
-                      />
-                    )}
                     {inSchoolPlan && (
                       <Chip
                         size="small"
