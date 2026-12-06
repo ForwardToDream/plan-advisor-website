@@ -1,6 +1,7 @@
 import { Packer, type Document } from 'docx';
 import { zipSync } from 'fflate';
 import { buildPlanExportJson } from '../handoffService';
+import { defaultProjectTitle } from '../smartSolver';
 import type { AdvisorPlanState, EvaluatedPlan } from '../../types/advisor';
 import {
   buildAttachment1Document,
@@ -67,7 +68,7 @@ async function buildExportFiles(
     const doc = buildAttachment3Document(proj, i, identity, now);
     const bytes = await packDocxBytes(doc);
     files.push({
-      filename: `附件3-${i + 1}-${sanitizeFileSegment(proj.title || `专项课题${i + 1}`)}.docx`,
+      filename: `附件3-${i + 1}-${sanitizeFileSegment(proj.title || defaultProjectTitle(i + 1))}.docx`,
       mimeType: DOCX_MIME,
       bytes,
     });
@@ -136,7 +137,7 @@ export async function downloadSingleAttachment3(
   const bytes = await packDocxBytes(doc);
   triggerBytesDownload(
     bytes,
-    `附件3-${projectIndex + 1}-${sanitizeFileSegment(proj.title || `专项课题${projectIndex + 1}`)}.docx`,
+    `附件3-${projectIndex + 1}-${sanitizeFileSegment(proj.title || defaultProjectTitle(projectIndex + 1))}.docx`,
     DOCX_MIME,
   );
 }

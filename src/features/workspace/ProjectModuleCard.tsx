@@ -7,11 +7,11 @@ import {
   IconButton,
   Paper,
   Stack,
-  TextField,
   Tooltip,
   Typography,
 } from '@mui/material';
 import { PlusIcon, SyllabusDocIcon, TrashIcon } from '../../components/AppIcons';
+import { PlaceholderInlineInput } from '../../components/PlaceholderTextField';
 import { resolveProjectSemester } from '../../data/attachment3Presets';
 import { loadProjectDetailDialog } from '../../services/prefetchManager';
 import { useAdvisor } from '../../store/AdvisorContext';
@@ -58,17 +58,13 @@ const ProjectItemRow: React.FC<{
           variant="outlined"
           sx={{ fontFamily: 'monospace', height: 22, flexShrink: 0 }}
         />
-        <TextField
-          size="small"
-          fullWidth
-          variant="standard"
+        <PlaceholderInlineInput
           placeholder="课题名称"
+          ariaLabel={`课题 ${index + 1} 名称`}
           value={project.title}
-          onChange={(e) =>
-            dispatch({ type: 'UPDATE_PROJECT', id: project.id, patch: { title: e.target.value } })
+          onChange={(title) =>
+            dispatch({ type: 'UPDATE_PROJECT', id: project.id, patch: { title } })
           }
-          sx={{ minWidth: 0 }}
-          InputProps={{ sx: { fontSize: { xs: 13, sm: 14 }, fontWeight: 600 } }}
         />
         <InlineSemesterSelect
           value={activeSem}

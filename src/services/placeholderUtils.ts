@@ -21,9 +21,9 @@ export const PLACEHOLDER_LABELS = {
 
 export type PlaceholderKey = keyof typeof PLACEHOLDER_LABELS;
 
-/** Format a declared placeholder key into its canonical token, e.g. `【待填：姓名】`. */
+/** Format a declared placeholder key into its canonical token, e.g. `「待填：姓名」`. */
 export function ph(key: PlaceholderKey): string {
-  return `【${PLACEHOLDER_LABELS[key]}】`;
+  return `「${PLACEHOLDER_LABELS[key]}」`;
 }
 
 export interface PlaceholderSegment {
@@ -31,9 +31,9 @@ export interface PlaceholderSegment {
   isPlaceholder: boolean;
 }
 
-const PLACEHOLDER_REGEX = /【待填[^】]*】/g;
+const PLACEHOLDER_REGEX = /「待填[^」]*」/g;
 
-/** Split text into alternating normal text and `【待填...】` placeholder segments. */
+/** Split text into alternating normal text and `「待填...」` placeholder segments. */
 export function splitPlaceholderSegments(text: string): PlaceholderSegment[] {
   const input = String(text ?? '');
   if (!input) return [{ text: '', isPlaceholder: false }];
@@ -54,12 +54,12 @@ export function splitPlaceholderSegments(text: string): PlaceholderSegment[] {
   return segments.length > 0 ? segments : [{ text: input, isPlaceholder: false }];
 }
 
-/** Extract all `【待填...】` placeholder occurrences in a string. */
+/** Extract all `「待填...」` placeholder occurrences in a string. */
 export function extractPlaceholders(text: string): string[] {
   return String(text ?? '').match(PLACEHOLDER_REGEX) ?? [];
 }
 
-/** Count total `【待填...】` placeholders across one or more strings. */
+/** Count total `「待填...」` placeholders across one or more strings. */
 export function countPlaceholders(texts: ReadonlyArray<string | undefined>): number {
   let total = 0;
   for (const t of texts) {

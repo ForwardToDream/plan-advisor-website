@@ -58,11 +58,14 @@ export function hasCompleteSavedPlan(saved: Partial<AdvisorPlanState> | undefine
   );
 }
 
+const LEGACY_GENERIC_PROJECT_TITLE_RE = /^专项课题\d+$/;
+
 function normalizeRestoredProjects(projects: AdvisorPlanState['projects']): ProjectEntry[] {
   return projects.map((project, index) => ({
     id: project.id,
     title:
-      project.id === 'proj-1' && 'stages' in project && LEGACY_PRESET_PROJECT_TITLES.has(project.title)
+      (project.id === 'proj-1' && 'stages' in project && LEGACY_PRESET_PROJECT_TITLES.has(project.title)) ||
+      LEGACY_GENERIC_PROJECT_TITLE_RE.test(project.title)
         ? defaultProjectTitle(index + 1)
         : project.title,
     credits: project.credits,

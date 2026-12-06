@@ -407,12 +407,12 @@ describe('MinimalAdvisorPage integration workflows', () => {
 
     // Edit Attachment 3 dossier dialog, verify inline highlighted placeholder marks & live trackType switch
     await user.click(screen.getByRole('button', { name: '编辑课题 1 任务书' }));
-    expect(await screen.findByRole('heading', { name: '专项课题1' }, { timeout: 4000 })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: /课题1.*待填/ }, { timeout: 4000 })).toBeInTheDocument();
     expect(screen.getByText('2027年2月 — 2027年7月')).toBeInTheDocument();
     expect(screen.getByText(/^待填 \d+$/)).toBeInTheDocument();
     const inlineMarks = document.querySelectorAll('mark[data-placeholder-highlight="true"]');
     expect(inlineMarks.length).toBeGreaterThan(0);
-    expect(Array.from(inlineMarks).some((el) => el.textContent === '【待填：依托科研项目名称及编号】')).toBe(true);
+    expect(Array.from(inlineMarks).some((el) => el.textContent === '「待填：依托科研项目名称及编号」')).toBe(true);
     expect((screen.getByLabelText('成果提交') as HTMLTextAreaElement).value).toContain(
       '软件系统或工程设计文档',
     );
@@ -445,7 +445,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
 
     expect(screen.getByRole('button', { name: '全部打包（ZIP）' })).toBeInTheDocument();
     expect(screen.getByText('附件 1 · 培养方案')).toBeInTheDocument();
-    expect(screen.getByText('附件 3 · 专项课题1')).toBeInTheDocument();
+    expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === '附件 3 · 课题1——「待填」')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'JSON 备份' })).toBeInTheDocument();
   }, 30000);
 

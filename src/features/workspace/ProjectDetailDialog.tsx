@@ -18,6 +18,7 @@ import {
 } from '@mui/material';
 import { CloseXIcon, ResetCycleIcon } from '../../components/AppIcons';
 import {
+  HighlightedPlaceholderText,
   PLACEHOLDER_CHIP_SX,
   PlaceholderTextField,
 } from '../../components/PlaceholderTextField';
@@ -26,6 +27,7 @@ import {
   resolveProjectSemester,
 } from '../../data/attachment3Presets';
 import { countPlaceholders } from '../../services/placeholderUtils';
+import { defaultProjectTitle } from '../../services/smartSolver';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { useCompactViewport } from '../../theme/layout';
 import {
@@ -71,7 +73,7 @@ const ProjectDetailDialogInner: React.FC<{
   const sem = resolveProjectSemester(project, projectIndex);
   const trackType: ProjectTrackType = project.trackType ?? 'engineering';
   const defaults = buildGuidedProjectDefaults(project.title, project.credits, sem, trackType);
-  const displayTitle = project.title || `专项课题${projectIndex + 1}`;
+  const displayTitle = project.title || defaultProjectTitle(projectIndex + 1);
 
   // Use nullish coalescing so clearing an input mid-edit stays editable while untouched fields react live to sem/track/credit changes.
   const content = project.content ?? defaults.content;
@@ -82,6 +84,7 @@ const ProjectDetailDialogInner: React.FC<{
   const deliverables = project.deliverables ?? defaults.deliverables;
   const completionCriteria = project.completionCriteria ?? defaults.completionCriteria;
   const pendingPlaceholderCount = countPlaceholders([
+    displayTitle,
     content,
     objectives,
     resources,
@@ -116,7 +119,7 @@ const ProjectDetailDialogInner: React.FC<{
       >
         <Stack direction="row" alignItems="center" spacing={1} sx={{ minWidth: 0 }}>
           <Typography variant="h6" noWrap>
-            {displayTitle}
+            <HighlightedPlaceholderText text={displayTitle} />
           </Typography>
           <Chip
             size="small"

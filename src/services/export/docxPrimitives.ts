@@ -53,7 +53,7 @@ export const DOCX_PLACEHOLDER_COLOR = 'DC2626';
 
 /**
  * Split text containing newlines into valid OOXML TextRun nodes.
- * Regular text stays strict monochrome black; `【待填...】` placeholders render in bold red on yellow highlight so nothing is missed.
+ * Regular text stays strict monochrome black; `「待填...」` placeholders render in bold red on yellow highlight so nothing is missed.
  */
 export function textToRuns(text: string, opts: RunOptions = {}): TextRun[] {
   const {

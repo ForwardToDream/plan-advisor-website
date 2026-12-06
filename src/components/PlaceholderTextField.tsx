@@ -14,6 +14,34 @@ export const PLACEHOLDER_CHIP_SX: SxProps<Theme> = (theme) => ({
   '& .MuiChip-label': { px: 0.85 },
 });
 
+const MARK_SX: SxProps<Theme> = (theme) => ({
+  bgcolor: theme.palette.mode === 'dark' ? 'rgba(250, 204, 21, 0.28)' : '#fef08a',
+  color: theme.palette.mode === 'dark' ? '#fca5a5' : '#dc2626',
+  borderRadius: '3px',
+  boxShadow:
+    theme.palette.mode === 'dark'
+      ? '0 0 0 1px rgba(250, 204, 21, 0.45)'
+      : '0 0 0 1px rgba(220, 38, 38, 0.24)',
+  padding: 0,
+  margin: 0,
+  fontWeight: 'inherit',
+});
+
+/** Render arbitrary text with any `「待填...」` spans highlighted inline in vivid red-on-yellow. */
+export const HighlightedPlaceholderText: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {splitPlaceholderSegments(text).map((seg, idx) =>
+      seg.isPlaceholder ? (
+        <Box key={idx} component="mark" data-placeholder-highlight="true" sx={MARK_SX}>
+          {seg.text}
+        </Box>
+      ) : (
+        <React.Fragment key={idx}>{seg.text}</React.Fragment>
+      ),
+    )}
+  </>
+);
+
 const SHARED_TEXT_LAYER_SX = {
   gridArea: '1 / 1',
   margin: 0,
@@ -37,7 +65,7 @@ interface PlaceholderTextFieldProps {
 }
 
 /**
- * Outlined auto-growing textarea that highlights `【待填...】` placeholders directly inline in vivid red-on-yellow.
+ * Outlined auto-growing textarea that highlights `「待填...」` placeholders directly inline in vivid red-on-yellow.
  * Uses a pixel-matched CSS grid overlay so native IME input, selection, and caret positioning stay 100% exact.
  */
 export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
@@ -48,7 +76,6 @@ export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
 }) => {
   const inputId = useId();
   const [focused, setFocused] = useState(false);
-  const segments = splitPlaceholderSegments(value);
   const minHeightPx = Math.round(minRows * 23 + 22);
 
   return (
@@ -102,31 +129,7 @@ export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
             minHeight: minHeightPx,
           }}
         >
-          {segments.map((seg, idx) =>
-            seg.isPlaceholder ? (
-              <Box
-                key={idx}
-                component="mark"
-                data-placeholder-highlight="true"
-                sx={(theme) => ({
-                  bgcolor: theme.palette.mode === 'dark' ? 'rgba(250, 204, 21, 0.28)' : '#fef08a',
-                  color: theme.palette.mode === 'dark' ? '#fca5a5' : '#dc2626',
-                  borderRadius: '3px',
-                  boxShadow:
-                    theme.palette.mode === 'dark'
-                      ? '0 0 0 1px rgba(250, 204, 21, 0.45)'
-                      : '0 0 0 1px rgba(220, 38, 38, 0.24)',
-                  padding: 0,
-                  margin: 0,
-                  fontWeight: 'inherit',
-                })}
-              >
-                {seg.text}
-              </Box>
-            ) : (
-              <React.Fragment key={idx}>{seg.text}</React.Fragment>
-            ),
-          )}
+          <HighlightedPlaceholderText text={value} />
           {(value.length === 0 || value.endsWith('\n')) && '\u200b'}
         </Box>
 
@@ -161,6 +164,90 @@ export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
           })}
         />
       </Box>
+    </Box>
+  );
+};
+
+const INLINE_INPUT_LAYER_SX = {
+  gridArea: '1 / 1',
+  margin: 0,
+  padding: '4px 0 5px',
+  fontFamily: 'inherit',
+  fontSize: { xs: 13, sm: 14 },
+  fontWeight: 600,
+  lineHeight: 1.45,
+  letterSpacing: 'normal',
+  whiteSpace: 'pre',
+  overflow: 'hidden',
+  boxSizing: 'border-box',
+  width: '100%',
+} as const;
+
+/** Single-line standard-underline input with inline red-on-yellow `「待填...」` highlight (used for project titles). */
+export const PlaceholderInlineInput: React.FC<{
+  value: string;
+  placeholder?: string;
+  ariaLabel?: string;
+  onChange: (next: string) => void;
+}> = ({ value, placeholder, ariaLabel, onChange }) => {
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <Box
+      sx={(theme) => ({
+        position: 'relative',
+        flex: 1,
+        minWidth: 0,
+        display: 'grid',
+        borderBottom: focused ? 2 : 1,
+        borderColor: focused
+          ? 'primary.main'
+          : theme.palette.mode === 'dark'
+          ? 'rgba(255, 255, 255, 0.42)'
+          : 'rgba(0, 0, 0, 0.42)',
+        mb: focused ? '-1px' : 0,
+        transition: 'border-color 0.15s ease',
+        '&:hover': !focused ? { borderColor: theme.palette.text.primary } : undefined,
+      })}
+    >
+      <Box
+        aria-hidden="true"
+        sx={{
+          ...INLINE_INPUT_LAYER_SX,
+          pointerEvents: 'none',
+          color: value ? 'text.primary' : 'text.disabled',
+        }}
+      >
+        {value ? <HighlightedPlaceholderText text={value} /> : placeholder || '\u200b'}
+      </Box>
+      <Box
+        component="input"
+        type="text"
+        aria-label={ariaLabel}
+        placeholder={placeholder}
+        value={value}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
+        sx={(theme) => ({
+          ...INLINE_INPUT_LAYER_SX,
+          border: 0,
+          outline: 'none',
+          background: 'transparent',
+          color: 'transparent',
+          WebkitTextFillColor: 'transparent',
+          caretColor: theme.palette.text.primary,
+          zIndex: 1,
+          '&::placeholder': { color: 'transparent', WebkitTextFillColor: 'transparent' },
+          '&::selection': {
+            backgroundColor:
+              theme.palette.mode === 'dark'
+                ? 'rgba(96, 165, 250, 0.35)'
+                : 'rgba(37, 99, 235, 0.22)',
+            WebkitTextFillColor: 'transparent',
+          },
+        })}
+      />
     </Box>
   );
 };

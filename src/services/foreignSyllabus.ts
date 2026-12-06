@@ -156,7 +156,7 @@ export function buildCustomAttachment4Syllabus(
       semester: SEMESTER_LABELS[semester] ?? semester,
       prerequisites: '高等数学、线性代数、Python 编程基础',
     },
-    courseDescription: `围绕「${entry.name}」开展国外优质公开课学习与校内导师督导实践，完成理论研习、代码复现与综合汇报，系统补强具身智能方向专业能力。`,
+    courseDescription: `围绕“${entry.name}”开展国外优质公开课学习与校内导师督导实践，完成理论研习、代码复现与综合汇报，系统补强具身智能方向专业能力。`,
     teachingObjectives: {
       knowledge: `掌握 ${entry.name} 涉及的核心理论模型与工程方法。`,
       ability: '具备独立搭建仿真实验、复现关键算法并解决实际工程问题的能力。',

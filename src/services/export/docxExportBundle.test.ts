@@ -12,7 +12,7 @@ function readDocxXml(docxBytes: Uint8Array): string {
   return strFromU8(docXml);
 }
 
-/** Verify official black-and-white styling: zero table shading, and ONLY `【待填...】` runs use red + yellow highlight. */
+/** Verify official black-and-white styling: zero table shading, and ONLY `「待填...」` runs use red + yellow highlight. */
 function expectOfficialXmlWithHighlightedPlaceholders(xml: string, options: { expectHasPlaceholders: boolean }) {
   expect(xml).not.toContain('<w:shd');
   const runs = [...xml.matchAll(/<w:r\b[^>]*>([\s\S]*?)<\/w:r>/g)].map((m) => m[1]);
@@ -21,7 +21,7 @@ function expectOfficialXmlWithHighlightedPlaceholders(xml: string, options: { ex
     const colorMatch = runXml.match(/<w:color w:val="([^"]+)"/);
     const highlightMatch = runXml.match(/<w:highlight w:val="([^"]+)"/);
     const text = [...runXml.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)].map((m) => m[1]).join('');
-    if (text.includes('【待填')) {
+    if (text.includes('「待填')) {
       expect(colorMatch?.[1]?.toUpperCase()).toBe(DOCX_PLACEHOLDER_COLOR);
       expect(highlightMatch?.[1]).toBe('yellow');
       highlightedCount += 1;
@@ -74,7 +74,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att1Xml).toContain('<w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>');
     expect(att1Xml).toContain('<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>');
     expect(att1Xml).toContain('智能制造工程（新工科大师班）');
-    expect(att1Xml).toContain('【待填】');
+    expect(att1Xml).toContain('「待填」');
     expect(att1Xml).not.toContain('可按个人研究方向微调');
     expect(att1Xml).not.toContain('37.5 cr');
     expect(att1Xml).toContain('理论力学C（1000326411010）');
@@ -88,7 +88,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     const att3Xml = readDocxXml(entries[att3Name]);
     expectOfficialXmlWithHighlightedPlaceholders(att3Xml, { expectHasPlaceholders: true });
     expect(att3Xml).toContain('项目制训练-未来（多模态视触觉灵巧操作）');
-    expect(att3Xml).toContain('【待填：姓名 / 学号 / 班级】');
+    expect(att3Xml).toContain('「待填：姓名 / 学号 / 班级」');
     expect(att3Xml).toContain('2027年9月 — 2028年1月');
     expect(att3Xml).toContain('144 学时');
     expect(att3Xml).not.toContain('★');
@@ -103,7 +103,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att4Xml).toContain('40 学时');
     expect(att4Xml).toContain('☑ 国外在线课程');
     expect(att4Xml).toContain('100%');
-    expect(att4Xml).toContain('【待填：导师姓名】');
+    expect(att4Xml).toContain('「待填：导师姓名」');
     expect(att4Xml).not.toContain('本模板适用于');
     expect(att4Xml).not.toContain('与课程基本信息总学时一致');
     expect(att4Xml).not.toContain('原课官方考核依据');
@@ -124,11 +124,12 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
       advisorDirection: '具身智能与机器人控制',
       advisorBio: '国家杰青，长期从事智能机器人系统研究。',
     };
-    expect(buildExportZipFilename()).toBe('【姓名-班级-智能制造工程】一生一策培养方案材料.zip');
+    expect(buildExportZipFilename()).toBe('「姓名-班级-智能制造工程」一生一策培养方案材料.zip');
     expect(buildExportZipFilename(identity)).toBe('张三-未来2501-智能制造工程.zip');
-    expect(buildExportZipFilename({ studentName: '张三' })).toBe('张三-【待填班级】-智能制造工程.zip');
+    expect(buildExportZipFilename({ studentName: '张三' })).toBe('张三-「待填班级」-智能制造工程.zip');
 
     const plan = buildDefaultPresetPlan();
+    plan.projects = plan.projects.map((p, i) => ({ ...p, title: `具身智能实战${i + 1}` }));
     const evaluated = evaluateAdvisorPlan(plan);
     const { zipBytes } = await buildExportZipBytes(plan, evaluated, identity, utcBoundaryDate);
     const entries = unzipSync(zipBytes);
@@ -140,7 +141,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att1Xml).toContain('教授');
     expect(att1Xml).toContain('机械工程学院');
     expect(att1Xml).toContain('具身智能与机器人控制');
-    expect(att1Xml).not.toContain('【待填】');
+    expect(att1Xml).not.toContain('「待填」');
 
     const att3Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件3-1-'))!]);
     expect(att3Xml).toContain('李四 / 机械工程学院');

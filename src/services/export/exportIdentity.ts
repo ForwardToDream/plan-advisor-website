@@ -64,7 +64,7 @@ export function buildExportZipFilename(identity?: Partial<ExportIdentity>): stri
   const name = sanitizeZipSegment(identity?.studentName?.trim() ?? '');
   const cls = sanitizeZipSegment(identity?.studentClass?.trim() ?? '');
   if (!name && !cls) {
-    return '【姓名-班级-智能制造工程】一生一策培养方案材料.zip';
+    return '「姓名-班级-智能制造工程」一生一策培养方案材料.zip';
   }
-  return `${name || '【待填姓名】'}-${cls || '【待填班级】'}-智能制造工程.zip`;
+  return `${name || '「待填姓名」'}-${cls || '「待填班级」'}-智能制造工程.zip`;
 }

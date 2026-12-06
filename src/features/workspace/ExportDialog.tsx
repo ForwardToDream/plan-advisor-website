@@ -14,13 +14,17 @@ import {
   Typography,
 } from '@mui/material';
 import { CloseXIcon, DownloadIcon, SyllabusDocIcon } from '../../components/AppIcons';
-import { PLACEHOLDER_CHIP_SX } from '../../components/PlaceholderTextField';
+import {
+  HighlightedPlaceholderText,
+  PLACEHOLDER_CHIP_SX,
+} from '../../components/PlaceholderTextField';
 import {
   getProjectSemesterPeriod,
   resolveAttachment3Dossier,
   resolveProjectSemester,
 } from '../../data/attachment3Presets';
 import { countPlaceholders, ph } from '../../services/placeholderUtils';
+import { defaultProjectTitle } from '../../services/smartSolver';
 import {
   downloadAllAttachmentsZip,
   downloadPlanJsonOnly,
@@ -132,7 +136,9 @@ export const ExportDialog: React.FC<{
             {state.plan.projects.map((proj, idx) => {
               const sem = resolveProjectSemester(proj, idx);
               const dossier = resolveAttachment3Dossier(proj, idx);
+              const displayTitle = proj.title || defaultProjectTitle(idx + 1);
               const pendingCount = countPlaceholders([
+                dossier.title,
                 dossier.content,
                 dossier.objectives,
                 dossier.resources,
@@ -150,7 +156,7 @@ export const ExportDialog: React.FC<{
                       <Stack sx={{ minWidth: 0 }}>
                         <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap>
                           <Typography variant="body2" fontWeight={700} noWrap>
-                            附件 3 · {proj.title || `专项课题${idx + 1}`}
+                            附件 3 · <HighlightedPlaceholderText text={displayTitle} />
                           </Typography>
                           <Chip
                             size="small"

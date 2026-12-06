@@ -118,17 +118,17 @@ export function buildGuidedProjectDefaults(
   const tier = getAppendixATier(credits);
   const cal = PROJECT_CALENDAR_PERIODS[sem];
   const isPaper = trackType === 'paper';
-  const topicHint = title || '专项课题';
+  const topicHint = title || `课题——${ph('generic')}`;
 
   const content =
     `项目来源：${ph('projectSource')}。\n` +
-    `主要任务：围绕「${topicHint}」中的${ph('projectProblem')}，开展文献调研、方案设计与实验验证：\n` +
+    `主要任务：围绕“${topicHint}”中的${ph('projectProblem')}，开展文献调研、方案设计与实验验证：\n` +
     `（1）梳理该方向核心理论与主流技术路线；\n` +
     `（2）基于${ph('projectPlatform')}完成核心算法或系统模块开发；\n` +
     `（3）完成对比实验、定量分析与工程验证，形成完整技术报告。`;
 
   const objectives =
-    `1. 知识目标：掌握「${topicHint}」相关的基础理论、核心算法与工程实现方法；\n` +
+    `1. 知识目标：掌握“${topicHint}”相关的基础理论、核心算法与工程实现方法；\n` +
     `2. 能力目标：具备独立文献检索、实验设计、程序实现、系统调试与结果分析能力；\n` +
     `3. 素养目标：养成严谨求实的科研习惯与规范的学术表达能力，按要求完成 ${tier.hours} 学时训练任务。`;
 
@@ -190,7 +190,7 @@ export function resolveAttachment3Dossier(project: ProjectEntry, index: number) 
   const trackType: ProjectTrackType = project.trackType ?? 'engineering';
   const defaults = buildGuidedProjectDefaults(project.title, project.credits, sem, trackType);
   return {
-    title: project.title || `专项课题${index + 1}`,
+    title: project.title || `课题${index + 1}——${ph('generic')}`,
     credits: project.credits,
     hours: defaults.tier.hours,
     sem,

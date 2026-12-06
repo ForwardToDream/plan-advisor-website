@@ -1,5 +1,6 @@
 import { CuratedSchoolCourse, SemesterCode } from '../../types/advisor';
 import { AdvisorRepository } from '../advisorRepository';
+import { ph } from '../placeholderUtils';
 
 export const PRACTICE_MIN_CREDITS = 37.5; // 150 * 25%
 export const IM_OVERLAP_RANKING_MIN_CREDITS = 90.0;
@@ -88,7 +89,7 @@ export const SCHOOL_MUTUAL_EXCLUSION_GROUPS: readonly (readonly string[])[] = [
 ];
 
 export function defaultProjectTitle(projectNumber: number): string {
-  return `专项课题${projectNumber}`;
+  return `课题${projectNumber}——${ph('generic')}`;
 }
 
 /** Return school codes that conflict with already selected mutually exclusive school courses. */
