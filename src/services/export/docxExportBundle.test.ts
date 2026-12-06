@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { strFromU8, unzipSync } from 'fflate';
 import { buildDefaultPresetPlan, evaluateAdvisorPlan } from '../smartSolver';
+import { DOCX_PLACEHOLDER_COLOR } from './docxPrimitives';
 import { buildExportZipBytes } from './docxExportBundle';
 import { buildExportZipFilename, formatUtcPlus8Date } from './exportIdentity';
 
@@ -11,11 +12,30 @@ function readDocxXml(docxBytes: Uint8Array): string {
   return strFromU8(docXml);
 }
 
-function expectMonochromeOfficialXml(xml: string) {
+/** Verify official black-and-white styling: zero table shading, and ONLY `【待填...】` runs use red + yellow highlight. */
+function expectOfficialXmlWithHighlightedPlaceholders(xml: string, options: { expectHasPlaceholders: boolean }) {
   expect(xml).not.toContain('<w:shd');
-  const colorMatches = [...xml.matchAll(/<w:color w:val="([^"]+)"/g)].map((m) => m[1]);
-  for (const val of colorMatches) {
-    expect(val.toUpperCase()).toBe('000000');
+  const runs = [...xml.matchAll(/<w:r\b[^>]*>([\s\S]*?)<\/w:r>/g)].map((m) => m[1]);
+  let highlightedCount = 0;
+  for (const runXml of runs) {
+    const colorMatch = runXml.match(/<w:color w:val="([^"]+)"/);
+    const highlightMatch = runXml.match(/<w:highlight w:val="([^"]+)"/);
+    const text = [...runXml.matchAll(/<w:t[^>]*>([\s\S]*?)<\/w:t>/g)].map((m) => m[1]).join('');
+    if (text.includes('【待填')) {
+      expect(colorMatch?.[1]?.toUpperCase()).toBe(DOCX_PLACEHOLDER_COLOR);
+      expect(highlightMatch?.[1]).toBe('yellow');
+      highlightedCount += 1;
+    } else {
+      if (colorMatch) {
+        expect(colorMatch[1].toUpperCase()).toBe('000000');
+      }
+      expect(highlightMatch).toBeNull();
+    }
+  }
+  if (options.expectHasPlaceholders) {
+    expect(highlightedCount).toBeGreaterThan(0);
+  } else {
+    expect(highlightedCount).toBe(0);
   }
 }
 
@@ -47,10 +67,10 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(names.filter((n) => n.startsWith('附件4-'))).toHaveLength(plan.foreignCourses.length);
     expect(names).toContain('培养方案配置备份.json');
 
-    // Inspect Attachment 1 XML (monochrome official layout + true A4 landscape Section 2 + no AI meta-copy)
+    // Inspect Attachment 1 XML (monochrome official layout + true A4 landscape Section 2 + highlighted placeholders)
     const att1Name = names.find((n) => n.startsWith('附件1-'))!;
     const att1Xml = readDocxXml(entries[att1Name]);
-    expectMonochromeOfficialXml(att1Xml);
+    expectOfficialXmlWithHighlightedPlaceholders(att1Xml, { expectHasPlaceholders: true });
     expect(att1Xml).toContain('<w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>');
     expect(att1Xml).toContain('<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>');
     expect(att1Xml).toContain('智能制造工程（新工科大师班）');
@@ -63,10 +83,10 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att1Xml).toContain('数字化学习');
     expect(att1Xml).toContain('149.5学分');
 
-    // Inspect Attachment 3 #1 XML (official 2-col layout + monochrome Appendix A without decorative stars/AI labels)
+    // Inspect Attachment 3 #1 XML (official 2-col layout + monochrome Appendix A + highlighted placeholders)
     const att3Name = names.find((n) => n.startsWith('附件3-1-'))!;
     const att3Xml = readDocxXml(entries[att3Name]);
-    expectMonochromeOfficialXml(att3Xml);
+    expectOfficialXmlWithHighlightedPlaceholders(att3Xml, { expectHasPlaceholders: true });
     expect(att3Xml).toContain('项目制训练-未来（多模态视触觉灵巧操作）');
     expect(att3Xml).toContain('【待填：姓名 / 学号 / 班级】');
     expect(att3Xml).toContain('2027年9月 — 2028年1月');
@@ -75,10 +95,10 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att3Xml).not.toContain('标准参考');
     expect(att3Xml).toContain('过程考核');
 
-    // Inspect Attachment 4 #1 XML (monochrome FangSong + scaled 2.5 cr -> 40h strictly conserved)
+    // Inspect Attachment 4 #1 XML (monochrome FangSong + highlighted placeholders + scaled 2.5 cr -> 40h strictly conserved)
     const att4Name = names.find((n) => n.startsWith('附件4-1-'))!;
     const att4Xml = readDocxXml(entries[att4Name]);
-    expectMonochromeOfficialXml(att4Xml);
+    expectOfficialXmlWithHighlightedPlaceholders(att4Xml, { expectHasPlaceholders: true });
     expect(att4Xml).toContain(plan.foreignCourses[0].name);
     expect(att4Xml).toContain('40 学时');
     expect(att4Xml).toContain('☑ 国外在线课程');
@@ -115,6 +135,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     const names = Object.keys(entries);
 
     const att1Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件1-'))!]);
+    expectOfficialXmlWithHighlightedPlaceholders(att1Xml, { expectHasPlaceholders: false });
     expect(att1Xml).toContain('李四');
     expect(att1Xml).toContain('教授');
     expect(att1Xml).toContain('机械工程学院');
@@ -129,6 +150,7 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att3Xml).toContain('年    月    日');
 
     const att4Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件4-1-'))!]);
+    expectOfficialXmlWithHighlightedPlaceholders(att4Xml, { expectHasPlaceholders: false });
     expect(att4Xml).toContain('张三、202512345');
     expect(att4Xml).toContain('课程大纲制定教师：李四');
     expect(att4Xml).toContain('制定日期：2026年12月7日');

@@ -18,9 +18,14 @@ import {
 } from '@mui/material';
 import { CloseXIcon, ResetCycleIcon } from '../../components/AppIcons';
 import {
+  PLACEHOLDER_CHIP_SX,
+  PlaceholderTextField,
+} from '../../components/PlaceholderTextField';
+import {
   buildGuidedProjectDefaults,
   resolveProjectSemester,
 } from '../../data/attachment3Presets';
+import { countPlaceholders } from '../../services/placeholderUtils';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { useCompactViewport } from '../../theme/layout';
 import {
@@ -76,6 +81,15 @@ const ProjectDetailDialogInner: React.FC<{
   const expectedOutcomes = project.expectedOutcomes ?? defaults.expectedOutcomes;
   const deliverables = project.deliverables ?? defaults.deliverables;
   const completionCriteria = project.completionCriteria ?? defaults.completionCriteria;
+  const pendingPlaceholderCount = countPlaceholders([
+    content,
+    objectives,
+    resources,
+    expectedOutcomes,
+    deliverables,
+    completionCriteria,
+    ...stages.map((s) => s.goal),
+  ]);
 
   const applyGuidedTemplate = (
     nextSem: ProjectSemesterCode = sem,
@@ -111,6 +125,13 @@ const ProjectDetailDialogInner: React.FC<{
             label={`${project.credits} cr · ${defaults.tier.hours}h`}
             sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22 }}
           />
+          {pendingPlaceholderCount > 0 && (
+            <Chip
+              size="small"
+              label={`待填 ${pendingPlaceholderCount}`}
+              sx={PLACEHOLDER_CHIP_SX}
+            />
+          )}
         </Stack>
         <Tooltip title="关闭">
           <IconButton size="small" aria-label="关闭" onClick={onClose}>
@@ -119,9 +140,9 @@ const ProjectDetailDialogInner: React.FC<{
         </Tooltip>
       </DialogTitle>
 
-      <DialogContent dividers>
-        <Stack spacing={1.5}>
-          <Paper variant="outlined" sx={{ p: 1.25, borderRadius: 2, bgcolor: 'background.default' }}>
+      <DialogContent dividers sx={{ px: { xs: 2, sm: 3 }, py: 2.5 }}>
+        <Stack spacing={2.35}>
+          <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 2, bgcolor: 'background.default' }}>
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
               alignItems={{ xs: 'stretch', sm: 'center' }}
@@ -199,52 +220,44 @@ const ProjectDetailDialogInner: React.FC<{
             </Stack>
           </Paper>
 
-          <TextField
+          <PlaceholderTextField
             label="项目内容"
-            multiline
             minRows={3}
-            fullWidth
-            size="small"
             value={content}
-            onChange={(e) => onUpdate({ content: e.target.value })}
+            onChange={(next) => onUpdate({ content: next })}
           />
 
-          <TextField
+          <PlaceholderTextField
             label="培养目标"
-            multiline
             minRows={2}
-            fullWidth
-            size="small"
             value={objectives}
-            onChange={(e) => onUpdate({ objectives: e.target.value })}
+            onChange={(next) => onUpdate({ objectives: next })}
           />
 
-          <TextField
+          <PlaceholderTextField
             label="学习资源"
-            multiline
             minRows={2}
-            fullWidth
-            size="small"
             value={resources}
-            onChange={(e) => onUpdate({ resources: e.target.value })}
+            onChange={(next) => onUpdate({ resources: next })}
           />
 
-          <Box>
-            <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 0.75 }}>
+          <Box sx={{ pt: 0.25 }}>
+            <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ display: 'block', mb: 1.1 }}>
               阶段计划
             </Typography>
-            <Stack spacing={0.85}>
+            <Stack spacing={1.25}>
               {stages.map((st, idx) => (
-                <Stack key={idx} direction={{ xs: 'column', sm: 'row' }} spacing={0.85} alignItems={{ sm: 'center' }}>
+                <Stack key={idx} direction={{ xs: 'column', sm: 'row' }} spacing={1} alignItems={{ sm: 'flex-start' }}>
                   <Chip
                     size="small"
                     variant="outlined"
                     label={`第${idx + 1}阶段 · ${st.period}`}
-                    sx={{ fontFamily: 'monospace', fontSize: 11, flexShrink: 0 }}
+                    sx={{ fontFamily: 'monospace', fontSize: 11, flexShrink: 0, mt: { sm: 0.8 } }}
                   />
                   <TextField
                     size="small"
                     fullWidth
+                    multiline
                     value={st.goal}
                     onChange={(e) => {
                       const next = stages.map((item, sIdx) =>
@@ -258,34 +271,25 @@ const ProjectDetailDialogInner: React.FC<{
             </Stack>
           </Box>
 
-          <TextField
+          <PlaceholderTextField
             label="预期成果"
-            multiline
             minRows={2}
-            fullWidth
-            size="small"
             value={expectedOutcomes}
-            onChange={(e) => onUpdate({ expectedOutcomes: e.target.value })}
+            onChange={(next) => onUpdate({ expectedOutcomes: next })}
           />
 
-          <TextField
+          <PlaceholderTextField
             label="成果提交"
-            multiline
             minRows={2}
-            fullWidth
-            size="small"
             value={deliverables}
-            onChange={(e) => onUpdate({ deliverables: e.target.value })}
+            onChange={(next) => onUpdate({ deliverables: next })}
           />
 
-          <TextField
+          <PlaceholderTextField
             label="完成标准"
-            multiline
             minRows={2}
-            fullWidth
-            size="small"
             value={completionCriteria}
-            onChange={(e) => onUpdate({ completionCriteria: e.target.value })}
+            onChange={(next) => onUpdate({ completionCriteria: next })}
           />
         </Stack>
       </DialogContent>

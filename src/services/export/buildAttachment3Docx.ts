@@ -10,6 +10,7 @@ import {
   APPENDIX_A_UNIFIED_OUTCOMES,
   ATTACHMENT3_GUIDELINES,
 } from './attachment3Text';
+import { ph } from '../placeholderUtils';
 import {
   type ExportIdentity,
   formatUtcPlus8Date,
@@ -41,20 +42,20 @@ export function buildAttachment3Document(
   const issueDate = formatUtcPlus8Date(now);
   const advisorText = resolveIdentityComposite(
     [
-      { value: identity?.advisorName, placeholder: '【待填：导师姓名】' },
-      { value: identity?.advisorCollege, placeholder: '【待填：所属学院】' },
+      { value: identity?.advisorName, placeholder: ph('advisorName') },
+      { value: identity?.advisorCollege, placeholder: ph('advisorCollege') },
     ],
     ' / ',
-    '【待填：导师姓名 / 所属学院】',
+    ph('advisorSummary'),
   );
   const studentText = resolveIdentityComposite(
     [
-      { value: identity?.studentName, placeholder: '【待填：姓名】' },
-      { value: identity?.studentId, placeholder: '【待填：学号】' },
-      { value: identity?.studentClass, placeholder: '【待填：班级】' },
+      { value: identity?.studentName, placeholder: ph('studentName') },
+      { value: identity?.studentId, placeholder: ph('studentId') },
+      { value: identity?.studentClass, placeholder: ph('studentClass') },
     ],
     ' / ',
-    '【待填：姓名 / 学号 / 班级】',
+    ph('studentSummary'),
   );
 
   const coverTable = fullTable(

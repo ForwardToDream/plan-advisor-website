@@ -1,3 +1,5 @@
+import { ph } from '../placeholderUtils';
+
 export interface ExportIdentity {
   studentName: string;
   studentId: string;
@@ -31,10 +33,10 @@ export function formatUtcPlus8Date(now: Date = new Date()): string {
   return `${year}年${month}月${day}日`;
 }
 
-/** Resolve a single optional field to its trimmed value or a placeholder. */
+/** Resolve a single optional field to its trimmed value or a declared placeholder token. */
 export function resolveIdentityField(
   raw: string | undefined,
-  placeholder = '【待填】',
+  placeholder = ph('generic'),
 ): string {
   const trimmed = raw?.trim();
   return trimmed ? trimmed : placeholder;

@@ -1,5 +1,6 @@
 import { PROJECT_SEMESTERS } from '../types/advisor';
 import type { ProjectEntry, ProjectSemesterCode, ProjectStage, ProjectTrackType } from '../types/advisor';
+import { ph } from '../services/placeholderUtils';
 
 interface AppendixATierSpec {
   credits: 2 | 3 | 4 | 5 | 6;
@@ -120,10 +121,10 @@ export function buildGuidedProjectDefaults(
   const topicHint = title || '专项课题';
 
   const content =
-    `项目来源：【待填：依托科研项目名称及编号】。\n` +
-    `主要任务：围绕「${topicHint}」中的【待填：具体研究或工程问题】，开展文献调研、方案设计与实验验证：\n` +
+    `项目来源：${ph('projectSource')}。\n` +
+    `主要任务：围绕「${topicHint}」中的${ph('projectProblem')}，开展文献调研、方案设计与实验验证：\n` +
     `（1）梳理该方向核心理论与主流技术路线；\n` +
-    `（2）基于【待填：实验软件或硬件平台】完成核心算法或系统模块开发；\n` +
+    `（2）基于${ph('projectPlatform')}完成核心算法或系统模块开发；\n` +
     `（3）完成对比实验、定量分析与工程验证，形成完整技术报告。`;
 
   const objectives =
@@ -132,9 +133,9 @@ export function buildGuidedProjectDefaults(
     `3. 素养目标：养成严谨求实的科研习惯与规范的学术表达能力，按要求完成 ${tier.hours} 学时训练任务。`;
 
   const resources =
-    `1. 文献资料：【待填：核心书籍与参考文献】；\n` +
-    `2. 工具与平台：【待填：编程语言、仿真软件及开发工具】；\n` +
-    `3. 实验条件：【待填：实验室计算资源或硬件设备】。`;
+    `1. 文献资料：${ph('projectLiterature')}；\n` +
+    `2. 工具与平台：${ph('projectTools')}；\n` +
+    `3. 实验条件：${ph('projectHardware')}。`;
 
   const stages: ProjectStage[] = [
     {
@@ -156,8 +157,8 @@ export function buildGuidedProjectDefaults(
   ];
 
   const expectedOutcomes = isPaper
-    ? `${tier.paperStandard}具体成果为：【待填：论文或研究报告题目及核心指标】。`
-    : `${tier.engineeringStandard}具体成果为：【待填：系统模块、原型或算法指标】。`;
+    ? `${tier.paperStandard}具体成果为：${ph('projectPaperOutcome')}。`
+    : `${tier.engineeringStandard}具体成果为：${ph('projectEngOutcome')}。`;
 
   const deliverables =
     `1. 项目结题报告（包含研究目标、主要工作、个人贡献、工作量统计与实验结果）；\n` +

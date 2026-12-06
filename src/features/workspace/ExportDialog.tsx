@@ -14,10 +14,13 @@ import {
   Typography,
 } from '@mui/material';
 import { CloseXIcon, DownloadIcon, SyllabusDocIcon } from '../../components/AppIcons';
+import { PLACEHOLDER_CHIP_SX } from '../../components/PlaceholderTextField';
 import {
   getProjectSemesterPeriod,
+  resolveAttachment3Dossier,
   resolveProjectSemester,
 } from '../../data/attachment3Presets';
+import { countPlaceholders, ph } from '../../services/placeholderUtils';
 import {
   downloadAllAttachmentsZip,
   downloadPlanJsonOnly,
@@ -67,8 +70,8 @@ export const ExportDialog: React.FC<{
         </Tooltip>
       </DialogTitle>
 
-      <DialogContent dividers>
-        <Stack spacing={1.4}>
+      <DialogContent dividers sx={{ px: { xs: 2, sm: 2.5 }, py: 2 }}>
+        <Stack spacing={1.75}>
           <ExportIdentityFields value={identity} onChange={onChangeIdentity} />
 
           <Button
@@ -93,7 +96,7 @@ export const ExportDialog: React.FC<{
 
           <Divider />
 
-          <Stack spacing={0.85}>
+          <Stack spacing={1.05}>
             <Paper variant="outlined" sx={{ p: 1.05, borderRadius: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
                 <Stack direction="row" alignItems="center" spacing={0.85} sx={{ minWidth: 0 }}>
@@ -128,6 +131,16 @@ export const ExportDialog: React.FC<{
 
             {state.plan.projects.map((proj, idx) => {
               const sem = resolveProjectSemester(proj, idx);
+              const dossier = resolveAttachment3Dossier(proj, idx);
+              const pendingCount = countPlaceholders([
+                dossier.content,
+                dossier.objectives,
+                dossier.resources,
+                dossier.expectedOutcomes,
+                dossier.deliverables,
+                dossier.completionCriteria,
+                ...dossier.stages.map((s) => s.goal),
+              ]);
               const key = `att3-${proj.id}`;
               return (
                 <Paper key={proj.id} variant="outlined" sx={{ p: 1.05, borderRadius: 2 }}>
@@ -135,7 +148,7 @@ export const ExportDialog: React.FC<{
                     <Stack direction="row" alignItems="center" spacing={0.85} sx={{ minWidth: 0 }}>
                       <SyllabusDocIcon fontSize="small" color="success" />
                       <Stack sx={{ minWidth: 0 }}>
-                        <Stack direction="row" alignItems="center" spacing={0.6}>
+                        <Stack direction="row" alignItems="center" spacing={0.6} flexWrap="wrap" useFlexGap>
                           <Typography variant="body2" fontWeight={700} noWrap>
                             附件 3 · {proj.title || `专项课题${idx + 1}`}
                           </Typography>
@@ -146,6 +159,13 @@ export const ExportDialog: React.FC<{
                             label={`${proj.credits} cr · ${SEMESTER_LABELS[sem]}`}
                             sx={{ height: 18, fontSize: 10.5, fontFamily: 'monospace' }}
                           />
+                          {pendingCount > 0 && (
+                            <Chip
+                              size="small"
+                              label={`待填 ${pendingCount}`}
+                              sx={PLACEHOLDER_CHIP_SX}
+                            />
+                          )}
                         </Stack>
                         <Typography variant="caption" color="text.secondary" noWrap>
                           {getProjectSemesterPeriod(sem)}
@@ -232,9 +252,12 @@ export const ExportDialog: React.FC<{
             >
               JSON 备份
             </Button>
-            <Typography variant="caption" color="text.secondary">
-              未填项保留【待填】
-            </Typography>
+            <Stack direction="row" alignItems="center" spacing={0.6}>
+              <Typography variant="caption" color="text.secondary">
+                未填项文档标亮
+              </Typography>
+              <Chip size="small" label={ph('generic')} sx={PLACEHOLDER_CHIP_SX} />
+            </Stack>
           </Stack>
         </Stack>
       </DialogContent>

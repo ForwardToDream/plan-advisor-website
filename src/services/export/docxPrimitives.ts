@@ -14,6 +14,7 @@ import {
   type ISectionOptions,
   type TableVerticalAlign,
 } from 'docx';
+import { splitPlaceholderSegments } from '../placeholderUtils';
 
 export const FONT_SONG = { ascii: 'Times New Roman', eastAsia: '宋体', hAnsi: 'Times New Roman' };
 export const FONT_HEI = { ascii: 'Times New Roman', eastAsia: '黑体', hAnsi: 'Times New Roman' };
@@ -48,7 +49,12 @@ interface RunOptions {
   font?: typeof FONT_SONG;
 }
 
-/** Split text containing newlines into valid OOXML TextRun nodes in strict monochrome black. */
+export const DOCX_PLACEHOLDER_COLOR = 'DC2626';
+
+/**
+ * Split text containing newlines into valid OOXML TextRun nodes.
+ * Regular text stays strict monochrome black; `【待填...】` placeholders render in bold red on yellow highlight so nothing is missed.
+ */
 export function textToRuns(text: string, opts: RunOptions = {}): TextRun[] {
   const {
     bold = false,
@@ -62,7 +68,24 @@ export function textToRuns(text: string, opts: RunOptions = {}): TextRun[] {
     if (idx > 0) {
       runs.push(new TextRun({ break: 1, size, font }));
     }
-    runs.push(new TextRun({ text: line, bold, italics, size, font, color: '000000' }));
+    const segments = splitPlaceholderSegments(line);
+    for (const seg of segments) {
+      if (seg.isPlaceholder) {
+        runs.push(
+          new TextRun({
+            text: seg.text,
+            bold: true,
+            italics,
+            size,
+            font,
+            color: DOCX_PLACEHOLDER_COLOR,
+            highlight: 'yellow',
+          }),
+        );
+      } else {
+        runs.push(new TextRun({ text: seg.text, bold, italics, size, font, color: '000000' }));
+      }
+    }
   });
   return runs;
 }

@@ -1,5 +1,6 @@
 import { AlignmentType, TableRow } from 'docx';
 import type { ExportedAttachment4Syllabus } from '../../types/advisor';
+import { ph } from '../placeholderUtils';
 import {
   type ExportIdentity,
   formatUtcPlus8Date,
@@ -38,13 +39,13 @@ export function buildAttachment4Document(
   const issueDate = formatUtcPlus8Date(now);
   const studentAudienceSuffix = resolveIdentityComposite(
     [
-      { value: identity?.studentName, placeholder: '【待填：姓名】' },
-      { value: identity?.studentId, placeholder: '【待填：学号】' },
+      { value: identity?.studentName, placeholder: ph('studentName') },
+      { value: identity?.studentId, placeholder: ph('studentId') },
     ],
     '、',
-    '【待填：姓名、学号】',
+    ph('studentNameAndId'),
   );
-  const advisorTeacher = resolveIdentityField(identity?.advisorName, '【待填：导师姓名】');
+  const advisorTeacher = resolveIdentityField(identity?.advisorName, ph('advisorName'));
 
   const infoTable = fullTable(
     [
