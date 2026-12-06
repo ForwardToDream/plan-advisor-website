@@ -4,6 +4,7 @@ import {
   SemesterCode,
   UserPreferences,
 } from '../../types/advisor';
+import { defaultProjectSemester } from '../../data/attachment3Presets';
 import { AdvisorRepository, getForeignCourseWeight } from '../advisorRepository';
 import {
   defaultProjectTitle,
@@ -88,6 +89,7 @@ export function buildDefaultPresetPlan(
     id: `proj-${idx + 1}`,
     title: p.title || defaultProjectTitle(idx + 1),
     credits: p.credits,
+    sem: defaultProjectSemester(idx),
   }));
   const projectCredits = projects.reduce((sum, p) => sum + p.credits, 0);
 

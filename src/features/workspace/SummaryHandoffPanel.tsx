@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense, useState } from 'react';
 import {
   Box,
   Button,
@@ -17,10 +17,14 @@ import {
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CourseBucket } from '../../types/advisor';
-import { buildPlanExportJson } from '../../services/handoffService';
+import { loadExportDialog } from '../../services/prefetchManager';
 import { isCreditDisplayPass } from '../../services/smartSolver';
 import { InfoTooltip } from '../../components/InfoTooltip';
 import { BrandCreditsCard } from './summary/BrandCreditsCard';
+
+const ExportDialog = lazy(() =>
+  loadExportDialog().then((m) => ({ default: m.ExportDialog })),
+);
 
 const BUCKET_META: { key: CourseBucket; label: string; color: string }[] = [
   { key: 'core', label: '核心课', color: '#1e40af' },
@@ -31,27 +35,9 @@ const BUCKET_META: { key: CourseBucket; label: string; color: string }[] = [
 ];
 
 export const SummaryHandoffPanel: React.FC = React.memo(() => {
-  const { state, evaluated } = useAdvisor();
+  const { evaluated } = useAdvisor();
+  const [exportOpen, setExportOpen] = useState(false);
   const isCreditDisplayOk = isCreditDisplayPass(evaluated.totalMajorCredits);
-
-  const handleDownloadJson = () => {
-    const payload = buildPlanExportJson(state.plan, evaluated);
-    const jsonStr = JSON.stringify(payload, null, 2);
-    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const d = new Date();
-    const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `智能制造大师班方案_${stamp}.json`;
-    a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      URL.revokeObjectURL(url);
-      a.remove();
-    }, 1000);
-  };
 
   return (
     <Stack spacing={1.4} sx={{ minWidth: 0, width: '100%' }}>
@@ -165,7 +151,8 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
           size="medium"
           variant="contained"
           startIcon={<DownloadIcon fontSize="small" />}
-          onClick={handleDownloadJson}
+          onClick={() => setExportOpen(true)}
+          onPointerEnter={() => { void loadExportDialog(); }}
           sx={{ minHeight: 40 }}
         >
           导出
@@ -194,6 +181,12 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
       </Paper>
 
       <BrandCreditsCard />
+
+      {exportOpen && (
+        <Suspense fallback={null}>
+          <ExportDialog onClose={() => setExportOpen(false)} />
+        </Suspense>
+      )}
     </Stack>
   );
 });

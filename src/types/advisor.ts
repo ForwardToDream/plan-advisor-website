@@ -148,10 +148,28 @@ export interface ResolvedForeignSyllabus {
   assessment: SyllabusField<string>;
 }
 
+export const PROJECT_SEMESTERS = ['2-2', '3-1', '3-2', '4-1'] as const;
+export type ProjectSemesterCode = (typeof PROJECT_SEMESTERS)[number];
+export type ProjectTrackType = 'paper' | 'engineering';
+
+export interface ProjectStage {
+  period: string;
+  goal: string;
+}
+
 export interface ProjectEntry {
   id: string;
   title: string;
   credits: number; // 2..6 (附件3附录A)
+  sem?: ProjectSemesterCode;
+  trackType?: ProjectTrackType;
+  content?: string;
+  objectives?: string;
+  resources?: string;
+  stages?: ProjectStage[];
+  expectedOutcomes?: string;
+  deliverables?: string;
+  completionCriteria?: string;
 }
 
 export interface ForeignEntry {

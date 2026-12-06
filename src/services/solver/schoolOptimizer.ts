@@ -306,12 +306,18 @@ export function solveSchoolSubset(
 }
 
 function buildPlannedSemesterLoad(
-  courses: ReadonlyArray<{ sem: SemesterCode; credits: number; fixedCompleted?: boolean }>,
+  courses: ReadonlyArray<{
+    bucket?: string;
+    sem: SemesterCode;
+    credits: number;
+    fixedCompleted?: boolean;
+  }>,
   includeFixedNonMajor: boolean,
 ): Record<SemesterCode, number> {
   const load = getFixedNonMajorLoad(includeFixedNonMajor);
   for (const course of courses) {
-    if (course.sem !== '跨学期' && !course.fixedCompleted) {
+    // Project training credits intentionally stay outside mainSemesterBalance
+    if (course.bucket !== 'project' && course.sem !== '跨学期' && !course.fixedCompleted) {
       load[course.sem] = Number(((load[course.sem] ?? 0) + course.credits).toFixed(2));
     }
   }

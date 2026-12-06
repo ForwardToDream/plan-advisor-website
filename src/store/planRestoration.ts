@@ -1,6 +1,8 @@
+import { resolveProjectSemester } from '../data/attachment3Presets';
 import {
   AdvisorPlanState,
   CuratedSchoolCourse,
+  ProjectEntry,
   SemesterCode,
 } from '../types/advisor';
 import { AdvisorRepository, restoreCatalogSchoolCourse } from '../services/advisorRepository';
@@ -56,7 +58,7 @@ export function hasCompleteSavedPlan(saved: Partial<AdvisorPlanState> | undefine
   );
 }
 
-function normalizeRestoredProjects(projects: AdvisorPlanState['projects']) {
+function normalizeRestoredProjects(projects: AdvisorPlanState['projects']): ProjectEntry[] {
   return projects.map((project, index) => ({
     id: project.id,
     title:
@@ -64,6 +66,15 @@ function normalizeRestoredProjects(projects: AdvisorPlanState['projects']) {
         ? defaultProjectTitle(index + 1)
         : project.title,
     credits: project.credits,
+    sem: resolveProjectSemester(project, index),
+    ...(project.trackType ? { trackType: project.trackType } : {}),
+    ...(project.content !== undefined ? { content: project.content } : {}),
+    ...(project.objectives !== undefined ? { objectives: project.objectives } : {}),
+    ...(project.resources !== undefined ? { resources: project.resources } : {}),
+    ...(Array.isArray(project.stages) ? { stages: project.stages } : {}),
+    ...(project.expectedOutcomes !== undefined ? { expectedOutcomes: project.expectedOutcomes } : {}),
+    ...(project.deliverables !== undefined ? { deliverables: project.deliverables } : {}),
+    ...(project.completionCriteria !== undefined ? { completionCriteria: project.completionCriteria } : {}),
   }));
 }
 

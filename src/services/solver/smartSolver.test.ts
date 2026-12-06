@@ -270,4 +270,30 @@ describe('smartSolver', () => {
     );
     expect(pickedPerception.length).toBeLessThanOrEqual(1);
   });
+
+  it('assigns non-summer semesters to projects while excluding them from semester load balancing', () => {
+    const prefs = AdvisorRepository.getUserPreferences();
+    const basePlan = buildDefaultPresetPlan(prefs);
+    expect(evaluateAdvisorPlan(basePlan).courses.filter((c) => c.bucket === 'project').map((c) => c.sem)).toEqual([
+      '3-1',
+      '3-2',
+    ]);
+
+    const variantA = rebalanceSchoolCoursesForPlan(
+      {
+        ...basePlan,
+        projects: basePlan.projects.map((p, i) => ({ ...p, sem: i === 0 ? '2-2' : '3-2' })),
+      },
+      prefs,
+    ).plan;
+    const variantB = rebalanceSchoolCoursesForPlan(
+      {
+        ...basePlan,
+        projects: basePlan.projects.map((p, i) => ({ ...p, sem: i === 0 ? '4-1' : '3-1' })),
+      },
+      prefs,
+    ).plan;
+    expect(variantA.schoolCourseCodes).toEqual(variantB.schoolCourseCodes);
+    expect(variantA.schoolCourseSemesters).toEqual(variantB.schoolCourseSemesters);
+  });
 });

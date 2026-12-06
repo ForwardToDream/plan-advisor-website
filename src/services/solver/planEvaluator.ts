@@ -6,6 +6,7 @@ import {
   SemesterCode,
   SolvedCourse,
 } from '../../types/advisor';
+import { getProjectSemesterPeriod, resolveProjectSemester } from '../../data/attachment3Presets';
 import { AdvisorRepository } from '../advisorRepository';
 import { resolveForeignSyllabus } from '../foreignSyllabus';
 import {
@@ -50,19 +51,20 @@ export function evaluateAdvisorPlan(plan: AdvisorPlanState): EvaluatedPlan {
   }
 
   plan.projects.forEach((p, idx) => {
+    const sem = resolveProjectSemester(p, idx);
     courses.push({
       id: p.id,
       bucket: 'project',
       code: plan.projects.length === 1 ? 'PROJECT-FUTURE' : `PROJECT-FUTURE-${idx + 1}`,
       name: p.title || defaultProjectTitle(idx + 1),
       credits: p.credits,
-      sem: '跨学期',
+      sem,
       attr: '本科必修',
       fixedLecHrs: 0,
       practiceCredits: p.credits,
       countsAsImOverlap: false,
       projectMeta: {
-        period: idx === 0 ? '2027年2月 — 2028年6月' : '2028年2月 — 2029年1月',
+        period: getProjectSemesterPeriod(sem),
         noPaperRequired: true,
       },
       note: `附件3：${p.credits}学分 = ${p.credits * 24}学时`,

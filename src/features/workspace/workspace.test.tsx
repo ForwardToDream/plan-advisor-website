@@ -391,4 +391,34 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(autoBalanceSwitch).toBeChecked();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   }, 15000);
+
+  it('selects non-summer semesters for projects, edits Attachment 3 dossier, and opens lazy ExportDialog', async () => {
+    const user = userEvent.setup();
+    renderWorkspace();
+    expect((await screen.findAllByText('60 / 60')).length).toBeGreaterThan(0);
+
+    // Project semester selector allows only 2-2, 3-1, 3-2, 4-1 (excluding summer -3 and thesis 4-2)
+    await user.click(screen.getByRole('combobox', { name: '课题 1 学期' }));
+    const semOptions = await screen.findAllByRole('option');
+    expect(semOptions.map((o) => o.textContent)).toEqual(['大二下', '大三上', '大三下', '大四上']);
+    await user.click(screen.getByRole('option', { name: '大二下' }));
+
+    // Edit Attachment 3 dossier dialog
+    await user.click(screen.getByRole('button', { name: '编辑课题 1 任务书' }));
+    expect(await screen.findByText(/附件 3 任务书 · 专项课题1/)).toBeInTheDocument();
+    expect(screen.getByText('2027年2月 — 2027年7月')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '科研论文类' }));
+    await user.click(screen.getByRole('button', { name: '关闭' }));
+    await waitFor(() => {
+      expect(screen.queryByText(/附件 3 任务书/)).not.toBeInTheDocument();
+    });
+
+    // Open lazy ExportDialog and verify full attachment checklist
+    await user.click(screen.getByRole('button', { name: '导出' }));
+    expect(await screen.findByText('导出完整培养方案材料')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '一键打包导出全套材料（ZIP）' })).toBeInTheDocument();
+    expect(screen.getByText('附件 1：人才培养方案定制表')).toBeInTheDocument();
+    expect(screen.getByText('附件 3：专项课题1')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '仅导出 JSON 数据备份' })).toBeInTheDocument();
+  }, 20000);
 });

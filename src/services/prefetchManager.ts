@@ -12,6 +12,8 @@ type NetworkConnectionInfo = {
 
 let settingsModulePromise: Promise<typeof import('../features/workspace/SettingsPage')> | null = null;
 let schoolDialogModulePromise: Promise<typeof import('../features/workspace/SchoolCourseDialog')> | null = null;
+let exportDialogModulePromise: Promise<typeof import('../features/workspace/ExportDialog')> | null = null;
+let projectDialogModulePromise: Promise<typeof import('../features/workspace/ProjectDetailDialog')> | null = null;
 
 export function loadSettingsPage() {
   if (!settingsModulePromise) {
@@ -25,6 +27,20 @@ export function loadSchoolCourseDialog() {
     schoolDialogModulePromise = import('../features/workspace/SchoolCourseDialog');
   }
   return schoolDialogModulePromise;
+}
+
+export function loadExportDialog() {
+  if (!exportDialogModulePromise) {
+    exportDialogModulePromise = import('../features/workspace/ExportDialog');
+  }
+  return exportDialogModulePromise;
+}
+
+export function loadProjectDetailDialog() {
+  if (!projectDialogModulePromise) {
+    projectDialogModulePromise = import('../features/workspace/ProjectDetailDialog');
+  }
+  return projectDialogModulePromise;
 }
 
 export function preloadSettingsPage(): void {

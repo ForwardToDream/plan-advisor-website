@@ -7,7 +7,8 @@ import {
   SemesterCode,
   UserPreferences,
 } from '../types/advisor';
-import { AdvisorRepository } from '../services/advisorRepository';
+import { defaultProjectSemester } from '../data/attachment3Presets';
+import { AdvisorRepository, restoreCatalogSchoolCourse } from '../services/advisorRepository';
 import {
   autoBalanceSchoolPlan,
   buildDefaultPresetPlan,
@@ -197,6 +198,7 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
         id: `proj-${Date.now()}-${idx}`,
         title: defaultProjectTitle(idx),
         credits: 4,
+        sem: defaultProjectSemester(idx - 1),
       };
       return applyPriorityPlanChange(state, {
         ...state.plan,
