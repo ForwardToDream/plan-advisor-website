@@ -426,9 +426,19 @@ describe('MinimalAdvisorPage integration workflows', () => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
-    // Open lazy ExportDialog and verify full attachment checklist
+    // Open lazy ExportDialog and verify default-expanded ephemeral identity fields stay strictly in memory
     await user.click(screen.getByRole('button', { name: '导出' }));
     expect(await screen.findByText('导出材料')).toBeInTheDocument();
+    expect(screen.getByText('临时信息')).toBeInTheDocument();
+    const studentNameInput = screen.getByLabelText('学生姓名');
+    const fetchMock = vi.mocked(globalThis.fetch);
+    const putCallsBefore = fetchMock.mock.calls.filter(([, init]) => init?.method === 'PUT').length;
+    await user.type(studentNameInput, '隐私测试姓名');
+    expect(studentNameInput).toHaveValue('隐私测试姓名');
+    expect(localStorage.getItem(STORAGE_KEY) ?? '').not.toContain('隐私测试姓名');
+    const putCallsAfter = fetchMock.mock.calls.filter(([, init]) => init?.method === 'PUT').length;
+    expect(putCallsAfter).toBe(putCallsBefore);
+
     expect(screen.getByRole('button', { name: '全部打包（ZIP）' })).toBeInTheDocument();
     expect(screen.getByText('附件 1 · 培养方案')).toBeInTheDocument();
     expect(screen.getByText('附件 3 · 专项课题1')).toBeInTheDocument();

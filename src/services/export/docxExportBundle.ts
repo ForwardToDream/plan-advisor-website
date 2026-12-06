@@ -8,6 +8,7 @@ import {
 } from './buildAttachment1Docx';
 import { buildAttachment3Document } from './buildAttachment3Docx';
 import { buildAttachment4Document } from './buildAttachment4Docx';
+import { buildExportZipFilename, type ExportIdentity } from './exportIdentity';
 
 async function packDocxBytes(doc: Document): Promise<Uint8Array> {
   return new Uint8Array(await Packer.toArrayBuffer(doc));
@@ -46,12 +47,14 @@ const JSON_MIME = 'application/json;charset=utf-8';
 async function buildExportFiles(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
+  identity?: Partial<ExportIdentity>,
+  now: Date = new Date(),
 ): Promise<GeneratedExportFile[]> {
   const files: GeneratedExportFile[] = [];
   const catalogMap = await loadAttachment1CatalogHours(evaluated.courses);
   const jsonPayload = buildPlanExportJson(plan, evaluated);
 
-  const att1Doc = buildAttachment1Document(plan, evaluated, catalogMap);
+  const att1Doc = buildAttachment1Document(plan, evaluated, catalogMap, identity);
   const att1Bytes = await packDocxBytes(att1Doc);
   files.push({
     filename: '附件1-智能制造工程大师班培养方案.docx',
@@ -61,7 +64,7 @@ async function buildExportFiles(
 
   for (let i = 0; i < plan.projects.length; i += 1) {
     const proj = plan.projects[i];
-    const doc = buildAttachment3Document(proj, i);
+    const doc = buildAttachment3Document(proj, i, identity, now);
     const bytes = await packDocxBytes(doc);
     files.push({
       filename: `附件3-${i + 1}-${sanitizeFileSegment(proj.title || `专项课题${i + 1}`)}.docx`,
@@ -72,7 +75,7 @@ async function buildExportFiles(
 
   for (let i = 0; i < jsonPayload.attachment4Syllabi.length; i += 1) {
     const syllabus = jsonPayload.attachment4Syllabi[i];
-    const doc = buildAttachment4Document(syllabus);
+    const doc = buildAttachment4Document(syllabus, identity, now);
     const bytes = await packDocxBytes(doc);
     files.push({
       filename: `附件4-${i + 1}-${sanitizeFileSegment(syllabus.basicInfo.name)}教学大纲.docx`,
@@ -93,8 +96,10 @@ async function buildExportFiles(
 export async function buildExportZipBytes(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
+  identity?: Partial<ExportIdentity>,
+  now: Date = new Date(),
 ): Promise<{ zipBytes: Uint8Array; files: GeneratedExportFile[] }> {
-  const files = await buildExportFiles(plan, evaluated);
+  const files = await buildExportFiles(plan, evaluated, identity, now);
   const entries = Object.fromEntries(files.map((f) => [f.filename, f.bytes]));
   const zipBytes = zipSync(entries, { level: 6 });
   return { zipBytes, files };
@@ -103,21 +108,19 @@ export async function buildExportZipBytes(
 export async function downloadAllAttachmentsZip(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
+  identity?: Partial<ExportIdentity>,
 ): Promise<void> {
-  const { zipBytes } = await buildExportZipBytes(plan, evaluated);
-  triggerBytesDownload(
-    zipBytes,
-    '【姓名-班级-智能制造工程】一生一策培养方案材料.zip',
-    ZIP_MIME,
-  );
+  const { zipBytes } = await buildExportZipBytes(plan, evaluated, identity);
+  triggerBytesDownload(zipBytes, buildExportZipFilename(identity), ZIP_MIME);
 }
 
 export async function downloadSingleAttachment1(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
+  identity?: Partial<ExportIdentity>,
 ): Promise<void> {
   const catalogMap = await loadAttachment1CatalogHours(evaluated.courses);
-  const doc = buildAttachment1Document(plan, evaluated, catalogMap);
+  const doc = buildAttachment1Document(plan, evaluated, catalogMap, identity);
   const bytes = await packDocxBytes(doc);
   triggerBytesDownload(bytes, '附件1-智能制造工程大师班培养方案.docx', DOCX_MIME);
 }
@@ -125,10 +128,11 @@ export async function downloadSingleAttachment1(
 export async function downloadSingleAttachment3(
   plan: AdvisorPlanState,
   projectIndex: number,
+  identity?: Partial<ExportIdentity>,
 ): Promise<void> {
   const proj = plan.projects[projectIndex];
   if (!proj) return;
-  const doc = buildAttachment3Document(proj, projectIndex);
+  const doc = buildAttachment3Document(proj, projectIndex, identity);
   const bytes = await packDocxBytes(doc);
   triggerBytesDownload(
     bytes,
@@ -141,11 +145,12 @@ export async function downloadSingleAttachment4(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
   foreignIndex: number,
+  identity?: Partial<ExportIdentity>,
 ): Promise<void> {
   const { attachment4Syllabi } = buildPlanExportJson(plan, evaluated);
   const syllabus = attachment4Syllabi[foreignIndex];
   if (!syllabus) return;
-  const doc = buildAttachment4Document(syllabus);
+  const doc = buildAttachment4Document(syllabus, identity);
   const bytes = await packDocxBytes(doc);
   triggerBytesDownload(
     bytes,

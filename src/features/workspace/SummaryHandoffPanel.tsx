@@ -17,6 +17,7 @@ import {
 
 import { useAdvisor } from '../../store/AdvisorContext';
 import { CourseBucket } from '../../types/advisor';
+import { EMPTY_EXPORT_IDENTITY, type ExportIdentity } from '../../services/export/exportIdentity';
 import { loadExportDialog } from '../../services/prefetchManager';
 import { isCreditDisplayPass } from '../../services/smartSolver';
 import { InfoTooltip } from '../../components/InfoTooltip';
@@ -37,6 +38,8 @@ const BUCKET_META: { key: CourseBucket; label: string; color: string }[] = [
 export const SummaryHandoffPanel: React.FC = React.memo(() => {
   const { evaluated } = useAdvisor();
   const [exportOpen, setExportOpen] = useState(false);
+  // Purely in-memory session state: never persisted to localStorage or synced to cloud
+  const [exportIdentity, setExportIdentity] = useState<ExportIdentity>(EMPTY_EXPORT_IDENTITY);
   const isCreditDisplayOk = isCreditDisplayPass(evaluated.totalMajorCredits);
 
   return (
@@ -184,7 +187,11 @@ export const SummaryHandoffPanel: React.FC = React.memo(() => {
 
       {exportOpen && (
         <Suspense fallback={null}>
-          <ExportDialog onClose={() => setExportOpen(false)} />
+          <ExportDialog
+            identity={exportIdentity}
+            onChangeIdentity={setExportIdentity}
+            onClose={() => setExportOpen(false)}
+          />
         </Suspense>
       )}
     </Stack>

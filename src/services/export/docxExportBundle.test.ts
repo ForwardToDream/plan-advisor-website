@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { strFromU8, unzipSync } from 'fflate';
 import { buildDefaultPresetPlan, evaluateAdvisorPlan } from '../smartSolver';
 import { buildExportZipBytes } from './docxExportBundle';
+import { buildExportZipFilename, formatUtcPlus8Date } from './exportIdentity';
 
 function readDocxXml(docxBytes: Uint8Array): string {
   const inner = unzipSync(docxBytes);
@@ -86,5 +87,56 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att4Xml).not.toContain('本模板适用于');
     expect(att4Xml).not.toContain('与课程基本信息总学时一致');
     expect(att4Xml).not.toContain('原课官方考核依据');
+  }, 20000);
+
+  it('injects temporary student/advisor identity and UTC+8 issue date across Attachments 1/3/4 without leaking into JSON backup', async () => {
+    // 2026-12-06T16:30:00Z is 2026-12-07 00:30:00 in UTC+8
+    const utcBoundaryDate = new Date('2026-12-06T16:30:00Z');
+    expect(formatUtcPlus8Date(utcBoundaryDate)).toBe('2026年12月7日');
+
+    const identity = {
+      studentName: '张三',
+      studentId: '202512345',
+      studentClass: '未来2501',
+      advisorName: '李四',
+      advisorTitle: '教授',
+      advisorCollege: '机械工程学院',
+      advisorDirection: '具身智能与机器人控制',
+      advisorBio: '国家杰青，长期从事智能机器人系统研究。',
+    };
+    expect(buildExportZipFilename()).toBe('【姓名-班级-智能制造工程】一生一策培养方案材料.zip');
+    expect(buildExportZipFilename(identity)).toBe('张三-未来2501-智能制造工程.zip');
+    expect(buildExportZipFilename({ studentName: '张三' })).toBe('张三-【待填班级】-智能制造工程.zip');
+
+    const plan = buildDefaultPresetPlan();
+    const evaluated = evaluateAdvisorPlan(plan);
+    const { zipBytes } = await buildExportZipBytes(plan, evaluated, identity, utcBoundaryDate);
+    const entries = unzipSync(zipBytes);
+    const names = Object.keys(entries);
+
+    const att1Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件1-'))!]);
+    expect(att1Xml).toContain('李四');
+    expect(att1Xml).toContain('教授');
+    expect(att1Xml).toContain('机械工程学院');
+    expect(att1Xml).toContain('具身智能与机器人控制');
+    expect(att1Xml).not.toContain('【待填】');
+
+    const att3Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件3-1-'))!]);
+    expect(att3Xml).toContain('李四 / 机械工程学院');
+    expect(att3Xml).toContain('张三 / 202512345 / 未来2501');
+    expect(att3Xml).toContain('2026年12月7日');
+    // Four-party signature dates remain blank
+    expect(att3Xml).toContain('年    月    日');
+
+    const att4Xml = readDocxXml(entries[names.find((n) => n.startsWith('附件4-1-'))!]);
+    expect(att4Xml).toContain('张三、202512345');
+    expect(att4Xml).toContain('课程大纲制定教师：李四');
+    expect(att4Xml).toContain('制定日期：2026年12月7日');
+
+    // Privacy check: JSON backup must never include ephemeral identity fields
+    const backupJson = strFromU8(entries['培养方案配置备份.json']);
+    expect(backupJson).not.toContain('202512345');
+    expect(backupJson).not.toContain('未来2501');
+    expect(backupJson).not.toContain('国家杰青');
   }, 20000);
 });

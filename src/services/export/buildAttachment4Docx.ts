@@ -1,6 +1,12 @@
 import { AlignmentType, TableRow } from 'docx';
 import type { ExportedAttachment4Syllabus } from '../../types/advisor';
 import {
+  type ExportIdentity,
+  formatUtcPlus8Date,
+  resolveIdentityComposite,
+  resolveIdentityField,
+} from './exportIdentity';
+import {
   buildDoc,
   cell,
   FONT_FANGSONG,
@@ -12,7 +18,11 @@ import {
   PORTRAIT_PAGE,
 } from './docxPrimitives';
 
-export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) {
+export function buildAttachment4Document(
+  syllabus: ExportedAttachment4Syllabus,
+  identity?: Partial<ExportIdentity>,
+  now: Date = new Date(),
+) {
   const {
     basicInfo,
     courseDescription,
@@ -25,6 +35,16 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
   const fullW = 9412;
   const labelCell = { widthDxa: 2300, bold: true, font: FONT_SONG } as const;
   const hdr = { bold: true, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 } as const;
+  const issueDate = formatUtcPlus8Date(now);
+  const studentAudienceSuffix = resolveIdentityComposite(
+    [
+      { value: identity?.studentName, placeholder: '【待填：姓名】' },
+      { value: identity?.studentId, placeholder: '【待填：学号】' },
+    ],
+    '、',
+    '【待填：姓名、学号】',
+  );
+  const advisorTeacher = resolveIdentityField(identity?.advisorName, '【待填：导师姓名】');
 
   const infoTable = fullTable(
     [
@@ -46,7 +66,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
       new TableRow({
         children: [
           cell('适用对象', labelCell),
-          cell(`${basicInfo.targetAudience}（【待填：姓名、学号】）`, { widthDxa: 7112, font: FONT_FANGSONG }),
+          cell(`${basicInfo.targetAudience}（${studentAudienceSuffix}）`, { widthDxa: 7112, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
@@ -191,14 +211,14 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     hSection('七、教学要求', 22, 140),
     ...teachingRequirements.map((req, idx) => p(`${idx + 1}. ${req}`, { font: FONT_FANGSONG, size: 21 })),
 
-    p('课程大纲制定教师：【待填：导师姓名】', {
+    p(`课程大纲制定教师：${advisorTeacher}`, {
       align: AlignmentType.RIGHT,
       font: FONT_FANGSONG,
       size: 21,
       spacingBefore: 240,
       spacingAfter: 60,
     }),
-    p('制定日期：____年__月__日', {
+    p(`制定日期：${issueDate}`, {
       align: AlignmentType.RIGHT,
       font: FONT_FANGSONG,
       size: 21,

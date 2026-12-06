@@ -25,11 +25,17 @@ import {
   downloadSingleAttachment3,
   downloadSingleAttachment4,
 } from '../../services/export/docxExportBundle';
+import type { ExportIdentity } from '../../services/export/exportIdentity';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { useCompactViewport } from '../../theme/layout';
 import { SEMESTER_LABELS } from '../../types/advisor';
+import { ExportIdentityFields } from './export/ExportIdentityFields';
 
-export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+export const ExportDialog: React.FC<{
+  identity: ExportIdentity;
+  onChangeIdentity: (next: ExportIdentity) => void;
+  onClose: () => void;
+}> = ({ identity, onChangeIdentity, onClose }) => {
   const { state, evaluated, dispatch } = useAdvisor();
   const isCompact = useCompactViewport();
   const [busyKey, setBusyKey] = useState<string | null>(null);
@@ -63,6 +69,8 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
 
       <DialogContent dividers>
         <Stack spacing={1.4}>
+          <ExportIdentityFields value={identity} onChange={onChangeIdentity} />
+
           <Button
             fullWidth
             size="large"
@@ -76,7 +84,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
               )
             }
             onClick={() =>
-              void runExport('zip', () => downloadAllAttachmentsZip(state.plan, evaluated))
+              void runExport('zip', () => downloadAllAttachmentsZip(state.plan, evaluated, identity))
             }
             sx={{ minHeight: 42 }}
           >
@@ -105,7 +113,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                     aria-label="下载附件 1"
                     disabled={busyKey !== null}
                     onClick={() =>
-                      void runExport('att1', () => downloadSingleAttachment1(state.plan, evaluated))
+                      void runExport('att1', () => downloadSingleAttachment1(state.plan, evaluated, identity))
                     }
                   >
                     {busyKey === 'att1' ? (
@@ -150,7 +158,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                         aria-label={`下载附件 3 ${proj.title || idx + 1}`}
                         disabled={busyKey !== null}
                         onClick={() =>
-                          void runExport(key, () => downloadSingleAttachment3(state.plan, idx))
+                          void runExport(key, () => downloadSingleAttachment3(state.plan, idx, identity))
                         }
                       >
                         {busyKey === key ? (
@@ -197,7 +205,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                         disabled={busyKey !== null}
                         onClick={() =>
                           void runExport(key, () =>
-                            downloadSingleAttachment4(state.plan, evaluated, idx),
+                            downloadSingleAttachment4(state.plan, evaluated, idx, identity),
                           )
                         }
                       >
@@ -225,7 +233,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
               JSON 备份
             </Button>
             <Typography variant="caption" color="text.secondary">
-              姓名、导师与签字栏留空【待填】
+              未填项保留【待填】
             </Typography>
           </Stack>
         </Stack>

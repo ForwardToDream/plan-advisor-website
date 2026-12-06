@@ -11,6 +11,11 @@ import {
   ATTACHMENT3_GUIDELINES,
 } from './attachment3Text';
 import {
+  type ExportIdentity,
+  formatUtcPlus8Date,
+  resolveIdentityComposite,
+} from './exportIdentity';
+import {
   buildDoc,
   cell,
   FONT_FANGSONG,
@@ -23,11 +28,34 @@ import {
   textToRuns,
 } from './docxPrimitives';
 
-export function buildAttachment3Document(project: ProjectEntry, index: number) {
+export function buildAttachment3Document(
+  project: ProjectEntry,
+  index: number,
+  identity?: Partial<ExportIdentity>,
+  now: Date = new Date(),
+) {
   const dossier = resolveAttachment3Dossier(project, index);
   const fullName = `项目制训练-未来（${dossier.title}）`;
   const coverWidth = 9412;
   const halfW = coverWidth / 2;
+  const issueDate = formatUtcPlus8Date(now);
+  const advisorText = resolveIdentityComposite(
+    [
+      { value: identity?.advisorName, placeholder: '【待填：导师姓名】' },
+      { value: identity?.advisorCollege, placeholder: '【待填：所属学院】' },
+    ],
+    ' / ',
+    '【待填：导师姓名 / 所属学院】',
+  );
+  const studentText = resolveIdentityComposite(
+    [
+      { value: identity?.studentName, placeholder: '【待填：姓名】' },
+      { value: identity?.studentId, placeholder: '【待填：学号】' },
+      { value: identity?.studentClass, placeholder: '【待填：班级】' },
+    ],
+    ' / ',
+    '【待填：姓名 / 学号 / 班级】',
+  );
 
   const coverTable = fullTable(
     [
@@ -40,13 +68,13 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
       new TableRow({
         children: [
           cell('指导教师及所在学院：', { widthDxa: 3400, bold: true, font: FONT_SONG }),
-          cell('【待填：导师姓名 / 所属学院】', { widthDxa: 6012, font: FONT_FANGSONG }),
+          cell(advisorText, { widthDxa: 6012, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
         children: [
           cell('指导学生姓名：学号：所在班级：', { widthDxa: 3400, bold: true, font: FONT_SONG }),
-          cell('【待填：姓名 / 学号 / 班级】', { widthDxa: 6012, font: FONT_FANGSONG }),
+          cell(studentText, { widthDxa: 6012, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
@@ -226,7 +254,7 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
       spacingAfter: 400,
     }),
     p('未来技术学院', { align: AlignmentType.RIGHT, font: FONT_SONG, size: 22, spacingAfter: 60 }),
-    p('2026年  月  日', { align: AlignmentType.RIGHT, font: FONT_SONG, size: 22, spacingAfter: 120 }),
+    p(issueDate, { align: AlignmentType.RIGHT, font: FONT_SONG, size: 22, spacingAfter: 120 }),
 
     p('未来技术学院大师班“一生一策”项目制训练实施细则', {
       align: AlignmentType.CENTER,

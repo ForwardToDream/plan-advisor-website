@@ -7,6 +7,10 @@ import {
   loadAttachment1CatalogHours,
 } from './attachment1CurriculumTable';
 import {
+  type ExportIdentity,
+  resolveIdentityField,
+} from './exportIdentity';
+import {
   buildDoc,
   cell,
   FONT_FANGSONG,
@@ -25,6 +29,7 @@ export function buildAttachment1Document(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
   catalogMap: Map<string, CourseCatalogRecord> = new Map(),
+  identity?: Partial<ExportIdentity>,
 ) {
   const portraitW = 9412;
   const landscapeW = 15138;
@@ -45,11 +50,21 @@ export function buildAttachment1Document(
       }),
       new TableRow({
         children: [
-          cell('【待填】', { widthDxa: 1400, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填】', { widthDxa: 1200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填】', { widthDxa: 2200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填】', { widthDxa: 2100, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填】', { widthDxa: 2512, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell(resolveIdentityField(identity?.advisorName), { widthDxa: 1400, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell(resolveIdentityField(identity?.advisorTitle), { widthDxa: 1200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell(resolveIdentityField(identity?.advisorCollege), { widthDxa: 2200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell(resolveIdentityField(identity?.advisorDirection), {
+            widthDxa: 2100,
+            align: identity?.advisorDirection?.trim() ? AlignmentType.LEFT : AlignmentType.CENTER,
+            font: FONT_FANGSONG,
+            size: 19,
+          }),
+          cell(resolveIdentityField(identity?.advisorBio), {
+            widthDxa: 2512,
+            align: identity?.advisorBio?.trim() ? AlignmentType.LEFT : AlignmentType.CENTER,
+            font: FONT_FANGSONG,
+            size: 19,
+          }),
         ],
       }),
     ],
