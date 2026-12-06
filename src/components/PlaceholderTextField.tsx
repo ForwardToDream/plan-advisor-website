@@ -1,6 +1,11 @@
-import React, { useId, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { Box, type SxProps, type Theme } from '@mui/material';
-import { splitPlaceholderSegments } from '../services/placeholderUtils';
+import {
+  findNextPlaceholderRange,
+  findPlaceholderAtCursor,
+  findPlaceholderForAtomicDelete,
+  splitPlaceholderSegments,
+} from '../services/placeholderUtils';
 
 /** Vivid red-on-yellow highlight matching exported .docx placeholder styling in both light & dark themes. */
 export const PLACEHOLDER_CHIP_SX: SxProps<Theme> = (theme) => ({
@@ -12,6 +17,9 @@ export const PLACEHOLDER_CHIP_SX: SxProps<Theme> = (theme) => ({
   border: 1,
   borderColor: theme.palette.mode === 'dark' ? 'rgba(250, 204, 21, 0.65)' : '#f59e0b',
   '& .MuiChip-label': { px: 0.85 },
+  '&.MuiChip-clickable:hover': {
+    bgcolor: theme.palette.mode === 'dark' ? 'rgba(250, 204, 21, 0.34)' : '#fde047',
+  },
 });
 
 const MARK_SX: SxProps<Theme> = (theme) => ({
@@ -42,6 +50,85 @@ export const HighlightedPlaceholderText: React.FC<{ text: string }> = ({ text })
   </>
 );
 
+type EditableEl = HTMLTextAreaElement | HTMLInputElement;
+
+/**
+ * Apple Pages + VS Code Snippet atomic placeholder interactions:
+ * - Single click inside any `「待填...」` selects the whole token so typing replaces it immediately.
+ * - Backspace/Delete at a placeholder boundary deletes the entire token atomically.
+ * - Tab / Shift+Tab jumps sequentially across placeholders (optionally delegating across sibling fields).
+ */
+function useAtomicPlaceholderHandlers<T extends EditableEl>({
+  value,
+  onChange,
+  externalRef,
+  onTabJump,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  externalRef?: React.RefObject<T | null>;
+  onTabJump?: (direction: 'next' | 'prev') => boolean;
+}) {
+  const internalRef = useRef<T | null>(null);
+  const elRef = externalRef ?? internalRef;
+
+  const selectRange = (el: T, start: number, end: number) => {
+    try {
+      el.setSelectionRange(start, end);
+    } catch {
+      // Ignore if input type does not support selection range
+    }
+  };
+
+  const handleClick = (e: React.MouseEvent<T>) => {
+    const el = e.currentTarget;
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    if (start === null || end === null || start !== end) return;
+    const hit = findPlaceholderAtCursor(value, start);
+    if (hit) {
+      selectRange(el, hit.start, hit.end);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<T>) => {
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+    const el = e.currentTarget;
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    if (start === null || end === null) return;
+
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      const target = findPlaceholderForAtomicDelete(value, start, end, e.key);
+      if (target) {
+        e.preventDefault();
+        const nextVal = value.slice(0, target.start) + value.slice(target.end);
+        onChange(nextVal);
+        window.requestAnimationFrame(() => {
+          if (elRef.current) selectRange(elRef.current, target.start, target.start);
+        });
+      }
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const backwards = e.shiftKey;
+      const anchor = backwards ? start : end;
+      const inField = findNextPlaceholderRange(value, anchor, backwards);
+      if (inField) {
+        e.preventDefault();
+        selectRange(el, inField.start, inField.end);
+        return;
+      }
+      if (onTabJump && onTabJump(backwards ? 'prev' : 'next')) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  return { elRef, handleClick, handleKeyDown };
+}
+
 const SHARED_TEXT_LAYER_SX = {
   gridArea: '1 / 1',
   margin: 0,
@@ -62,20 +149,29 @@ interface PlaceholderTextFieldProps {
   value: string;
   onChange: (next: string) => void;
   minRows?: number;
+  inputRef?: React.RefObject<HTMLTextAreaElement | null>;
+  onTabJump?: (direction: 'next' | 'prev') => boolean;
 }
 
 /**
- * Outlined auto-growing textarea that highlights `「待填...」` placeholders directly inline in vivid red-on-yellow.
- * Uses a pixel-matched CSS grid overlay so native IME input, selection, and caret positioning stay 100% exact.
+ * Outlined auto-growing textarea with inline red-on-yellow `「待填...」` highlights and atomic click/delete/Tab editing.
  */
 export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
   label,
   value,
   onChange,
   minRows = 2,
+  inputRef,
+  onTabJump,
 }) => {
   const inputId = useId();
   const [focused, setFocused] = useState(false);
+  const { elRef, handleClick, handleKeyDown } = useAtomicPlaceholderHandlers<HTMLTextAreaElement>({
+    value,
+    onChange,
+    externalRef: inputRef,
+    onTabJump,
+  });
   const minHeightPx = Math.round(minRows * 23 + 22);
 
   return (
@@ -119,7 +215,6 @@ export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
       </Box>
 
       <Box sx={{ display: 'grid', minHeight: minHeightPx }}>
-        {/* Layer 1: Identical-metrics visual backdrop with inline red-on-yellow placeholder marks */}
         <Box
           aria-hidden="true"
           sx={{
@@ -133,14 +228,16 @@ export const PlaceholderTextField: React.FC<PlaceholderTextFieldProps> = ({
           {(value.length === 0 || value.endsWith('\n')) && '\u200b'}
         </Box>
 
-        {/* Layer 2: Real native transparent textarea for exact cursor, IME, copy/paste, and accessibility */}
         <Box
           component="textarea"
+          ref={elRef}
           id={inputId}
           value={value}
           rows={minRows}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => onChange(e.target.value)}
           sx={(theme) => ({
             ...SHARED_TEXT_LAYER_SX,
@@ -183,7 +280,7 @@ const INLINE_INPUT_LAYER_SX = {
   width: '100%',
 } as const;
 
-/** Single-line standard-underline input with inline red-on-yellow `「待填...」` highlight (used for project titles). */
+/** Single-line standard-underline input with inline red-on-yellow `「待填...」` highlight and atomic click/delete editing. */
 export const PlaceholderInlineInput: React.FC<{
   value: string;
   placeholder?: string;
@@ -191,6 +288,10 @@ export const PlaceholderInlineInput: React.FC<{
   onChange: (next: string) => void;
 }> = ({ value, placeholder, ariaLabel, onChange }) => {
   const [focused, setFocused] = useState(false);
+  const { elRef, handleClick, handleKeyDown } = useAtomicPlaceholderHandlers<HTMLInputElement>({
+    value,
+    onChange,
+  });
 
   return (
     <Box
@@ -222,12 +323,15 @@ export const PlaceholderInlineInput: React.FC<{
       </Box>
       <Box
         component="input"
+        ref={elRef}
         type="text"
         aria-label={ariaLabel}
         placeholder={placeholder}
         value={value}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
         sx={(theme) => ({
           ...INLINE_INPUT_LAYER_SX,

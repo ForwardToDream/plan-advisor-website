@@ -31,6 +31,12 @@ export interface PlaceholderSegment {
   isPlaceholder: boolean;
 }
 
+export interface PlaceholderRange {
+  start: number;
+  end: number;
+  text: string;
+}
+
 const PLACEHOLDER_REGEX = /「待填[^」]*」/g;
 
 /** Split text into alternating normal text and `「待填...」` placeholder segments. */
@@ -54,16 +60,67 @@ export function splitPlaceholderSegments(text: string): PlaceholderSegment[] {
   return segments.length > 0 ? segments : [{ text: input, isPlaceholder: false }];
 }
 
-/** Extract all `「待填...」` placeholder occurrences in a string. */
-export function extractPlaceholders(text: string): string[] {
-  return String(text ?? '').match(PLACEHOLDER_REGEX) ?? [];
+/** Locate all `「待填...」` placeholder spans with exact character offsets. */
+export function findPlaceholderRanges(text: string): PlaceholderRange[] {
+  const input = String(text ?? '');
+  const ranges: PlaceholderRange[] = [];
+  for (const match of input.matchAll(PLACEHOLDER_REGEX)) {
+    const start = match.index ?? 0;
+    ranges.push({ start, end: start + match[0].length, text: match[0] });
+  }
+  return ranges;
+}
+
+/** Find the placeholder covering a collapsed click cursor (`start <= pos <= end`). */
+export function findPlaceholderAtCursor(text: string, pos: number): PlaceholderRange | null {
+  for (const range of findPlaceholderRanges(text)) {
+    if (pos >= range.start && pos <= range.end) {
+      return range;
+    }
+  }
+  return null;
+}
+
+/** Find a placeholder that should be atomically deleted when pressing Backspace/Delete at a collapsed caret. */
+export function findPlaceholderForAtomicDelete(
+  text: string,
+  selStart: number,
+  selEnd: number,
+  key: 'Backspace' | 'Delete',
+): PlaceholderRange | null {
+  if (selStart !== selEnd) return null;
+  for (const range of findPlaceholderRanges(text)) {
+    if (key === 'Backspace' && selStart > range.start && selStart <= range.end) {
+      return range;
+    }
+    if (key === 'Delete' && selStart >= range.start && selStart < range.end) {
+      return range;
+    }
+  }
+  return null;
+}
+
+/** Find the next (or previous) placeholder span relative to a cursor offset within a single field. */
+export function findNextPlaceholderRange(
+  text: string,
+  offset: number,
+  backwards = false,
+): PlaceholderRange | null {
+  const ranges = findPlaceholderRanges(text);
+  if (!backwards) {
+    return ranges.find((r) => r.start >= offset) ?? null;
+  }
+  for (let i = ranges.length - 1; i >= 0; i -= 1) {
+    if (ranges[i].end <= offset) return ranges[i];
+  }
+  return null;
 }
 
 /** Count total `「待填...」` placeholders across one or more strings. */
 export function countPlaceholders(texts: ReadonlyArray<string | undefined>): number {
   let total = 0;
   for (const t of texts) {
-    if (t) total += extractPlaceholders(t).length;
+    if (t) total += findPlaceholderRanges(t).length;
   }
   return total;
 }

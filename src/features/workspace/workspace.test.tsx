@@ -405,11 +405,17 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(semOptions.map((o) => o.textContent)).toEqual(['大二下', '大三上', '大三下', '大四上']);
     await user.click(screen.getByRole('option', { name: '大二下' }));
 
-    // Edit Attachment 3 dossier dialog, verify inline highlighted placeholder marks & live trackType switch
+    // Edit Attachment 3 dossier dialog, verify clickable 待填 badge jump, inline highlighted marks & live trackType switch
     await user.click(screen.getByRole('button', { name: '编辑课题 1 任务书' }));
     expect(await screen.findByRole('heading', { name: /课题1.*待填/ }, { timeout: 4000 })).toBeInTheDocument();
     expect(screen.getByText('2027年2月 — 2027年7月')).toBeInTheDocument();
-    expect(screen.getByText(/^待填 \d+$/)).toBeInTheDocument();
+    const pendingBadge = screen.getByRole('button', { name: /跳至下一处待填/ });
+    expect(pendingBadge).toHaveTextContent(/^待填 \d+$/);
+    await user.click(pendingBadge);
+    const contentArea = screen.getByLabelText('项目内容') as HTMLTextAreaElement;
+    expect(contentArea.value.slice(contentArea.selectionStart, contentArea.selectionEnd)).toBe(
+      '「待填：依托科研项目名称及编号」',
+    );
     const inlineMarks = document.querySelectorAll('mark[data-placeholder-highlight="true"]');
     expect(inlineMarks.length).toBeGreaterThan(0);
     expect(Array.from(inlineMarks).some((el) => el.textContent === '「待填：依托科研项目名称及编号」')).toBe(true);

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   Box,
   Chip,
@@ -26,7 +26,11 @@ import {
   buildGuidedProjectDefaults,
   resolveProjectSemester,
 } from '../../data/attachment3Presets';
-import { countPlaceholders } from '../../services/placeholderUtils';
+import {
+  countPlaceholders,
+  findNextPlaceholderRange,
+  findPlaceholderRanges,
+} from '../../services/placeholderUtils';
 import { defaultProjectTitle } from '../../services/smartSolver';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { useCompactViewport } from '../../theme/layout';
@@ -83,6 +87,65 @@ const ProjectDetailDialogInner: React.FC<{
   const expectedOutcomes = project.expectedOutcomes ?? defaults.expectedOutcomes;
   const deliverables = project.deliverables ?? defaults.deliverables;
   const completionCriteria = project.completionCriteria ?? defaults.completionCriteria;
+
+  const contentRef = useRef<HTMLTextAreaElement | null>(null);
+  const objectivesRef = useRef<HTMLTextAreaElement | null>(null);
+  const resourcesRef = useRef<HTMLTextAreaElement | null>(null);
+  const outcomesRef = useRef<HTMLTextAreaElement | null>(null);
+  const deliverablesRef = useRef<HTMLTextAreaElement | null>(null);
+  const criteriaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const orderedFields = [
+    { ref: contentRef, value: content },
+    { ref: objectivesRef, value: objectives },
+    { ref: resourcesRef, value: resources },
+    { ref: outcomesRef, value: expectedOutcomes },
+    { ref: deliverablesRef, value: deliverables },
+    { ref: criteriaRef, value: completionCriteria },
+  ];
+
+  const focusFieldPlaceholder = (fieldIdx: number, pick: 'first' | 'last'): boolean => {
+    const field = orderedFields[fieldIdx];
+    const el = field?.ref.current;
+    if (!el) return false;
+    const ranges = findPlaceholderRanges(field.value);
+    if (ranges.length === 0) return false;
+    const range = pick === 'first' ? ranges[0] : ranges[ranges.length - 1];
+    el.focus();
+    el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+    el.setSelectionRange(range.start, range.end);
+    return true;
+  };
+
+  const jumpAcrossFields = (fromIdx: number, direction: 'next' | 'prev'): boolean => {
+    const total = orderedFields.length;
+    const step = direction === 'next' ? 1 : -1;
+    for (let offset = 1; offset <= total; offset += 1) {
+      const idx = (fromIdx + step * offset + total) % total;
+      if (focusFieldPlaceholder(idx, direction === 'next' ? 'first' : 'last')) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const jumpToNextPlaceholderFromBadge = () => {
+    const active = document.activeElement;
+    const activeIdx = orderedFields.findIndex((f) => f.ref.current === active);
+    if (activeIdx !== -1) {
+      const el = orderedFields[activeIdx].ref.current!;
+      const inCurrent = findNextPlaceholderRange(orderedFields[activeIdx].value, el.selectionEnd ?? 0, false);
+      if (inCurrent) {
+        el.focus();
+        el.setSelectionRange(inCurrent.start, inCurrent.end);
+        return;
+      }
+      jumpAcrossFields(activeIdx, 'next');
+      return;
+    }
+    jumpAcrossFields(-1, 'next');
+  };
+
   const pendingPlaceholderCount = countPlaceholders([
     displayTitle,
     content,
@@ -129,11 +192,15 @@ const ProjectDetailDialogInner: React.FC<{
             sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22 }}
           />
           {pendingPlaceholderCount > 0 && (
-            <Chip
-              size="small"
-              label={`待填 ${pendingPlaceholderCount}`}
-              sx={PLACEHOLDER_CHIP_SX}
-            />
+            <Tooltip title="跳至下一处待填（编辑时可按 Tab）">
+              <Chip
+                size="small"
+                clickable
+                label={`待填 ${pendingPlaceholderCount}`}
+                onClick={jumpToNextPlaceholderFromBadge}
+                sx={PLACEHOLDER_CHIP_SX}
+              />
+            </Tooltip>
           )}
         </Stack>
         <Tooltip title="关闭">
@@ -227,6 +294,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="项目内容"
             minRows={3}
             value={content}
+            inputRef={contentRef}
+            onTabJump={(dir) => jumpAcrossFields(0, dir)}
             onChange={(next) => onUpdate({ content: next })}
           />
 
@@ -234,6 +303,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="培养目标"
             minRows={2}
             value={objectives}
+            inputRef={objectivesRef}
+            onTabJump={(dir) => jumpAcrossFields(1, dir)}
             onChange={(next) => onUpdate({ objectives: next })}
           />
 
@@ -241,6 +312,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="学习资源"
             minRows={2}
             value={resources}
+            inputRef={resourcesRef}
+            onTabJump={(dir) => jumpAcrossFields(2, dir)}
             onChange={(next) => onUpdate({ resources: next })}
           />
 
@@ -278,6 +351,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="预期成果"
             minRows={2}
             value={expectedOutcomes}
+            inputRef={outcomesRef}
+            onTabJump={(dir) => jumpAcrossFields(3, dir)}
             onChange={(next) => onUpdate({ expectedOutcomes: next })}
           />
 
@@ -285,6 +360,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="成果提交"
             minRows={2}
             value={deliverables}
+            inputRef={deliverablesRef}
+            onTabJump={(dir) => jumpAcrossFields(4, dir)}
             onChange={(next) => onUpdate({ deliverables: next })}
           />
 
@@ -292,6 +369,8 @@ const ProjectDetailDialogInner: React.FC<{
             label="完成标准"
             minRows={2}
             value={completionCriteria}
+            inputRef={criteriaRef}
+            onTabJump={(dir) => jumpAcrossFields(5, dir)}
             onChange={(next) => onUpdate({ completionCriteria: next })}
           />
         </Stack>
