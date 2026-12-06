@@ -76,6 +76,7 @@ export function p(
     line?: number;
     firstLine?: number;
     pageBreakBefore?: boolean;
+    keepNext?: boolean;
   } & RunOptions = {},
 ): Paragraph {
   const {
@@ -85,11 +86,13 @@ export function p(
     line = 300,
     firstLine,
     pageBreakBefore = false,
+    keepNext = false,
     ...runOpts
   } = opts;
   return new Paragraph({
     alignment: align,
     pageBreakBefore,
+    keepNext,
     spacing: { before: spacingBefore, after: spacingAfter, line },
     ...(firstLine ? { indent: { firstLine } } : {}),
     children: Array.isArray(text) ? text : textToRuns(text, runOpts),
@@ -103,6 +106,7 @@ export function hSection(text: string, size = 24, spacingBefore = 180): Paragrap
     size,
     spacingBefore,
     spacingAfter: 90,
+    keepNext: true,
   });
 }
 
@@ -174,7 +178,8 @@ export const PORTRAIT_PAGE: ISectionOptions['properties'] = {
 
 export const LANDSCAPE_PAGE: ISectionOptions['properties'] = {
   page: {
-    size: { width: 16838, height: 11906, orientation: PageOrientation.LANDSCAPE },
+    // docx v9 swaps width/height when orientation=LANDSCAPE, so pass portrait dims (11906x16838) to emit w="16838" h="11906"
+    size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE },
     margin: { top: 850, bottom: 850, left: 850, right: 850 },
   },
 };

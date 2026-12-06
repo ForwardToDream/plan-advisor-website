@@ -38,7 +38,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
         children: [
           cell('学分/学时', labelCell),
           cell(
-            `${basicInfo.credits} 学分 / ${basicInfo.totalHours} 学时（视频讲授 ${basicInfo.videoHours}h + 代码仿真与实践 ${basicInfo.practiceHours}h）`,
+            `${basicInfo.credits} 学分 / ${basicInfo.totalHours} 学时（视频讲授 ${basicInfo.videoHours} 学时，代码仿真与实践 ${basicInfo.practiceHours} 学时）`,
             { widthDxa: 7112, font: FONT_FANGSONG },
           ),
         ],
@@ -46,7 +46,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
       new TableRow({
         children: [
           cell('适用对象', labelCell),
-          cell(`${basicInfo.targetAudience}（【待填：学生姓名、学号】）`, { widthDxa: 7112, font: FONT_FANGSONG }),
+          cell(`${basicInfo.targetAudience}（【待填：姓名、学号】）`, { widthDxa: 7112, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
@@ -93,14 +93,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
         children: [
           cell('合计', { ...hdr, widthDxa: 4912, columnSpan: 2 }),
           cell(`${scheduleModules.totalHours} 学时`, { ...hdr, widthDxa: 850 }),
-          cell('与课程基本信息总学时一致', {
-            widthDxa: 3650,
-            columnSpan: 2,
-            align: AlignmentType.CENTER,
-            font: FONT_FANGSONG,
-            compact: true,
-            size: 19,
-          }),
+          cell('', { widthDxa: 3650, columnSpan: 2, compact: true }),
         ],
       }),
     ],
@@ -134,12 +127,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
         children: [
           cell('合计', { ...hdr, widthDxa: 5112, columnSpan: 2 }),
           cell(`${totalPct}%`, { ...hdr, widthDxa: 900 }),
-          cell(`原课官方考核依据：${gradingPolicy.officialReference}`, {
-            widthDxa: 3400,
-            font: FONT_FANGSONG,
-            compact: true,
-            size: 18,
-          }),
+          cell('', { widthDxa: 3400, compact: true }),
         ],
       }),
     ],
@@ -175,12 +163,6 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
       font: FONT_HEI,
       size: 32,
       spacingBefore: 40,
-      spacingAfter: 120,
-    }),
-    p('本模板适用于大师班个性化培养方案中确需新建的课程，已有课程原则上使用学校现行课程教学大纲。', {
-      align: AlignmentType.CENTER,
-      font: FONT_FANGSONG,
-      size: 20,
       spacingAfter: 160,
     }),
 

@@ -1,10 +1,6 @@
 import { AlignmentType, TableRow } from 'docx';
-import {
-  APPENDIX_A_ASSESSMENT,
-  APPENDIX_A_TIERS,
-  resolveAttachment3Dossier,
-} from '../../data/attachment3Presets';
-import { SEMESTER_LABELS } from '../../types/advisor';
+import { resolveAttachment3Dossier } from '../../data/attachment3Presets';
+import { APPENDIX_A_ASSESSMENT, APPENDIX_A_TIERS } from '../../data/attachment3Presets';
 import type { ProjectEntry } from '../../types/advisor';
 import {
   APPENDIX_A_ACCEPTANCE_PRINCIPLE,
@@ -44,13 +40,13 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
       new TableRow({
         children: [
           cell('指导教师及所在学院：', { widthDxa: 3400, bold: true, font: FONT_SONG }),
-          cell('【待填：导师姓名】 / 【待填：所属二级学院】', { widthDxa: 6012, font: FONT_FANGSONG }),
+          cell('【待填：导师姓名 / 所属学院】', { widthDxa: 6012, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
         children: [
           cell('指导学生姓名：学号：所在班级：', { widthDxa: 3400, bold: true, font: FONT_SONG }),
-          cell('【待填：学生姓名】 / 【待填：学号】 / 【待填：所在班级】', { widthDxa: 6012, font: FONT_FANGSONG }),
+          cell('【待填：姓名 / 学号 / 班级】', { widthDxa: 6012, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
@@ -74,7 +70,7 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
       new TableRow({
         children: [
           cell('项目起止时间：', { widthDxa: 3400, bold: true, font: FONT_SONG }),
-          cell(`${dossier.period}（修读学期：${SEMESTER_LABELS[dossier.sem]}）`, { widthDxa: 6012, font: FONT_FANGSONG }),
+          cell(dossier.period, { widthDxa: 6012, font: FONT_FANGSONG }),
         ],
       }),
     ],
@@ -125,12 +121,6 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
           cell(
             [
               p('预期成果与结题安排', { bold: true, font: FONT_HEI, size: 22, spacingAfter: 60 }),
-              p(
-                `本项目申报 ${dossier.credits} 学分（对应 ${dossier.hours} 学时，参照附录 A「${dossier.tier.level}」· ${
-                  dossier.trackType === 'paper' ? '科研论文类' : '其他科研/工程项目类'
-                }）：`,
-                { bold: true, font: FONT_SONG, spacingAfter: 80 },
-              ),
               p([
                 ...textToRuns('1. 预期成果：', { bold: true, font: FONT_SONG }),
                 ...textToRuns(dossier.expectedOutcomes, { font: FONT_FANGSONG }),
@@ -143,11 +133,6 @@ export function buildAttachment3Document(project: ProjectEntry, index: number) {
                 ...textToRuns('3. 项目完成标准：\n', { bold: true, font: FONT_SONG }),
                 ...textToRuns(dossier.completionCriteria, { font: FONT_FANGSONG }),
               ]),
-              p('注：结题原则上提交结题报告、成果材料和答辩视频。论文发表、专利授权或竞赛获奖等不作为取得学分的必要条件。', {
-                font: FONT_FANGSONG,
-                size: 19,
-                spacingBefore: 60,
-              }),
             ],
             { widthDxa: coverWidth, columnSpan: 2 },
           ),

@@ -45,11 +45,11 @@ export function buildAttachment1Document(
       }),
       new TableRow({
         children: [
-          cell('【待填：导师姓名】', { widthDxa: 1400, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填：职称】', { widthDxa: 1200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填：所属学院】', { widthDxa: 2200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填：具身智能 / 机器人】', { widthDxa: 2100, font: FONT_FANGSONG, size: 19 }),
-          cell('【待填：导师学术任职与主要科研成果简介】', { widthDxa: 2512, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填】', { widthDxa: 1400, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填】', { widthDxa: 1200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填】', { widthDxa: 2200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填】', { widthDxa: 2100, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填】', { widthDxa: 2512, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
         ],
       }),
     ],
@@ -212,7 +212,6 @@ export function buildAttachment1Document(
 
     hSection('一、专业名称'),
     p('专业名称：智能制造工程（新工科大师班）', { bold: true, size: 22 }),
-    p('注：***为全校工科专业任选。', { size: 18 }),
     p(
       `本方案的“非书院类”课程中，与对应的常规专业培养方案相同（或极相似）的课程总学分是（ ${evaluated.strictImOverlapCredits} ）分`,
       { size: 22, spacingAfter: 120 },
@@ -223,15 +222,15 @@ export function buildAttachment1Document(
 
     hSection('三、专业培养目标'),
     p(
-      '【可按个人研究方向微调】围绕未来技术学院“培养未来科技创新领军人才”的核心使命，依托智能制造工程学科底座与具身智能科研平台，培养具备扎实数理力学基础、机器人动力学与先进控制理论、三维视觉感知与深度强化学习（RL/VLA）交叉研发能力的高素质创新人才。毕业后能够胜任具身智能机器人系统、智能制造高端装备与人工智能前沿领域的科研攻关与系统工程架构工作。',
+      '面向智能制造与机器人前沿发展需求，围绕未来技术学院培养科技创新领军人才的目标定位，依托智能制造工程专业基础与人工智能交叉学科优势，培养具备扎实数理力学功底、掌握机器人动力学与控制、智能感知及自主决策核心理论与工程方法，并具有较强科研创新与系统实现能力的复合型工程科技人才。',
       { firstLine: 440, size: 22 },
     ),
 
     hSection('四、专业毕业要求'),
-    p('1. 专业核心基础：扎实掌握理论力学、测控系统、机械与机器人设计与制造原理，构建机电与智能制造跨学科知识体系。', { size: 22 }),
-    p('2. 前沿交叉能力：通过导师指定高水平课程与前沿专项训练，熟练运用机器学习、三维计算机视觉、最优化控制与仿真（Isaac Lab / MuJoCo / ROS2）解决具身系统复杂问题。', { size: 22 }),
-    p('3. 科研实践能力：依托导师科研课题完成多学期项目制训练与毕业设计，具备独立文献调研、算法原型实现、实验验证与规范工程文档撰写能力（全方案严格实践学分 ≥ 37.5 cr）。', { size: 22 }),
-    p('4. 国际视野与沟通：能够直接研读国内外顶尖高校公开课程与学术文献，具备清晰的学术表达与团队协作素养。', { size: 22 }),
+    p('1. 专业基础：掌握力学、机械设计制造、测控与机器人系统基础理论，具备扎实的智能制造工程学科知识结构。', { size: 22 }),
+    p('2. 交叉创新：掌握机器学习、三维视觉感知、优化控制与系统建模仿真方法，能够针对智能制造与机器人领域复杂工程问题提出有效解决方案。', { size: 22 }),
+    p('3. 科研实践：通过项目制训练与毕业设计，具备独立文献调研、实验设计、系统开发、数据分析与规范撰写技术文档的能力。', { size: 22 }),
+    p('4. 国际视野与协作：具备跟踪国际学术前沿与研读外文专业文献的能力，具有良好的工程伦理意识、学术表达与团队协作素养。', { size: 22 }),
 
     hSection('五、毕业学分要求'),
     creditSummaryTable,
@@ -260,7 +259,7 @@ export function buildAttachment1Document(
     p('注（3）项目制训练：项目制训练为必须纳入环节，每名学生至少完成一项。可采用以下两种方式：一是依托学校已有课程，按照项目制方式组织教学；二是依托导师（团队）科研项目开展训练，经审核认定相应学分（2—6学分），须填写附件3。', {
       size: 20,
     }),
-    p(`注（4）毕业设计（论文）：原则上按照所选专业培养方案规定的毕业设计（论文）学分执行（本方案按 ${plan.thesisCredits} 学分试算）。`, {
+    p('注（4）毕业设计（论文）：原则上按照所选专业培养方案规定的毕业设计（论文）学分执行。', {
       size: 20,
     }),
   ];

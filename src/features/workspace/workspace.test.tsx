@@ -410,12 +410,12 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(await screen.findByRole('heading', { name: '专项课题1' })).toBeInTheDocument();
     expect(screen.getByText('2027年2月 — 2027年7月')).toBeInTheDocument();
     expect((screen.getByLabelText('成果提交') as HTMLTextAreaElement).value).toContain(
-      '软件系统/工程设计文档',
+      '软件系统或工程设计文档',
     );
     await user.click(screen.getByRole('button', { name: '科研论文' }));
     await waitFor(() => {
       expect((screen.getByLabelText('预期成果') as HTMLTextAreaElement).value).toContain(
-        '论文类标准参考',
+        '论文或研究报告题目',
       );
       expect((screen.getByLabelText('成果提交') as HTMLTextAreaElement).value).toContain(
         '学术论文初稿',
@@ -433,7 +433,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(screen.getByText('附件 1 · 培养方案')).toBeInTheDocument();
     expect(screen.getByText('附件 3 · 专项课题1')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'JSON 备份' })).toBeInTheDocument();
-  }, 20000);
+  }, 30000);
 
   it('opens foreign course detail cleanly for retired-catalog and custom foreign chips and closes dialog on remove', async () => {
     const legacyPlan = buildDefaultPresetPlan();

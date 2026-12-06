@@ -263,25 +263,27 @@ export function buildAttachment1CurriculumTable(
   const catSpans = buildRowSpans(allPlanRows, 'course_category');
   const noteSpans = buildRowSpans(allPlanRows, 'credit_requirement_note');
 
-  // Column widths summing to 15138 DXA (26 columns)
+  // Column widths summing to 15138 DXA (26 columns) on A4 landscape printable area (16838 - 1700)
   const colW = {
-    sys: 920,
-    cat: 860,
-    code: 1020,
-    name: 1780,
-    attr: 640,
-    cr: 460,
-    lec: 410,
-    dig: 410,
-    lab: 410,
-    comp: 410,
-    prac: 410,
-    des: 410,
-    exCr: 400,
-    exHr: 400,
-    sem: 418,
-    req: 1600,
+    sys: 960,
+    cat: 840,
+    code: 1220,
+    name: 1840,
+    attr: 760,
+    cr: 450,
+    lec: 390,
+    dig: 490,
+    lab: 390,
+    comp: 390,
+    prac: 390,
+    des: 390,
+    exCr: 380,
+    exHr: 380,
+    sem: 400,
+    req: 1468,
   };
+  const inClassHoursW = colW.lec + colW.dig + colW.lab + colW.comp + colW.prac + colW.des;
+  const practiceHoursW = colW.lab + colW.comp + colW.prac + colW.des;
 
   const totalCredits150 = Number((90 + evaluated.totalMajorCredits).toFixed(2));
   const hdr = { bold: true, font: FONT_SONG, align: AlignmentType.CENTER, compact: true } as const;
@@ -296,7 +298,7 @@ export function buildAttachment1CurriculumTable(
         cell('课程名称', { ...hdr, widthDxa: colW.name, rowSpan: 3, size: 16 }),
         cell('课程属性', { ...hdr, widthDxa: colW.attr, rowSpan: 3, size: 16 }),
         cell('课内学分', { ...hdr, widthDxa: colW.cr, rowSpan: 3, size: 16 }),
-        cell('课内学时', { ...hdr, widthDxa: colW.lec * 6, columnSpan: 6, size: 16 }),
+        cell('课内学时', { ...hdr, widthDxa: inClassHoursW, columnSpan: 6, size: 16 }),
         cell('课外', { ...hdr, widthDxa: colW.exCr + colW.exHr, columnSpan: 2, size: 16 }),
         cell('建议修读学期', { ...hdr, widthDxa: colW.sem * 11, columnSpan: 11, size: 16 }),
         cell('学分要求', { ...hdr, widthDxa: colW.req, rowSpan: 3, size: 16 }),
@@ -307,7 +309,7 @@ export function buildAttachment1CurriculumTable(
       children: [
         cell('授课', { ...hdr, widthDxa: colW.lec, rowSpan: 2, size: 15 }),
         cell('数字化学习', { ...hdr, widthDxa: colW.dig, rowSpan: 2, size: 14 }),
-        cell('实践环节', { ...hdr, widthDxa: colW.lab * 4, columnSpan: 4, size: 15 }),
+        cell('实践环节', { ...hdr, widthDxa: practiceHoursW, columnSpan: 4, size: 15 }),
         cell('学分', { ...hdr, widthDxa: colW.exCr, rowSpan: 2, size: 15 }),
         cell('学时', { ...hdr, widthDxa: colW.exHr, rowSpan: 2, size: 15 }),
         cell('一年级', { ...hdr, widthDxa: colW.sem * 3, columnSpan: 3, size: 15 }),

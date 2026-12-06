@@ -46,27 +46,32 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(names.filter((n) => n.startsWith('附件4-'))).toHaveLength(plan.foreignCourses.length);
     expect(names).toContain('培养方案配置备份.json');
 
-    // Inspect Attachment 1 XML (monochrome official layout)
+    // Inspect Attachment 1 XML (monochrome official layout + true A4 landscape Section 2 + no AI meta-copy)
     const att1Name = names.find((n) => n.startsWith('附件1-'))!;
     const att1Xml = readDocxXml(entries[att1Name]);
     expectMonochromeOfficialXml(att1Xml);
+    expect(att1Xml).toContain('<w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/>');
+    expect(att1Xml).toContain('<w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>');
     expect(att1Xml).toContain('智能制造工程（新工科大师班）');
-    expect(att1Xml).toContain('【待填：导师姓名】');
+    expect(att1Xml).toContain('【待填】');
+    expect(att1Xml).not.toContain('可按个人研究方向微调');
+    expect(att1Xml).not.toContain('37.5 cr');
     expect(att1Xml).toContain('理论力学C（1000326411010）');
     expect(att1Xml).toContain('多模态视触觉灵巧操作');
     expect(att1Xml).toContain('1000325210010');
     expect(att1Xml).toContain('数字化学习');
     expect(att1Xml).toContain('149.5学分');
 
-    // Inspect Attachment 3 #1 XML (official 2-col layout + monochrome Appendix A without decorative stars)
+    // Inspect Attachment 3 #1 XML (official 2-col layout + monochrome Appendix A without decorative stars/AI labels)
     const att3Name = names.find((n) => n.startsWith('附件3-1-'))!;
     const att3Xml = readDocxXml(entries[att3Name]);
     expectMonochromeOfficialXml(att3Xml);
     expect(att3Xml).toContain('项目制训练-未来（多模态视触觉灵巧操作）');
-    expect(att3Xml).toContain('【待填：学生姓名】');
+    expect(att3Xml).toContain('【待填：姓名 / 学号 / 班级】');
     expect(att3Xml).toContain('2027年9月 — 2028年1月');
     expect(att3Xml).toContain('144 学时');
     expect(att3Xml).not.toContain('★');
+    expect(att3Xml).not.toContain('标准参考');
     expect(att3Xml).toContain('过程考核');
 
     // Inspect Attachment 4 #1 XML (monochrome FangSong + scaled 2.5 cr -> 40h strictly conserved)
@@ -78,5 +83,8 @@ describe('docx and zip Attachment 1/3/4 native export', () => {
     expect(att4Xml).toContain('☑ 国外在线课程');
     expect(att4Xml).toContain('100%');
     expect(att4Xml).toContain('【待填：导师姓名】');
+    expect(att4Xml).not.toContain('本模板适用于');
+    expect(att4Xml).not.toContain('与课程基本信息总学时一致');
+    expect(att4Xml).not.toContain('原课官方考核依据');
   }, 20000);
 });
