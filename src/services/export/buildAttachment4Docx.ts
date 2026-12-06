@@ -3,6 +3,7 @@ import type { ExportedAttachment4Syllabus } from '../../types/advisor';
 import {
   buildDoc,
   cell,
+  FONT_FANGSONG,
   FONT_HEI,
   FONT_SONG,
   fullTable,
@@ -10,8 +11,6 @@ import {
   p,
   PORTRAIT_PAGE,
 } from './docxPrimitives';
-
-const HEADER_SHADING = 'EEF2F6';
 
 export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) {
   const {
@@ -24,40 +23,42 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     teachingRequirements,
   } = syllabus;
   const fullW = 9412;
+  const labelCell = { widthDxa: 2300, bold: true, font: FONT_SONG } as const;
+  const hdr = { bold: true, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 } as const;
 
   const infoTable = fullTable(
     [
       new TableRow({
         children: [
-          cell('课程名称', { widthDxa: 2300, bold: true, shadingFill: HEADER_SHADING }),
-          cell(`${basicInfo.name}（${basicInfo.originalTitle}）`, { widthDxa: 7112, bold: true }),
+          cell('课程名称', labelCell),
+          cell(`${basicInfo.name}（${basicInfo.originalTitle}）`, { widthDxa: 7112, bold: true, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
         children: [
-          cell('学分/学时', { widthDxa: 2300, bold: true, shadingFill: HEADER_SHADING }),
+          cell('学分/学时', labelCell),
           cell(
             `${basicInfo.credits} 学分 / ${basicInfo.totalHours} 学时（视频讲授 ${basicInfo.videoHours}h + 代码仿真与实践 ${basicInfo.practiceHours}h）`,
-            { widthDxa: 7112 },
+            { widthDxa: 7112, font: FONT_FANGSONG },
           ),
         ],
       }),
       new TableRow({
         children: [
-          cell('适用对象', { widthDxa: 2300, bold: true, shadingFill: HEADER_SHADING }),
-          cell(`${basicInfo.targetAudience}（【待填：学生姓名、学号】）`, { widthDxa: 7112 }),
+          cell('适用对象', labelCell),
+          cell(`${basicInfo.targetAudience}（【待填：学生姓名、学号】）`, { widthDxa: 7112, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
         children: [
-          cell('开课学期', { widthDxa: 2300, bold: true, shadingFill: HEADER_SHADING }),
-          cell(basicInfo.semester, { widthDxa: 7112 }),
+          cell('开课学期', labelCell),
+          cell(basicInfo.semester, { widthDxa: 7112, font: FONT_FANGSONG }),
         ],
       }),
       new TableRow({
         children: [
-          cell('先修要求', { widthDxa: 2300, bold: true, shadingFill: HEADER_SHADING }),
-          cell(basicInfo.prerequisites, { widthDxa: 7112 }),
+          cell('先修要求', labelCell),
+          cell(basicInfo.prerequisites, { widthDxa: 7112, font: FONT_FANGSONG }),
         ],
       }),
     ],
@@ -69,50 +70,36 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
       new TableRow({
         tableHeader: true,
         children: [
-          cell('序号', { widthDxa: 700, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('教学内容', { widthDxa: 4212, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('学时', { widthDxa: 850, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('教学方式', { widthDxa: 1950, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('对应目标', { widthDxa: 1700, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
+          cell('序号', { ...hdr, widthDxa: 700 }),
+          cell('教学内容', { ...hdr, widthDxa: 4212 }),
+          cell('学时', { ...hdr, widthDxa: 850 }),
+          cell('教学方式', { ...hdr, widthDxa: 1950 }),
+          cell('对应目标', { ...hdr, widthDxa: 1700 }),
         ],
       }),
       ...scheduleModules.modules.map(
         (m) =>
           new TableRow({
             children: [
-              cell(String(m.index), { widthDxa: 700, align: AlignmentType.CENTER, compact: true }),
-              cell(m.content, { widthDxa: 4212, compact: true }),
-              cell(String(m.hours), { widthDxa: 850, align: AlignmentType.CENTER, compact: true }),
-              cell(m.method, { widthDxa: 1950, align: AlignmentType.CENTER, compact: true }),
-              cell(m.objective, { widthDxa: 1700, align: AlignmentType.CENTER, compact: true }),
+              cell(String(m.index), { widthDxa: 700, align: AlignmentType.CENTER, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(m.content, { widthDxa: 4212, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(String(m.hours), { widthDxa: 850, align: AlignmentType.CENTER, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(m.method, { widthDxa: 1950, align: AlignmentType.CENTER, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(m.objective, { widthDxa: 1700, align: AlignmentType.CENTER, font: FONT_FANGSONG, compact: true, size: 19 }),
             ],
           }),
       ),
       new TableRow({
         children: [
-          cell('合计', {
-            widthDxa: 4912,
-            columnSpan: 2,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
-          cell(`${scheduleModules.totalHours} 学时`, {
-            widthDxa: 850,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
-          cell('与基本信息总学时严格一致', {
+          cell('合计', { ...hdr, widthDxa: 4912, columnSpan: 2 }),
+          cell(`${scheduleModules.totalHours} 学时`, { ...hdr, widthDxa: 850 }),
+          cell('与课程基本信息总学时一致', {
             widthDxa: 3650,
             columnSpan: 2,
             align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
+            font: FONT_FANGSONG,
             compact: true,
             size: 19,
-            color: '334155',
           }),
         ],
       }),
@@ -126,46 +113,32 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
       new TableRow({
         tableHeader: true,
         children: [
-          cell('考核环节', { widthDxa: 1600, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('考核内容', { widthDxa: 3512, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('占比', { widthDxa: 900, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('评价标准', { widthDxa: 3400, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
+          cell('考核环节', { ...hdr, widthDxa: 1600 }),
+          cell('考核内容', { ...hdr, widthDxa: 3512 }),
+          cell('占比', { ...hdr, widthDxa: 900 }),
+          cell('评价标准', { ...hdr, widthDxa: 3400 }),
         ],
       }),
       ...gradingPolicy.rubric.map(
         (r) =>
           new TableRow({
             children: [
-              cell(r.component, { widthDxa: 1600, align: AlignmentType.CENTER, bold: true, compact: true }),
-              cell(r.content, { widthDxa: 3512, compact: true }),
-              cell(`${r.weightPct}%`, { widthDxa: 900, align: AlignmentType.CENTER, compact: true }),
-              cell(r.criteria, { widthDxa: 3400, compact: true }),
+              cell(r.component, { widthDxa: 1600, align: AlignmentType.CENTER, bold: true, font: FONT_SONG, compact: true, size: 19 }),
+              cell(r.content, { widthDxa: 3512, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(`${r.weightPct}%`, { widthDxa: 900, align: AlignmentType.CENTER, font: FONT_FANGSONG, compact: true, size: 19 }),
+              cell(r.criteria, { widthDxa: 3400, font: FONT_FANGSONG, compact: true, size: 19 }),
             ],
           }),
       ),
       new TableRow({
         children: [
-          cell('合计', {
-            widthDxa: 5112,
-            columnSpan: 2,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
-          cell(`${totalPct}%`, {
-            widthDxa: 900,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
+          cell('合计', { ...hdr, widthDxa: 5112, columnSpan: 2 }),
+          cell(`${totalPct}%`, { ...hdr, widthDxa: 900 }),
           cell(`原课官方考核依据：${gradingPolicy.officialReference}`, {
             widthDxa: 3400,
-            shadingFill: HEADER_SHADING,
+            font: FONT_FANGSONG,
             compact: true,
             size: 18,
-            color: '334155',
           }),
         ],
       }),
@@ -192,7 +165,7 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     p('未来技术学院人工智能（新工科大师班）一生一策培养方案', {
       align: AlignmentType.CENTER,
       font: FONT_HEI,
-      size: 24,
+      size: 26,
       spacingBefore: 60,
       spacingAfter: 60,
     }),
@@ -206,8 +179,8 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     }),
     p('本模板适用于大师班个性化培养方案中确需新建的课程，已有课程原则上使用学校现行课程教学大纲。', {
       align: AlignmentType.CENTER,
-      size: 19,
-      color: '475569',
+      font: FONT_FANGSONG,
+      size: 20,
       spacingAfter: 160,
     }),
 
@@ -215,17 +188,17 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     infoTable,
 
     hSection('二、课程简介', 22, 160),
-    p(courseDescription, { firstLine: 420, size: 21 }),
+    p(courseDescription, { firstLine: 420, font: FONT_FANGSONG, size: 21 }),
 
     hSection('三、教学目标', 22, 140),
-    p(`1. 知识目标：${teachingObjectives.knowledge}`, { size: 21 }),
-    p(`2. 能力目标：${teachingObjectives.ability}`, { size: 21 }),
-    p(`3. 素养目标：${teachingObjectives.literacy}`, { size: 21 }),
+    p(`1. 知识目标：${teachingObjectives.knowledge}`, { font: FONT_FANGSONG, size: 21 }),
+    p(`2. 能力目标：${teachingObjectives.ability}`, { font: FONT_FANGSONG, size: 21 }),
+    p(`3. 素养目标：${teachingObjectives.literacy}`, { font: FONT_FANGSONG, size: 21 }),
 
     hSection('四、教学资源与平台', 22, 140),
-    p(`☑ 国外在线课程：\n${onlineCourseText}`, { size: 20 }),
-    p(`☑ 教材/参考资料：\n${resourcesAndPlatform.textbooks.join('；')}`, { size: 20 }),
-    p(`☑ 教学平台：${resourcesAndPlatform.platform}`, { size: 20 }),
+    p(`☑ 国外在线课程：\n${onlineCourseText}`, { font: FONT_FANGSONG, size: 20 }),
+    p(`☑ 教材/参考资料：\n${resourcesAndPlatform.textbooks.join('；')}`, { font: FONT_FANGSONG, size: 20 }),
+    p(`☑ 教学平台：${resourcesAndPlatform.platform}`, { font: FONT_FANGSONG, size: 20 }),
 
     hSection('五、教学内容与学时安排', 22, 140),
     scheduleTable,
@@ -234,18 +207,18 @@ export function buildAttachment4Document(syllabus: ExportedAttachment4Syllabus) 
     gradingTable,
 
     hSection('七、教学要求', 22, 140),
-    ...teachingRequirements.map((req, idx) => p(`${idx + 1}. ${req}`, { size: 21 })),
+    ...teachingRequirements.map((req, idx) => p(`${idx + 1}. ${req}`, { font: FONT_FANGSONG, size: 21 })),
 
     p('课程大纲制定教师：【待填：导师姓名】', {
       align: AlignmentType.RIGHT,
-      font: FONT_SONG,
+      font: FONT_FANGSONG,
       size: 21,
       spacingBefore: 240,
       spacingAfter: 60,
     }),
-    p('制定日期：【待填：2026年  月  日】', {
+    p('制定日期：____年__月__日', {
       align: AlignmentType.RIGHT,
-      font: FONT_SONG,
+      font: FONT_FANGSONG,
       size: 21,
     }),
   ];

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, type SxProps, type Theme } from '@mui/material';
 
-export interface AppIconProps {
+interface AppIconProps {
   fontSize?: 'small' | 'medium' | 'inherit';
   size?: number;
   color?: 'inherit' | 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'action' | 'disabled';
@@ -368,26 +368,10 @@ export const InstructorIcon: React.FC<AppIconProps> = (props) => (
   </SvgIconBase>
 );
 
-/** Course hours clock icon. */
-export const ClockHoursIcon: React.FC<AppIconProps> = (props) => (
-  <SvgIconBase {...props}>
-    <circle cx="12" cy="12" r="8.2" fill="currentColor" fillOpacity={0.1} {...S} />
-    <path d="M12 7.8v4.4l2.9 1.8" {...S} />
-  </SvgIconBase>
-);
-
 /** Learning platform / website layers icon. */
 export const PlatformIcon: React.FC<AppIconProps> = (props) => (
   <SvgIconBase {...props}>
     <rect x="3.8" y="4.8" width="16.4" height="11.4" rx="2" fill="currentColor" fillOpacity={0.1} {...S} />
     <path d="M8.5 19.4h7M12 16.2v3.2" {...S} />
-  </SvgIconBase>
-);
-
-/** Assessment & grading checklist icon. */
-export const AssessmentIcon: React.FC<AppIconProps> = (props) => (
-  <SvgIconBase {...props}>
-    <rect x="5" y="4.5" width="14" height="15.5" rx="2.2" fill="currentColor" fillOpacity={0.1} {...S} />
-    <path d="m8.4 9.6 1.3 1.3 2.5-2.5M8.4 14.8l1.3 1.3 2.5-2.5M14 10h2.4M14 15.2h2.4" {...S} />
   </SvgIconBase>
 );

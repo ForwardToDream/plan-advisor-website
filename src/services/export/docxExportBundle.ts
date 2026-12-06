@@ -13,7 +13,7 @@ async function packDocxBytes(doc: Document): Promise<Uint8Array> {
   return new Uint8Array(await Packer.toArrayBuffer(doc));
 }
 
-export interface GeneratedExportFile {
+interface GeneratedExportFile {
   filename: string;
   mimeType: string;
   bytes: Uint8Array;
@@ -43,7 +43,7 @@ const ZIP_MIME = 'application/zip';
 const JSON_MIME = 'application/json;charset=utf-8';
 
 /** Build Attachment 1, all Attachment 3 dossiers, all Attachment 4 syllabi, and JSON backup as byte buffers. */
-export async function buildExportFiles(
+async function buildExportFiles(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
 ): Promise<GeneratedExportFile[]> {

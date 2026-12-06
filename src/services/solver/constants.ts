@@ -3,8 +3,8 @@ import { AdvisorRepository } from '../advisorRepository';
 
 export const PRACTICE_MIN_CREDITS = 37.5; // 150 * 25%
 export const IM_OVERLAP_RANKING_MIN_CREDITS = 90.0;
-export const CREDIT_DISPLAY_MIN = 59.99;
-export const CREDIT_DISPLAY_MAX = 60.51;
+const CREDIT_DISPLAY_MIN = 59.99;
+const CREDIT_DISPLAY_MAX = 60.51;
 
 /** Visual pass check allowing 60.0–60.5 credits without error while keeping solver math strict at 60.0. */
 export function isCreditDisplayPass(totalMajorCredits: number): boolean {

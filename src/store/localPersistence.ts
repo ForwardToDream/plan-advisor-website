@@ -7,7 +7,7 @@ import {
 export const STORAGE_KEY = 'dut_masterclass_advisor_minimal_v3';
 const LEGACY_STORAGE_KEY = 'dut_masterclass_advisor_minimal_v2';
 
-export interface LocalWorkspaceSnapshot {
+interface LocalWorkspaceSnapshot {
   themeMode: 'light' | 'dark';
   plan: AdvisorPlanState;
   settings: AdvisorSettings;
@@ -28,7 +28,7 @@ export function readLocalSnapshot(): Partial<LocalWorkspaceSnapshot> | null {
   }
 }
 
-export function writeLocalSnapshot(snapshot: {
+function writeLocalSnapshot(snapshot: {
   themeMode: 'light' | 'dark';
   plan: AdvisorPlanState;
   settings: AdvisorSettings;

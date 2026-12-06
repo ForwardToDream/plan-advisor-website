@@ -19,44 +19,42 @@ export const FONT_SONG = { ascii: 'Times New Roman', eastAsia: '宋体', hAnsi: 
 export const FONT_HEI = { ascii: 'Times New Roman', eastAsia: '黑体', hAnsi: 'Times New Roman' };
 export const FONT_FANGSONG = { ascii: 'Times New Roman', eastAsia: '仿宋', hAnsi: 'Times New Roman' };
 
-export const TABLE_BORDER = { style: BorderStyle.SINGLE, size: 6, color: '000000' } as const;
-export const CELL_BORDERS = {
+const TABLE_BORDER = { style: BorderStyle.SINGLE, size: 6, color: '000000' } as const;
+const CELL_BORDERS = {
   top: TABLE_BORDER,
   bottom: TABLE_BORDER,
   left: TABLE_BORDER,
   right: TABLE_BORDER,
 } as const;
 
-export const CELL_MARGINS = {
+const CELL_MARGINS = {
   top: 80,
   bottom: 80,
   left: 110,
   right: 110,
 } as const;
 
-export const COMPACT_MARGINS = {
-  top: 55,
-  bottom: 55,
-  left: 70,
-  right: 70,
+const COMPACT_MARGINS = {
+  top: 50,
+  bottom: 50,
+  left: 65,
+  right: 65,
 } as const;
 
-export interface RunOptions {
+interface RunOptions {
   bold?: boolean;
   italics?: boolean;
   size?: number;
   font?: typeof FONT_SONG;
-  color?: string;
 }
 
-/** Split text containing newlines into valid OOXML TextRun nodes using soft breaks. */
+/** Split text containing newlines into valid OOXML TextRun nodes in strict monochrome black. */
 export function textToRuns(text: string, opts: RunOptions = {}): TextRun[] {
   const {
     bold = false,
     italics = false,
     size = 21,
-    font = FONT_SONG,
-    color = '000000',
+    font = FONT_FANGSONG,
   } = opts;
   const lines = String(text ?? '').split('\n');
   const runs: TextRun[] = [];
@@ -64,7 +62,7 @@ export function textToRuns(text: string, opts: RunOptions = {}): TextRun[] {
     if (idx > 0) {
       runs.push(new TextRun({ break: 1, size, font }));
     }
-    runs.push(new TextRun({ text: line, bold, italics, size, font, color }));
+    runs.push(new TextRun({ text: line, bold, italics, size, font, color: '000000' }));
   });
   return runs;
 }
@@ -117,7 +115,6 @@ export function cell(
     rowSpan?: number;
     align?: (typeof AlignmentType)[keyof typeof AlignmentType];
     vAlign?: TableVerticalAlign;
-    shadingFill?: string;
     compact?: boolean;
   } & RunOptions = {},
 ): TableCell {
@@ -128,7 +125,6 @@ export function cell(
     rowSpan,
     align = AlignmentType.LEFT,
     vAlign = VerticalAlign.CENTER,
-    shadingFill,
     compact = false,
     ...runOpts
   } = opts;
@@ -150,7 +146,6 @@ export function cell(
     verticalAlign: vAlign,
     margins: compact ? COMPACT_MARGINS : CELL_MARGINS,
     borders: CELL_BORDERS,
-    ...(shadingFill ? { shading: { fill: shadingFill } } : {}),
     ...(widthDxa
       ? { width: { size: widthDxa, type: WidthType.DXA } }
       : widthPct !== undefined

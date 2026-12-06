@@ -9,7 +9,7 @@ import type {
   SyllabusField,
 } from '../types/advisor';
 
-export const DEFAULT_ATTACHMENT4_REQUIREMENTS = [
+const DEFAULT_ATTACHMENT4_REQUIREMENTS = [
   '学生需按时完成国外公开课程在线视频学习、编程与理论作业及仿真实验任务。',
   '校内指导教师提供全程学习进度跟踪、学术答疑、代码复现指导与考核监督。',
   '确保学习过程文档与实验成果可核验，完整达成课程教学目标并归档教学大纲材料。',

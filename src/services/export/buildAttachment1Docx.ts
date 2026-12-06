@@ -9,6 +9,7 @@ import {
 import {
   buildDoc,
   cell,
+  FONT_FANGSONG,
   FONT_HEI,
   FONT_SONG,
   fullTable,
@@ -20,8 +21,6 @@ import {
 
 export { loadAttachment1CatalogHours };
 
-const HEADER_SHADING = 'EEF2F6';
-
 export function buildAttachment1Document(
   plan: AdvisorPlanState,
   evaluated: EvaluatedPlan,
@@ -30,26 +29,27 @@ export function buildAttachment1Document(
   const portraitW = 9412;
   const landscapeW = 15138;
   const totalCredits150 = Number((90 + evaluated.totalMajorCredits).toFixed(2));
+  const hdr = { bold: true, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 } as const;
 
   const advisorTable = fullTable(
     [
       new TableRow({
         tableHeader: true,
         children: [
-          cell('姓名', { widthDxa: 1400, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING }),
-          cell('职称', { widthDxa: 1200, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING }),
-          cell('所属二级学院名称', { widthDxa: 2200, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING }),
-          cell('研究方向', { widthDxa: 2100, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING }),
-          cell('个人简介', { widthDxa: 2512, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING }),
+          cell('姓名', { ...hdr, widthDxa: 1400 }),
+          cell('职称', { ...hdr, widthDxa: 1200 }),
+          cell('所属二级学院名称', { ...hdr, widthDxa: 2200 }),
+          cell('研究方向', { ...hdr, widthDxa: 2100 }),
+          cell('个人简介', { ...hdr, widthDxa: 2512 }),
         ],
       }),
       new TableRow({
         children: [
-          cell('【待填：导师姓名】', { widthDxa: 1400, align: AlignmentType.CENTER, color: '334155', size: 19 }),
-          cell('【待填：职称】', { widthDxa: 1200, align: AlignmentType.CENTER, color: '334155', size: 19 }),
-          cell('【待填：所属学院】', { widthDxa: 2200, align: AlignmentType.CENTER, color: '334155', size: 19 }),
-          cell('【待填：具身智能 / 机器人】', { widthDxa: 2100, color: '334155', size: 19 }),
-          cell('【待填：导师学术任职与主要科研成果简介】', { widthDxa: 2512, color: '334155', size: 19 }),
+          cell('【待填：导师姓名】', { widthDxa: 1400, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填：职称】', { widthDxa: 1200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填：所属学院】', { widthDxa: 2200, align: AlignmentType.CENTER, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填：具身智能 / 机器人】', { widthDxa: 2100, font: FONT_FANGSONG, size: 19 }),
+          cell('【待填：导师学术任职与主要科研成果简介】', { widthDxa: 2512, font: FONT_FANGSONG, size: 19 }),
         ],
       }),
     ],
@@ -58,7 +58,7 @@ export function buildAttachment1Document(
 
   const majorCreditTargetText = evaluated.isExact60
     ? '60.0'
-    : `60.0（当前实排 ${evaluated.totalMajorCredits}）`;
+    : `60.0（实排 ${evaluated.totalMajorCredits}）`;
   const summaryRows: Array<{
     sys?: string;
     sysSpan?: number;
@@ -102,17 +102,17 @@ export function buildAttachment1Document(
       new TableRow({
         tableHeader: true,
         children: [
-          cell('课程体系', { widthDxa: 1900, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('课程类别', { widthDxa: 4212, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('学分要求', { widthDxa: 3300, columnSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
+          cell('课程体系', { ...hdr, widthDxa: 1900, rowSpan: 2 }),
+          cell('课程类别', { ...hdr, widthDxa: 4212, rowSpan: 2 }),
+          cell('学分要求', { ...hdr, widthDxa: 3300, columnSpan: 3 }),
         ],
       }),
       new TableRow({
         tableHeader: true,
         children: [
-          cell('必修', { widthDxa: 1050, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('选修', { widthDxa: 1050, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('合计', { widthDxa: 1200, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
+          cell('必修', { ...hdr, widthDxa: 1050 }),
+          cell('选修', { ...hdr, widthDxa: 1050 }),
+          cell('合计', { ...hdr, widthDxa: 1200 }),
         ],
       }),
       ...summaryRows.map((row) => {
@@ -124,14 +124,15 @@ export function buildAttachment1Document(
               ...(row.sysSpan ? { rowSpan: row.sysSpan } : {}),
               align: AlignmentType.CENTER,
               bold: true,
+              font: FONT_SONG,
               compact: true,
               size: 19,
             }),
           );
         }
-        cells.push(cell(row.cat, { widthDxa: 4212, compact: true, size: 19 }));
-        cells.push(cell(row.req, { widthDxa: 1050, align: AlignmentType.CENTER, compact: true, size: 19 }));
-        cells.push(cell(row.elec, { widthDxa: 1050, align: AlignmentType.CENTER, compact: true, size: 19 }));
+        cells.push(cell(row.cat, { widthDxa: 4212, font: FONT_SONG, compact: true, size: 19 }));
+        cells.push(cell(row.req, { widthDxa: 1050, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }));
+        cells.push(cell(row.elec, { widthDxa: 1050, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }));
         if (row.tot !== undefined) {
           cells.push(
             cell(row.tot, {
@@ -139,6 +140,7 @@ export function buildAttachment1Document(
               ...(row.totSpan ? { rowSpan: row.totSpan } : {}),
               align: AlignmentType.CENTER,
               bold: true,
+              font: FONT_SONG,
               compact: true,
               size: 19,
             }),
@@ -148,54 +150,43 @@ export function buildAttachment1Document(
       }),
       new TableRow({
         children: [
-          cell('合计', { widthDxa: 6112, columnSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('-', { widthDxa: 1050, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('-', { widthDxa: 1050, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell(String(totalCredits150), {
-            widthDxa: 1200,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
+          cell('合计', { ...hdr, widthDxa: 6112, columnSpan: 2 }),
+          cell('-', { widthDxa: 1050, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }),
+          cell('-', { widthDxa: 1050, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }),
+          cell(String(totalCredits150), { ...hdr, widthDxa: 1200 }),
         ],
       }),
     ],
     portraitW,
   );
 
+  // Official template provides 8 numbered rows + total row (10 rows total)
   const coreCourses = evaluated.courses.filter((c) => c.bucket === 'core');
-  const coreTableRows = Math.max(6, coreCourses.length);
+  const coreTableRows = Math.max(8, coreCourses.length);
   const coreListTable = fullTable(
     [
       new TableRow({
         tableHeader: true,
         children: [
-          cell('序号', { widthDxa: 1200, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('课程名称', { widthDxa: 6412, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell('学分', { widthDxa: 1800, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
+          cell('序号', { ...hdr, widthDxa: 1200 }),
+          cell('课程名称', { ...hdr, widthDxa: 6412 }),
+          cell('学分', { ...hdr, widthDxa: 1800 }),
         ],
       }),
       ...Array.from({ length: coreTableRows }, (_, idx) => {
         const c = coreCourses[idx];
         return new TableRow({
           children: [
-            cell(String(idx + 1), { widthDxa: 1200, align: AlignmentType.CENTER, compact: true }),
-            cell(c ? `${c.name}（${c.code}）` : '', { widthDxa: 6412, compact: true }),
-            cell(c ? String(c.credits) : '', { widthDxa: 1800, align: AlignmentType.CENTER, compact: true }),
+            cell(String(idx + 1), { widthDxa: 1200, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }),
+            cell(c ? `${c.name}（${c.code}）` : '', { widthDxa: 6412, font: FONT_SONG, compact: true, size: 19 }),
+            cell(c ? String(c.credits) : '', { widthDxa: 1800, font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 19 }),
           ],
         });
       }),
       new TableRow({
         children: [
-          cell('合计', { widthDxa: 7612, columnSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true }),
-          cell(String(evaluated.bucketCredits.core), {
-            widthDxa: 1800,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
-          }),
+          cell('合计', { ...hdr, widthDxa: 7612, columnSpan: 2 }),
+          cell(String(evaluated.bucketCredits.core), { ...hdr, widthDxa: 1800 }),
         ],
       }),
     ],
@@ -208,27 +199,23 @@ export function buildAttachment1Document(
     p('附件1  人工智能（新工科大师班）一生一策本科生人才培养方案', {
       align: AlignmentType.CENTER,
       bold: true,
-      font: FONT_HEI,
+      font: FONT_SONG,
       size: 28,
       spacingAfter: 80,
     }),
-    p('执行学院：未来技术学院    2025年入学适用    四年制本科生    【待填：学生姓名 · 学号 · 班级】', {
+    p('执行学院：未来技术学院    2025年入学适用    四年制本科生', {
       align: AlignmentType.CENTER,
-      font: FONT_SONG,
-      size: 20,
-      color: '334155',
+      font: FONT_FANGSONG,
+      size: 22,
       spacingAfter: 160,
     }),
 
     hSection('一、专业名称'),
-    p('专业名称：智能制造工程（新工科大师班）', { bold: true }),
-    p('注：***为全校工科专业任选；本方案严格对接《智能制造工程（未来技术班）本研贯通培养方案》规划专业模块。', {
-      size: 19,
-      color: '475569',
-    }),
+    p('专业名称：智能制造工程（新工科大师班）', { bold: true, size: 22 }),
+    p('注：***为全校工科专业任选。', { size: 18 }),
     p(
       `本方案的“非书院类”课程中，与对应的常规专业培养方案相同（或极相似）的课程总学分是（ ${evaluated.strictImOverlapCredits} ）分`,
-      { bold: true, spacingAfter: 120 },
+      { size: 22, spacingAfter: 120 },
     ),
 
     hSection('二、导师信息'),
@@ -237,52 +224,53 @@ export function buildAttachment1Document(
     hSection('三、专业培养目标'),
     p(
       '【可按个人研究方向微调】围绕未来技术学院“培养未来科技创新领军人才”的核心使命，依托智能制造工程学科底座与具身智能科研平台，培养具备扎实数理力学基础、机器人动力学与先进控制理论、三维视觉感知与深度强化学习（RL/VLA）交叉研发能力的高素质创新人才。毕业后能够胜任具身智能机器人系统、智能制造高端装备与人工智能前沿领域的科研攻关与系统工程架构工作。',
-      { firstLine: 420 },
+      { firstLine: 440, size: 22 },
     ),
 
     hSection('四、专业毕业要求'),
-    p('【可按个人培养重点微调】', { size: 19, color: '475569' }),
-    p('1. 专业核心基础：扎实掌握理论力学、测控系统、机械与机器人设计与制造原理，构建机电与智能制造跨学科知识体系。'),
-    p('2. 前沿交叉能力：通过导师指定高水平课程与前沿专项训练，熟练运用机器学习、三维计算机视觉、最优化控制与仿真（Isaac Lab / MuJoCo / ROS2）解决具身系统复杂问题。'),
-    p('3. 科研实践能力：依托导师科研课题完成多学期项目制训练与毕业设计，具备独立文献调研、算法原型实现、实验验证与规范工程文档撰写能力（全方案严格实践学分 ≥ 37.5 cr）。'),
-    p('4. 国际视野与沟通：能够直接研读国内外顶尖高校公开课程与学术文献，具备清晰的学术表达与团队协作素养。'),
+    p('1. 专业核心基础：扎实掌握理论力学、测控系统、机械与机器人设计与制造原理，构建机电与智能制造跨学科知识体系。', { size: 22 }),
+    p('2. 前沿交叉能力：通过导师指定高水平课程与前沿专项训练，熟练运用机器学习、三维计算机视觉、最优化控制与仿真（Isaac Lab / MuJoCo / ROS2）解决具身系统复杂问题。', { size: 22 }),
+    p('3. 科研实践能力：依托导师科研课题完成多学期项目制训练与毕业设计，具备独立文献调研、算法原型实现、实验验证与规范工程文档撰写能力（全方案严格实践学分 ≥ 37.5 cr）。', { size: 22 }),
+    p('4. 国际视野与沟通：能够直接研读国内外顶尖高校公开课程与学术文献，具备清晰的学术表达与团队协作素养。', { size: 22 }),
 
     hSection('五、毕业学分要求'),
     creditSummaryTable,
-    p('说明：上表中，思政课程、通识课程、基础课程和素质课程原则上不调整，由未来技术学院统一设定。本硕贯通总学分不低于 164 学分；本博贯通总学分不低于 165 学分。', {
-      size: 19,
-      color: '334155',
+    p('说明：上表中，思政课程、通识课程、基础课程和素质课程原则上不调整，由未来技术学院统一设定。本硕贯通总学分不低于164学分；本博贯通总学分不低于165学分。', {
+      size: 20,
       spacingBefore: 80,
       spacingAfter: 120,
     }),
 
     p('注（1）所在专业核心课程：各专业提供核心课程清单（附件2），可结合导师定制进行调整并填写下面列表：', {
-      size: 20,
-      bold: true,
+      size: 21,
     }),
-    hSection('专业核心课程列表', 21, 80),
+    p('专业核心课程列表', {
+      align: AlignmentType.CENTER,
+      bold: true,
+      font: FONT_HEI,
+      size: 22,
+      spacingBefore: 80,
+      spacingAfter: 80,
+    }),
     coreListTable,
     p('注（2）导师指定重点课程：可从学校现有课程中选择；如需引入国外高水平课程资源并新建课程，填写附件4课程教学大纲。', {
-      size: 19,
+      size: 20,
       spacingBefore: 100,
     }),
     p('注（3）项目制训练：项目制训练为必须纳入环节，每名学生至少完成一项。可采用以下两种方式：一是依托学校已有课程，按照项目制方式组织教学；二是依托导师（团队）科研项目开展训练，经审核认定相应学分（2—6学分），须填写附件3。', {
-      size: 19,
+      size: 20,
     }),
     p(`注（4）毕业设计（论文）：原则上按照所选专业培养方案规定的毕业设计（论文）学分执行（本方案按 ${plan.thesisCredits} 学分试算）。`, {
-      size: 19,
+      size: 20,
     }),
   ];
 
   const section2Children = [
     hSection('六、专业课程体系及教学计划', 24, 40),
     curriculumTable,
-    p('注1：依托已有课程开展项目制训练的，填写实际课程信息；', { size: 18, color: '334155', spacingBefore: 80 }),
-    p('注2：引入国外高水平课程资源并新建课程的，填写附件4；', { size: 18, color: '334155' }),
-    p('注3：项目制训练-未来：依托导师科研项目开展项目制训练并申请学分认定的，填写附件3。', {
-      size: 18,
-      color: '334155',
-    }),
+    p('注1：依托已有课程开展项目制训练的，填写实际课程信息；', { size: 18, spacingBefore: 80 }),
+    p('注2：引入国外高水平课程资源并新建课程的，填写附件4；', { size: 18 }),
+    p('注3：项目制训练-未来：依托导师科研项目开展项目制训练并申请学分认定的，填写附件3。', { size: 18 }),
   ];
 
   return buildDoc([

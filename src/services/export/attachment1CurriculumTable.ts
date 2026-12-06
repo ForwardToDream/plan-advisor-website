@@ -3,9 +3,8 @@ import attachment1FixedCoursesJson from '../../data/attachment1FixedCourses.json
 import { getCachedCatalogCourse, readCatalogCourse } from '../courseCatalog';
 import type { CourseCatalogRecord } from '../courseCatalog';
 import type { EvaluatedPlan, SolvedCourse } from '../../types/advisor';
-import { cell, fullTable } from './docxPrimitives';
+import { cell, FONT_SONG, fullTable } from './docxPrimitives';
 
-const HEADER_SHADING = 'EEF2F6';
 const ALL_11_SEMESTERS = [
   '1-1',
   '1-2',
@@ -20,7 +19,7 @@ const ALL_11_SEMESTERS = [
   '4-2',
 ] as const;
 
-export interface Attachment1TableRowData {
+interface Attachment1TableRowData {
   course_system: string;
   course_category: string;
   course_code: string;
@@ -187,7 +186,7 @@ export async function loadAttachment1CatalogHours(
   return result;
 }
 
-/** Build the 26-column landscape curriculum schedule table (Attachment 1 Section 6). */
+/** Build the 26-column landscape curriculum schedule table (Attachment 1 Section 6, monochrome official layout). */
 export function buildAttachment1CurriculumTable(
   evaluated: EvaluatedPlan,
   catalogMap: Map<string, CourseCatalogRecord>,
@@ -285,50 +284,51 @@ export function buildAttachment1CurriculumTable(
   };
 
   const totalCredits150 = Number((90 + evaluated.totalMajorCredits).toFixed(2));
+  const hdr = { bold: true, font: FONT_SONG, align: AlignmentType.CENTER, compact: true } as const;
 
   const headerRows = [
     new TableRow({
       tableHeader: true,
       children: [
-        cell('课程体系', { widthDxa: colW.sys, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课程类别', { widthDxa: colW.cat, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课程编号', { widthDxa: colW.code, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课程名称', { widthDxa: colW.name, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课程属性', { widthDxa: colW.attr, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课内学分', { widthDxa: colW.cr, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课内学时', { widthDxa: colW.lec * 6, columnSpan: 6, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('课外', { widthDxa: colW.exCr + colW.exHr, columnSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('建议修读学期', { widthDxa: colW.sem * 11, columnSpan: 11, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
-        cell('学分要求', { widthDxa: colW.req, rowSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 16 }),
+        cell('课程体系', { ...hdr, widthDxa: colW.sys, rowSpan: 3, size: 16 }),
+        cell('课程类别', { ...hdr, widthDxa: colW.cat, rowSpan: 3, size: 16 }),
+        cell('课程编号', { ...hdr, widthDxa: colW.code, rowSpan: 3, size: 16 }),
+        cell('课程名称', { ...hdr, widthDxa: colW.name, rowSpan: 3, size: 16 }),
+        cell('课程属性', { ...hdr, widthDxa: colW.attr, rowSpan: 3, size: 16 }),
+        cell('课内学分', { ...hdr, widthDxa: colW.cr, rowSpan: 3, size: 16 }),
+        cell('课内学时', { ...hdr, widthDxa: colW.lec * 6, columnSpan: 6, size: 16 }),
+        cell('课外', { ...hdr, widthDxa: colW.exCr + colW.exHr, columnSpan: 2, size: 16 }),
+        cell('建议修读学期', { ...hdr, widthDxa: colW.sem * 11, columnSpan: 11, size: 16 }),
+        cell('学分要求', { ...hdr, widthDxa: colW.req, rowSpan: 3, size: 16 }),
       ],
     }),
     new TableRow({
       tableHeader: true,
       children: [
-        cell('授课', { widthDxa: colW.lec, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('数字化', { widthDxa: colW.dig, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('实践环节', { widthDxa: colW.lab * 4, columnSpan: 4, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('学分', { widthDxa: colW.exCr, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('学时', { widthDxa: colW.exHr, rowSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('一年级', { widthDxa: colW.sem * 3, columnSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('二年级', { widthDxa: colW.sem * 3, columnSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('三年级', { widthDxa: colW.sem * 3, columnSpan: 3, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
-        cell('四年级', { widthDxa: colW.sem * 2, columnSpan: 2, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 15 }),
+        cell('授课', { ...hdr, widthDxa: colW.lec, rowSpan: 2, size: 15 }),
+        cell('数字化学习', { ...hdr, widthDxa: colW.dig, rowSpan: 2, size: 14 }),
+        cell('实践环节', { ...hdr, widthDxa: colW.lab * 4, columnSpan: 4, size: 15 }),
+        cell('学分', { ...hdr, widthDxa: colW.exCr, rowSpan: 2, size: 15 }),
+        cell('学时', { ...hdr, widthDxa: colW.exHr, rowSpan: 2, size: 15 }),
+        cell('一年级', { ...hdr, widthDxa: colW.sem * 3, columnSpan: 3, size: 15 }),
+        cell('二年级', { ...hdr, widthDxa: colW.sem * 3, columnSpan: 3, size: 15 }),
+        cell('三年级', { ...hdr, widthDxa: colW.sem * 3, columnSpan: 3, size: 15 }),
+        cell('四年级', { ...hdr, widthDxa: colW.sem * 2, columnSpan: 2, size: 15 }),
       ],
     }),
     new TableRow({
       tableHeader: true,
       children: [
-        cell('实验', { widthDxa: colW.lab, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 14 }),
-        cell('上机', { widthDxa: colW.comp, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 14 }),
-        cell('实践', { widthDxa: colW.prac, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 14 }),
-        cell('设计', { widthDxa: colW.des, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 14 }),
-        ...ALL_11_SEMESTERS.map((s) =>
-          cell(s, { widthDxa: colW.sem, bold: true, align: AlignmentType.CENTER, shadingFill: HEADER_SHADING, compact: true, size: 14 }),
-        ),
+        cell('实验', { ...hdr, widthDxa: colW.lab, size: 14 }),
+        cell('上机', { ...hdr, widthDxa: colW.comp, size: 14 }),
+        cell('实践', { ...hdr, widthDxa: colW.prac, size: 14 }),
+        cell('设计', { ...hdr, widthDxa: colW.des, size: 14 }),
+        ...ALL_11_SEMESTERS.map((s) => cell(s, { ...hdr, widthDxa: colW.sem, size: 14 })),
       ],
     }),
   ];
+
+  const bodyCell = { font: FONT_SONG, align: AlignmentType.CENTER, compact: true, size: 14 } as const;
 
   return fullTable(
     [
@@ -339,11 +339,10 @@ export function buildAttachment1CurriculumTable(
         if (sysSpans[idx] > 0) {
           cells.push(
             cell(row.course_system, {
+              ...bodyCell,
               widthDxa: colW.sys,
               rowSpan: sysSpans[idx],
-              align: AlignmentType.CENTER,
               bold: true,
-              compact: true,
               size: 15,
             }),
           );
@@ -351,39 +350,32 @@ export function buildAttachment1CurriculumTable(
         if (catSpans[idx] > 0) {
           cells.push(
             cell(row.course_category, {
+              ...bodyCell,
               widthDxa: colW.cat,
               rowSpan: catSpans[idx],
-              align: AlignmentType.CENTER,
-              compact: true,
               size: 15,
             }),
           );
         }
-        cells.push(cell(row.course_code, { widthDxa: colW.code, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(row.course_name, { widthDxa: colW.name, compact: true, size: 15 }));
-        cells.push(cell(row.course_attr, { widthDxa: colW.attr, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.credits), { widthDxa: colW.cr, align: AlignmentType.CENTER, compact: true, size: 15 }));
-        cells.push(cell(fmtAttachment1Num(row.lecture_hours), { widthDxa: colW.lec, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.digital_hours), { widthDxa: colW.dig, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.lab_hours), { widthDxa: colW.lab, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.computer_hours), { widthDxa: colW.comp, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.practice_hours), { widthDxa: colW.prac, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.design_hours), { widthDxa: colW.des, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.extracurricular_credits), { widthDxa: colW.exCr, align: AlignmentType.CENTER, compact: true, size: 14 }));
-        cells.push(cell(fmtAttachment1Num(row.extracurricular_hours), { widthDxa: colW.exHr, align: AlignmentType.CENTER, compact: true, size: 14 }));
+        cells.push(cell(row.course_code, { ...bodyCell, widthDxa: colW.code }));
+        cells.push(cell(row.course_name, { font: FONT_SONG, widthDxa: colW.name, compact: true, size: 15 }));
+        cells.push(cell(row.course_attr, { ...bodyCell, widthDxa: colW.attr }));
+        cells.push(cell(fmtAttachment1Num(row.credits), { ...bodyCell, widthDxa: colW.cr, size: 15 }));
+        cells.push(cell(fmtAttachment1Num(row.lecture_hours), { ...bodyCell, widthDxa: colW.lec }));
+        cells.push(cell(fmtAttachment1Num(row.digital_hours), { ...bodyCell, widthDxa: colW.dig }));
+        cells.push(cell(fmtAttachment1Num(row.lab_hours), { ...bodyCell, widthDxa: colW.lab }));
+        cells.push(cell(fmtAttachment1Num(row.computer_hours), { ...bodyCell, widthDxa: colW.comp }));
+        cells.push(cell(fmtAttachment1Num(row.practice_hours), { ...bodyCell, widthDxa: colW.prac }));
+        cells.push(cell(fmtAttachment1Num(row.design_hours), { ...bodyCell, widthDxa: colW.des }));
+        cells.push(cell(fmtAttachment1Num(row.extracurricular_credits), { ...bodyCell, widthDxa: colW.exCr }));
+        cells.push(cell(fmtAttachment1Num(row.extracurricular_hours), { ...bodyCell, widthDxa: colW.exHr }));
         for (const s of ALL_11_SEMESTERS) {
-          cells.push(
-            cell(semSet.has(s) ? '●' : '', {
-              widthDxa: colW.sem,
-              align: AlignmentType.CENTER,
-              compact: true,
-              size: 14,
-            }),
-          );
+          cells.push(cell(semSet.has(s) ? '●' : '', { ...bodyCell, widthDxa: colW.sem }));
         }
         if (noteSpans[idx] > 0) {
           cells.push(
             cell(row.credit_requirement_note, {
+              font: FONT_SONG,
               widthDxa: colW.req,
               rowSpan: noteSpans[idx],
               compact: true,
@@ -396,21 +388,15 @@ export function buildAttachment1CurriculumTable(
       new TableRow({
         children: [
           cell('总学分', {
+            ...hdr,
             widthDxa: landscapeWidthDxa - colW.req - colW.sem * 11,
             columnSpan: 14,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
             size: 16,
           }),
-          cell(`${totalCredits150} 学分`, {
+          cell(`${totalCredits150}学分`, {
+            ...hdr,
             widthDxa: colW.sem * 11 + colW.req,
             columnSpan: 12,
-            bold: true,
-            align: AlignmentType.CENTER,
-            shadingFill: HEADER_SHADING,
-            compact: true,
             size: 16,
           }),
         ],

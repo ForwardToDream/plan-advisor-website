@@ -1,7 +1,7 @@
 import { PROJECT_SEMESTERS } from '../types/advisor';
 import type { ProjectEntry, ProjectSemesterCode, ProjectStage, ProjectTrackType } from '../types/advisor';
 
-export interface AppendixATierSpec {
+interface AppendixATierSpec {
   credits: 2 | 3 | 4 | 5 | 6;
   hours: number;
   level: string;
@@ -53,7 +53,7 @@ export const APPENDIX_A_ASSESSMENT = [
   { item: '专家评审', score: 20, focus: '成果水平、创新／应用价值、工作量匹配性和答辩展示' },
 ] as const;
 
-export const PROJECT_CALENDAR_PERIODS: Record<
+const PROJECT_CALENDAR_PERIODS: Record<
   ProjectSemesterCode,
   { start: string; end: string; rangeText: string; stageRanges: [string, string, string] }
 > = {
@@ -103,7 +103,7 @@ export function getProjectSemesterPeriod(sem: ProjectSemesterCode): string {
   return PROJECT_CALENDAR_PERIODS[sem].rangeText;
 }
 
-export function getAppendixATier(credits: number): AppendixATierSpec {
+function getAppendixATier(credits: number): AppendixATierSpec {
   const rounded = Math.min(6, Math.max(2, Math.round(credits))) as 2 | 3 | 4 | 5 | 6;
   return APPENDIX_A_TIERS.find((t) => t.credits === rounded) ?? APPENDIX_A_TIERS[2];
 }
