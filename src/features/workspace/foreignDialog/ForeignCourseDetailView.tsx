@@ -4,8 +4,6 @@ import {
   Box,
   Chip,
   IconButton,
-  MenuItem,
-  Select,
   Stack,
   Tooltip,
   Typography,
@@ -18,40 +16,11 @@ import {
   TranslateTitleIcon,
 } from '../../../components/AppIcons';
 import { InfoTooltip } from '../../../components/InfoTooltip';
+import { InlineSemesterSelect } from '../../../components/InlineSemesterSelect';
 import { resolveForeignSyllabus } from '../../../services/foreignSyllabus';
 import { SELECTABLE_SEMESTERS, SEMESTER_LABELS } from '../../../types/advisor';
 import type { ForeignEntry, ForeignTrackCourse, SemesterCode } from '../../../types/advisor';
 import { ForeignCreditSlider, normalizeForeignCreditStep } from './ForeignCreditSlider';
-
-function SemesterSelectInline({
-  value,
-  onChange,
-}: {
-  value: SemesterCode;
-  onChange: (sem: SemesterCode) => void;
-}) {
-  return (
-    <Select
-      size="small"
-      variant="standard"
-      disableUnderline
-      value={value}
-      inputProps={{ 'aria-label': '授课学期' }}
-      onChange={(e) => onChange(e.target.value as SemesterCode)}
-      sx={{
-        fontSize: 13.5,
-        color: 'text.secondary',
-        '& .MuiSelect-select': { py: 0, pr: '20px !important' },
-      }}
-    >
-      {SELECTABLE_SEMESTERS.map((sem) => (
-        <MenuItem key={sem} value={sem} sx={{ fontSize: 13 }}>
-          {SEMESTER_LABELS[sem]}
-        </MenuItem>
-      ))}
-    </Select>
-  );
-}
 
 function MetaIconRow({
   icon,
@@ -124,8 +93,32 @@ export function ForeignCourseDetails({
     return (
       <Stack spacing={1.35}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={1}>
-          <Stack direction="row" alignItems="center" flexWrap="wrap" gap={1}>
+          <Stack direction="row" alignItems="center" flexWrap="wrap" gap={0.85}>
             <Chip size="small" color="secondary" variant="outlined" label={customEntry.university || '国外高校'} />
+            <Chip size="small" label="自定义" />
+            {onChangeSem && (
+              <InlineSemesterSelect
+                value={planSem ?? '3-1'}
+                options={SELECTABLE_SEMESTERS}
+                ariaLabel="授课学期"
+                fontSize={13.5}
+                onChange={onChangeSem}
+              />
+            )}
+          </Stack>
+          <Stack direction="row" alignItems="center" spacing={0.85} sx={{ flexShrink: 0 }}>
+            {onChangeCredits && (
+              <ForeignCreditSlider
+                ariaLabel="认定学分"
+                value={shownCredits}
+                onDraftChange={setDraftCredits}
+                onCommit={(next) => {
+                  setDraftCredits(null);
+                  onChangeCredits(next);
+                }}
+                width={100}
+              />
+            )}
             <Chip
               size="small"
               color="secondary"
@@ -133,38 +126,13 @@ export function ForeignCourseDetails({
               label={`${shownCredits} cr`}
               sx={{ fontFamily: 'monospace', fontWeight: 700, height: 22 }}
             />
-            {onChangeSem && (
-              <SemesterSelectInline value={planSem ?? '3-1'} onChange={onChangeSem} />
-            )}
           </Stack>
-          {onChangeCredits && (
-            <ForeignCreditSlider
-              ariaLabel="认定学分"
-              value={shownCredits}
-              onDraftChange={setDraftCredits}
-              onCommit={(next) => {
-                setDraftCredits(null);
-                onChangeCredits(next);
-              }}
-              width={104}
-            />
-          )}
         </Stack>
-        <Typography variant="body2" color="text.secondary">
-          自定义国外新建课（导出时将按所选学分生成完整附件 4 大纲模板）。
-        </Typography>
-        <Stack
-          direction="row"
-          alignItems="center"
-          justifyContent="space-between"
-          spacing={1}
-          sx={{ pt: 0.75, borderTop: 1, borderColor: 'divider' }}
-        >
-          <Typography variant="caption" color="text.secondary">
-            完整附件 4 大纲随方案导出
-          </Typography>
-          {removeAction && <Box sx={{ flexShrink: 0 }}>{removeAction}</Box>}
-        </Stack>
+        {removeAction && (
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end', pt: 0.75, borderTop: 1, borderColor: 'divider' }}>
+            {removeAction}
+          </Box>
+        )}
       </Stack>
     );
   }
@@ -183,7 +151,13 @@ export function ForeignCourseDetails({
           )}
           <Chip size="small" label={course.category} />
           {onChangeSem ? (
-            <SemesterSelectInline value={planSem ?? course.recommendedSem} onChange={onChangeSem} />
+            <InlineSemesterSelect
+              value={planSem ?? course.recommendedSem}
+              options={SELECTABLE_SEMESTERS}
+              ariaLabel="授课学期"
+              fontSize={13.5}
+              onChange={onChangeSem}
+            />
           ) : (
             <Typography variant="body2" color="text.secondary">
               {SEMESTER_LABELS[course.recommendedSem]}
@@ -271,18 +245,11 @@ export function ForeignCourseDetails({
         />
       </Box>
 
-      <Stack
-        direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        spacing={1}
-        sx={{ pt: 0.75, borderTop: 1, borderColor: 'divider' }}
-      >
-        <Typography variant="caption" color="text.secondary">
-          完整附件 4 大纲随方案导出{syllabus.term ? ` · ${syllabus.term}` : ''}
-        </Typography>
-        {removeAction && <Box sx={{ flexShrink: 0 }}>{removeAction}</Box>}
-      </Stack>
+      {removeAction && (
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', pt: 0.75, borderTop: 1, borderColor: 'divider' }}>
+          {removeAction}
+        </Box>
+      )}
     </Stack>
   );
 }

@@ -83,8 +83,14 @@ function normalizeRestoredForeign(
   foreignNamesById: Map<string, string>,
 ) {
   return foreignCourses.map((course) => {
-    const name = course.catalogId ? foreignNamesById.get(course.catalogId) : undefined;
-    return name ? { ...course, name } : course;
+    if (!course.catalogId) return course;
+    const name = foreignNamesById.get(course.catalogId);
+    if (name) {
+      return { ...course, name };
+    }
+    // Strip stale catalogId from retired courses so they stay editable as custom foreign entries
+    const { catalogId: _retiredCatalogId, ...customRest } = course;
+    return customRest;
   });
 }
 

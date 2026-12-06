@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { SparkleWandIcon } from '../../components/AppIcons';
 
+import { AdvisorRepository } from '../../services/advisorRepository';
 import { useAdvisor } from '../../store/AdvisorContext';
 import { loadSchoolCourseDialog } from '../../services/prefetchManager';
 import { getFutureImTagStyles } from '../../theme/advisorTheme';
@@ -87,10 +88,13 @@ export const FocusCoursesCard: React.FC = React.memo(() => {
   const handleOpenCourse = (course: SolvedCourse, semester: SemesterCode) => {
     if (course.bucket === 'foreign_new') {
       const raw = rawForeignById.get(course.id);
-      if (raw?.catalogId) {
-        setCourseDialog({ foreignId: raw.catalogId });
-      } else if (raw) {
-        setCourseDialog({ customForeign: raw });
+      if (raw) {
+        const hasCatalog = Boolean(raw.catalogId && AdvisorRepository.getForeignCourseById(raw.catalogId));
+        setCourseDialog(
+          hasCatalog
+            ? { foreignId: raw.catalogId, customForeign: raw }
+            : { customForeign: raw },
+        );
       }
       return;
     }

@@ -5,6 +5,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdvisorProvider } from '../../store/AdvisorContext';
+import { STORAGE_KEY } from '../../store/localPersistence';
+import { buildDefaultPresetPlan } from '../../services/smartSolver';
 import { __resetCourseCatalogCachesForTest } from '../../services/courseCatalog';
 import { createAdvisorTheme } from '../../theme/advisorTheme';
 import { MinimalAdvisorPage } from './MinimalAdvisorPage';
@@ -139,7 +141,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(closeBtn.parentElement).not.toContainElement(removeBtn);
     expect(screen.queryByRole('button', { name: '返回列表' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /核心课/ })).not.toBeInTheDocument();
-    expect(screen.getByText(/完整附件 4 大纲随方案导出/)).toBeInTheDocument();
+    expect(screen.queryByText(/随方案导出/)).not.toBeInTheDocument();
     expect(screen.getByText(/聚焦机械臂灵巧操作/)).toBeInTheDocument();
     expect(screen.queryByText(/本地拟定/)).not.toBeInTheDocument();
     expect(screen.queryByText(/项目提案 10%/)).not.toBeInTheDocument();
@@ -171,7 +173,7 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(tabs.map((t) => t.textContent)).toEqual(['推荐校内课程', '国外课', '全校课库', '未关联']);
 
     await user.click(screen.getByRole('tab', { name: '国外课' }));
-    expect(await screen.findByPlaceholderText('自定义课程名称')).toBeInTheDocument();
+    expect(await screen.findByPlaceholderText('自定义课名')).toBeInTheDocument();
     expect(screen.getByPlaceholderText('搜索课名 / 院校 / 方向')).toBeInTheDocument();
     expect(screen.getByRole('slider', { name: '自定义国外课学分' })).toBeInTheDocument();
     expect(screen.getAllByRole('slider', { name: /学分$/ }).length).toBeGreaterThan(2);
@@ -403,22 +405,68 @@ describe('MinimalAdvisorPage integration workflows', () => {
     expect(semOptions.map((o) => o.textContent)).toEqual(['大二下', '大三上', '大三下', '大四上']);
     await user.click(screen.getByRole('option', { name: '大二下' }));
 
-    // Edit Attachment 3 dossier dialog
+    // Edit Attachment 3 dossier dialog and verify trackType switch live-updates unedited guided fields
     await user.click(screen.getByRole('button', { name: '编辑课题 1 任务书' }));
-    expect(await screen.findByText(/附件 3 任务书 · 专项课题1/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: '专项课题1' })).toBeInTheDocument();
     expect(screen.getByText('2027年2月 — 2027年7月')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: '科研论文类' }));
+    expect((screen.getByLabelText('成果提交') as HTMLTextAreaElement).value).toContain(
+      '软件系统/工程设计文档',
+    );
+    await user.click(screen.getByRole('button', { name: '科研论文' }));
+    await waitFor(() => {
+      expect((screen.getByLabelText('预期成果') as HTMLTextAreaElement).value).toContain(
+        '论文类标准参考',
+      );
+      expect((screen.getByLabelText('成果提交') as HTMLTextAreaElement).value).toContain(
+        '学术论文初稿',
+      );
+    });
     await user.click(screen.getByRole('button', { name: '关闭' }));
     await waitFor(() => {
-      expect(screen.queryByText(/附件 3 任务书/)).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     // Open lazy ExportDialog and verify full attachment checklist
     await user.click(screen.getByRole('button', { name: '导出' }));
-    expect(await screen.findByText('导出完整培养方案材料')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '一键打包导出全套材料（ZIP）' })).toBeInTheDocument();
-    expect(screen.getByText('附件 1：人才培养方案定制表')).toBeInTheDocument();
-    expect(screen.getByText('附件 3：专项课题1')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '仅导出 JSON 数据备份' })).toBeInTheDocument();
+    expect(await screen.findByText('导出材料')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '全部打包（ZIP）' })).toBeInTheDocument();
+    expect(screen.getByText('附件 1 · 培养方案')).toBeInTheDocument();
+    expect(screen.getByText('附件 3 · 专项课题1')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'JSON 备份' })).toBeInTheDocument();
   }, 20000);
+
+  it('opens foreign course detail cleanly for retired-catalog and custom foreign chips and closes dialog on remove', async () => {
+    const legacyPlan = buildDefaultPresetPlan();
+    legacyPlan.foreignCourses = [
+      {
+        id: 'fc-legacy-isaac',
+        catalogId: 'FC-ISAAC-SIM2REAL',
+        name: '仿真与实机迁移',
+        university: 'NVIDIA / MIT / ETH',
+        credits: 3,
+        sem: '3-1',
+      },
+      ...legacyPlan.foreignCourses.slice(0, 1),
+    ];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ plan: legacyPlan }));
+
+    const user = userEvent.setup();
+    renderWorkspace();
+    expect(await screen.findByText(/仿真与实机迁移/)).toBeInTheDocument();
+
+    // Clicking the retired-catalog foreign chip MUST open its detail view, NOT the "选择课程" picker
+    await user.click(screen.getByText(/仿真与实机迁移/));
+    expect(await screen.findByRole('heading', { name: '仿真与实机迁移' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '选择课程' })).not.toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: '认定学分' })).toBeInTheDocument();
+    expect(screen.getByText('自定义')).toBeInTheDocument();
+    expect(screen.queryByText(/随方案导出/)).not.toBeInTheDocument();
+
+    // Removing a directly-opened custom foreign course cleanly closes the dialog instead of falling through to list view
+    await user.click(screen.getByRole('button', { name: '移出国外课' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.queryByText(/仿真与实机迁移/)).not.toBeInTheDocument();
+    });
+  }, 15000);
 });

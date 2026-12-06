@@ -214,7 +214,7 @@ export function ForeignCourseListView({
           <TextField
             size="small"
             fullWidth
-            placeholder="自定义课程名称"
+            placeholder="自定义课名"
             value={customName}
             onChange={(e) => setCustomName(e.target.value)}
           />
@@ -278,8 +278,8 @@ export function ForeignCourseListView({
       {availableCourses.length === 0 ? (
         <Typography variant="body2" color="text.secondary" sx={{ py: 1 }}>
           {foreignPool.every((c) => selectedByCatalogId.has(c.id))
-            ? '已全部添加，可在上方自定义输入。'
-            : '无符合条件的课程。'}
+            ? '已全部添加'
+            : '无匹配课程'}
         </Typography>
       ) : (
         <Stack spacing={0.75}>

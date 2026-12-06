@@ -227,6 +227,12 @@ export function advisorReducer(state: AdvisorState, action: AdvisorAction): Advi
       });
 
     case 'ADD_FOREIGN': {
+      if (
+        action.entry.catalogId &&
+        state.plan.foreignCourses.some((f) => f.catalogId === action.entry.catalogId)
+      ) {
+        return state;
+      }
       const next: ForeignEntry = {
         ...action.entry,
         id: `fc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,

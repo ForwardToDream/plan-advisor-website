@@ -273,4 +273,68 @@ describe('advisorReducer', () => {
       solverSpy.mockRestore();
     }
   });
+
+  it('migrates retired foreign catalogIds to custom entries on restore, blocks duplicate catalog ADD_FOREIGN, and drops retired foreign preference weights', () => {
+    const base = loadInitialState();
+    const legacyForeignPlan = {
+      ...base.plan,
+      foreignCourses: [
+        {
+          id: 'fc-legacy-isaac',
+          catalogId: 'FC-ISAAC-SIM2REAL',
+          name: '仿真与实机迁移',
+          university: 'NVIDIA / MIT / ETH',
+          credits: 3,
+          sem: '3-1' as const,
+        },
+        {
+          id: 'fc-mit-64210',
+          catalogId: 'FC-MIT-64210',
+          name: '旧名称',
+          university: 'MIT',
+          credits: 3,
+          sem: '3-2' as const,
+        },
+      ],
+    };
+
+    const restored = restoreSavedPlan(legacyForeignPlan, base.plan);
+    const migratedIsaac = restored.foreignCourses.find((f) => f.id === 'fc-legacy-isaac');
+    expect(migratedIsaac).toBeDefined();
+    expect(migratedIsaac?.catalogId).toBeUndefined();
+    expect(migratedIsaac?.name).toBe('仿真与实机迁移');
+    expect(migratedIsaac?.sem).toBe('3-1');
+
+    const retainedMit = restored.foreignCourses.find((f) => f.id === 'fc-mit-64210');
+    expect(retainedMit?.catalogId).toBe('FC-MIT-64210');
+    expect(retainedMit?.name).toBe('机器人操作');
+
+    // Duplicate catalogId ADD_FOREIGN is ignored
+    const stateWithMit = { ...base, plan: restored };
+    const dupAdded = advisorReducer(stateWithMit, {
+      type: 'ADD_FOREIGN',
+      entry: { catalogId: 'FC-MIT-64210', name: '机器人操作', university: 'MIT', credits: 3 },
+    });
+    expect(dupAdded.plan.foreignCourses.filter((f) => f.catalogId === 'FC-MIT-64210')).toHaveLength(1);
+
+    // Cloud hydration drops retired foreign preference weight keys
+    const hydrated = advisorReducer(base, {
+      type: 'HYDRATE_CLOUD',
+      data: {
+        revision: 11,
+        updatedAt: '2026-12-06T00:00:00Z',
+        plan: legacyForeignPlan,
+        preferences: {
+          foreignCourseWeights: {
+            'FC-ISAAC-SIM2REAL': 95,
+            'FC-MIT-64210': 88,
+          },
+        },
+      },
+    });
+    expect(hydrated.preferences.foreignCourseWeights['FC-ISAAC-SIM2REAL']).toBeUndefined();
+    expect(hydrated.preferences.foreignCourseWeights['FC-MIT-64210']).toEqual(
+      expect.objectContaining({ weight: 88 }),
+    );
+  });
 });

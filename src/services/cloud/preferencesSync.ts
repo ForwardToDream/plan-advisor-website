@@ -140,13 +140,12 @@ function mergeForeignWeightDict(
   const result: Record<string, number | PreferenceCourseWeight> = { ...defaultsMap };
   if (!savedMap || typeof savedMap !== 'object') return result;
   for (const [key, rawVal] of Object.entries(savedMap)) {
+    const base = defaultsMap[key];
+    if (base === undefined) continue;
     const weight = typeof rawVal === 'number' ? rawVal : rawVal?.weight;
     if (typeof weight !== 'number') continue;
-    const base = defaultsMap[key];
     if (typeof base === 'object' && base !== null) {
       result[key] = { ...base, ...(typeof rawVal === 'object' ? rawVal : {}), weight };
-    } else if (typeof rawVal === 'object' && rawVal !== null && rawVal.name) {
-      result[key] = { name: rawVal.name, ...rawVal, weight };
     } else {
       result[key] = weight;
     }

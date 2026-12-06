@@ -113,7 +113,7 @@ export const ThesisModuleCard: React.FC = React.memo(() => {
                   </Typography>
                 </Box>
                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.55 }}>
-                  智能制造工程培养方案（常规班与未来技术班）规定的毕业设计学分；按《附件 1》原则上随所选分流专业执行。
+                  智能制造工程常规 / 未来技术班标准，原则上随分流专业执行。
                 </Typography>
               </Paper>
 
@@ -125,13 +125,9 @@ export const ThesisModuleCard: React.FC = React.memo(() => {
                   </Typography>
                 </Box>
                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.55 }}>
-                  人工智能（新工科大师班）原始培养方案模板中的毕业设计学分；若最终审核按原大师班模板口径执行，可切换此档试算。
+                  大师班原模板学分，可按需切换试算。
                 </Typography>
               </Paper>
-
-              <Typography variant="caption" color="text.secondary">
-                最终学分认定以学院审核口径为准。
-              </Typography>
             </Stack>
           </DialogContent>
         </Dialog>

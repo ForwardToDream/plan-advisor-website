@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Alert,
   Button,
   Chip,
   CircularProgress,
@@ -54,7 +53,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
         component="div"
         sx={{ py: 1.35, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}
       >
-        <Typography variant="h6">导出完整培养方案材料</Typography>
+        <Typography variant="h6">导出材料</Typography>
         <Tooltip title="关闭">
           <IconButton size="small" aria-label="关闭" onClick={onClose}>
             <CloseXIcon fontSize="small" />
@@ -63,11 +62,7 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
       </DialogTitle>
 
       <DialogContent dividers>
-        <Stack spacing={1.5}>
-          <Alert severity="info" sx={{ py: 0.75, fontSize: 12.5 }}>
-            生成原生可编辑 <code>.docx</code> 文档（保留学院原表格式）；姓名、学号、导师及签字日期已保留「【待填】」占位符，导出后在 Word / WPS 中补填即可。
-          </Alert>
-
+        <Stack spacing={1.4}>
           <Button
             fullWidth
             size="large"
@@ -83,28 +78,28 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             onClick={() =>
               void runExport('zip', () => downloadAllAttachmentsZip(state.plan, evaluated))
             }
-            sx={{ minHeight: 44 }}
+            sx={{ minHeight: 42 }}
           >
-            一键打包导出全套材料（ZIP）
+            全部打包（ZIP）
           </Button>
 
           <Divider />
 
           <Stack spacing={0.85}>
-            <Paper variant="outlined" sx={{ p: 1.1, borderRadius: 2 }}>
+            <Paper variant="outlined" sx={{ p: 1.05, borderRadius: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
                 <Stack direction="row" alignItems="center" spacing={0.85} sx={{ minWidth: 0 }}>
                   <SyllabusDocIcon fontSize="small" color="primary" />
                   <Stack sx={{ minWidth: 0 }}>
                     <Typography variant="body2" fontWeight={700} noWrap>
-                      附件 1：人才培养方案定制表
+                      附件 1 · 培养方案
                     </Typography>
                     <Typography variant="caption" color="text.secondary" noWrap>
-                      含核心课、60 学分专业计划与 150 学分全表（.docx）
+                      150 学分全表 · .docx
                     </Typography>
                   </Stack>
                 </Stack>
-                <Tooltip title="单独下载附件 1">
+                <Tooltip title="下载附件 1">
                   <IconButton
                     size="small"
                     aria-label="下载附件 1"
@@ -127,14 +122,14 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
               const sem = resolveProjectSemester(proj, idx);
               const key = `att3-${proj.id}`;
               return (
-                <Paper key={proj.id} variant="outlined" sx={{ p: 1.1, borderRadius: 2 }}>
+                <Paper key={proj.id} variant="outlined" sx={{ p: 1.05, borderRadius: 2 }}>
                   <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
                     <Stack direction="row" alignItems="center" spacing={0.85} sx={{ minWidth: 0 }}>
                       <SyllabusDocIcon fontSize="small" color="success" />
                       <Stack sx={{ minWidth: 0 }}>
                         <Stack direction="row" alignItems="center" spacing={0.6}>
                           <Typography variant="body2" fontWeight={700} noWrap>
-                            附件 3：{proj.title || `专项课题${idx + 1}`}
+                            附件 3 · {proj.title || `专项课题${idx + 1}`}
                           </Typography>
                           <Chip
                             size="small"
@@ -145,11 +140,11 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                           />
                         </Stack>
                         <Typography variant="caption" color="text.secondary" noWrap>
-                          项目制训练任务书 + 附录 A（{getProjectSemesterPeriod(sem)}）
+                          {getProjectSemesterPeriod(sem)}
                         </Typography>
                       </Stack>
                     </Stack>
-                    <Tooltip title="单独下载该附件 3">
+                    <Tooltip title="下载附件 3">
                       <IconButton
                         size="small"
                         aria-label={`下载附件 3 ${proj.title || idx + 1}`}
@@ -173,14 +168,14 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             {foreignCourses.map((fc, idx) => {
               const key = `att4-${fc.id}`;
               return (
-                <Paper key={fc.id} variant="outlined" sx={{ p: 1.1, borderRadius: 2 }}>
+                <Paper key={fc.id} variant="outlined" sx={{ p: 1.05, borderRadius: 2 }}>
                   <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
                     <Stack direction="row" alignItems="center" spacing={0.85} sx={{ minWidth: 0 }}>
                       <SyllabusDocIcon fontSize="small" color="secondary" />
                       <Stack sx={{ minWidth: 0 }}>
                         <Stack direction="row" alignItems="center" spacing={0.6}>
                           <Typography variant="body2" fontWeight={700} noWrap>
-                            附件 4：{fc.name}
+                            附件 4 · {fc.name}
                           </Typography>
                           <Chip
                             size="small"
@@ -191,11 +186,11 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
                           />
                         </Stack>
                         <Typography variant="caption" color="text.secondary" noWrap>
-                          {fc.foreignMeta?.university ?? '国外高校'} · 七部分课程教学大纲（.docx）
+                          {fc.foreignMeta?.university ?? '国外高校'}
                         </Typography>
                       </Stack>
                     </Stack>
-                    <Tooltip title="单独下载该附件 4">
+                    <Tooltip title="下载附件 4">
                       <IconButton
                         size="small"
                         aria-label={`下载附件 4 ${fc.name}`}
@@ -219,15 +214,20 @@ export const ExportDialog: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             })}
           </Stack>
 
-          <Button
-            size="small"
-            variant="text"
-            color="inherit"
-            onClick={() => void runExport('json', () => downloadPlanJsonOnly(state.plan, evaluated))}
-            sx={{ alignSelf: 'flex-start', color: 'text.secondary' }}
-          >
-            仅导出 JSON 数据备份
-          </Button>
+          <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <Button
+              size="small"
+              variant="text"
+              color="inherit"
+              onClick={() => void runExport('json', () => downloadPlanJsonOnly(state.plan, evaluated))}
+              sx={{ color: 'text.secondary', px: 0.75 }}
+            >
+              JSON 备份
+            </Button>
+            <Typography variant="caption" color="text.secondary">
+              姓名、导师与签字栏留空【待填】
+            </Typography>
+          </Stack>
         </Stack>
       </DialogContent>
     </Dialog>

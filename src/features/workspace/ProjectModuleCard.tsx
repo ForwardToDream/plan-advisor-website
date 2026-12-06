@@ -5,9 +5,7 @@ import {
   CardContent,
   Chip,
   IconButton,
-  MenuItem,
   Paper,
-  Select,
   Stack,
   TextField,
   Tooltip,
@@ -20,8 +18,9 @@ import { useAdvisor } from '../../store/AdvisorContext';
 import { CARD_CONTENT_SX } from '../../theme/layout';
 import { CommitSlider } from '../../components/CommitSlider';
 import { InfoTooltip } from '../../components/InfoTooltip';
-import { PROJECT_SEMESTERS, SEMESTER_LABELS } from '../../types/advisor';
-import type { ProjectEntry, ProjectSemesterCode } from '../../types/advisor';
+import { InlineSemesterSelect } from '../../components/InlineSemesterSelect';
+import { PROJECT_SEMESTERS } from '../../types/advisor';
+import type { ProjectEntry } from '../../types/advisor';
 
 const ProjectDetailDialog = lazy(() =>
   loadProjectDetailDialog().then((m) => ({ default: m.ProjectDetailDialog })),
@@ -71,32 +70,19 @@ const ProjectItemRow: React.FC<{
           sx={{ minWidth: 0 }}
           InputProps={{ sx: { fontSize: { xs: 13, sm: 14 }, fontWeight: 600 } }}
         />
-        <Select
-          size="small"
-          variant="standard"
-          disableUnderline
+        <InlineSemesterSelect
           value={activeSem}
-          inputProps={{ 'aria-label': `课题 ${index + 1} 学期` }}
-          onChange={(e) =>
+          options={PROJECT_SEMESTERS}
+          ariaLabel={`课题 ${index + 1} 学期`}
+          fontSize={12.5}
+          onChange={(sem) =>
             dispatch({
               type: 'UPDATE_PROJECT',
               id: project.id,
-              patch: { sem: e.target.value as ProjectSemesterCode },
+              patch: { sem },
             })
           }
-          sx={{
-            fontSize: 12.5,
-            color: 'text.secondary',
-            flexShrink: 0,
-            '& .MuiSelect-select': { py: 0.2, pr: '18px !important' },
-          }}
-        >
-          {PROJECT_SEMESTERS.map((s) => (
-            <MenuItem key={s} value={s} sx={{ fontSize: 12.5 }}>
-              {SEMESTER_LABELS[s]}
-            </MenuItem>
-          ))}
-        </Select>
+        />
         <Tooltip title="编辑附件 3 任务书">
           <IconButton
             size="small"

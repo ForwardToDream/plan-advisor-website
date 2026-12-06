@@ -112,7 +112,7 @@ export const RebalanceLockCard: React.FC = () => {
         <LockableActionRow
           icon={<SlidersTuneIcon color="primary" fontSize="small" />}
           title="自动配平"
-          subtitle="优先模块变更时，校内课自动配平至 60 cr"
+          subtitle="优先项变更时自动配平至 60 cr"
           action={
             <Switch
               disabled={!rebalanceUnlocked}
@@ -136,7 +136,7 @@ export const RebalanceLockCard: React.FC = () => {
         <LockableActionRow
           icon={<SparkleWandIcon color="primary" fontSize="small" />}
           title="重排校内课"
-          subtitle="按偏好重排当前校内课"
+          subtitle="按偏好重排校内课"
           action={
             <IconButton
               disabled={!rebalanceUnlocked}
@@ -155,7 +155,7 @@ export const RebalanceLockCard: React.FC = () => {
         <LockableActionRow
           icon={<RebuildSparkIcon color="warning" fontSize="small" />}
           title="重排全方案"
-          subtitle="按当前偏好重算全部模块"
+          subtitle="按偏好重算全部模块"
           action={
             <IconButton
               disabled={!rebalanceUnlocked}
